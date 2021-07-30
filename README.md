@@ -1,9 +1,9 @@
-# Modern Climate Starter Theme
+# John's Starter Theme
 Starter WordPress theme. Features [Bootstrap for Sass](https://github.com/twbs/bootstrap-sass), SCSS compiler, JS linting and minifying and class based functions.php
 
 Requires a minimum of WordPress 4.5.
 
-JBH Starter Theme is built with **Composer** and **Gulp** usage in mind and is the recommended way to use this theme.
+WP Starter Theme is built with **Composer** and **Gulp** usage in mind and is the recommended way to use this theme.
 
 ## What tools do I need to use the theme?
 1. [Node.js](https://github.com/ModernClimate/mc-wp-starter-theme/wiki/Install-Node.js)
@@ -61,11 +61,6 @@ composer dump-autoload
 6. [PHP CodeSniffer](https://github.com/squizlabs/PHP_CodeSniffer)
 7. [Modular JS Pattern](https://toddmotto.com/mastering-the-module-pattern/)
 
-## Extensions
-Check out the [Code Snippets Repo](https://github.com/ModernClimate/ad-code-snippets) for additional functionality.
-
-## Documentation
-* [ACF Utility Functions](https://github.com/ModernClimate/mc-wp-starter-theme/blob/master/doc/acf/README.md)
 
 ## Copyright and License
 The following resources are included or used in part within the theme package.

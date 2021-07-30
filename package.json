@@ -1,11 +1,11 @@
 {
-  "name": "jbh-wp-starter-theme",
+  "name": "wp-starter-theme",
   "version": "1.0.0",
   "description": "Starter wordpress theme",
   "author": "John Heimkes",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/johnheimkes/mc-wp-starter-theme.git"
+    "url": "git+https://github.com/johnheimkes/wp-starter-theme.git"
   },
   "license": "MIT",
   "engines": {

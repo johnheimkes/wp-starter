@@ -56,29 +56,29 @@ class Hero extends Layouts
                                 ->wrapper([
                                     'width' => '33.33'
                                 ]),
-                            Select::make(__('Position', 'mc-starter'))
+                            Select::make(__('Position', 'jbh-starter'))
                                 ->choices([
-                                    'left top'      => __('Left / Top', 'mc-starter'),
-                                    'left center'   => __('Left / Center', 'mc-starter'),
-                                    'left bottom'   => __('Left / Bottom', 'mc-starter'),
-                                    'right top'     => __('Right / Top', 'mc-starter'),
-                                    'right center'  => __('Right / Center', 'mc-starter'),
-                                    'right bottom'  => __('Right / Bottom', 'mc-starter'),
-                                    'center top'    => __('Center / Top', 'mc-starter'),
-                                    'center center' => __('Center / Center', 'mc-starter'),
-                                    'center bottom' => __('Center / Bottom', 'mc-starter'),
+                                    'left top'      => __('Left / Top', 'jbh-starter'),
+                                    'left center'   => __('Left / Center', 'jbh-starter'),
+                                    'left bottom'   => __('Left / Bottom', 'jbh-starter'),
+                                    'right top'     => __('Right / Top', 'jbh-starter'),
+                                    'right center'  => __('Right / Center', 'jbh-starter'),
+                                    'right bottom'  => __('Right / Bottom', 'jbh-starter'),
+                                    'center top'    => __('Center / Top', 'jbh-starter'),
+                                    'center center' => __('Center / Center', 'jbh-starter'),
+                                    'center bottom' => __('Center / Bottom', 'jbh-starter'),
                                 ])
                                 ->defaultValue('center center')
                                 ->returnFormat('value')
                                 ->wrapper([
                                     'width' => '33.33'
                                 ]),
-                            Select::make(__('Size', 'mc-starter'))
+                            Select::make(__('Size', 'jbh-starter'))
                                 ->choices([
-                                    'auto auto' => __('Auto', 'mc-starter'),
-                                    'cover'     => __('Cover', 'mc-starter'),
-                                    'contain'   => __('Contain', 'mc-starter'),
-                                    'inherit'   => __('Inherit', 'mc-starter'),
+                                    'auto auto' => __('Auto', 'jbh-starter'),
+                                    'cover'     => __('Cover', 'jbh-starter'),
+                                    'contain'   => __('Contain', 'jbh-starter'),
+                                    'inherit'   => __('Inherit', 'jbh-starter'),
                                 ])
                                 ->defaultValue('cover')
                                 ->returnFormat('value')

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e7e28e4d4b4198aceba0fdb02e460a6d",
+    "content-hash": "f7af7a71eefbe092c161dffc267becc9",
     "packages": [
         {
             "name": "squizlabs/php_codesniffer",

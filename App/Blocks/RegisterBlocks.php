@@ -66,7 +66,7 @@ class RegisterBlocks implements WordPressHooks
             [
                 [
                     'slug'  => 'jbh_blocks',
-                    'title' => __('JBH Blocks', 'mc-starter'),
+                    'title' => __('JBH Blocks', 'jbh-starter'),
                 ],
             ]
         );

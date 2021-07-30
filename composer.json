@@ -1,6 +1,6 @@
 {
-  "name": "modern-climate/jbh-wp-starter-theme",
-  "description": "A WordPress starter theme for Modern Climate.",
+  "name": "johnheimkes/wp-starter-theme",
+  "description": "A WordPress starter theme.",
   "type": "wordpress-theme",
   "config": {
     "vendor-dir": "vendor",
