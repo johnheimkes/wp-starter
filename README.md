@@ -1,7 +1,7 @@
 # John's Starter Theme
 Starter WordPress theme. Features [Bootstrap for Sass](https://github.com/twbs/bootstrap-sass), SCSS compiler, JS linting and minifying and class based functions.php
 
-Requires a minimum of WordPress 4.5.
+Requires a minimum of WordPress 5.0.
 
 WP Starter Theme is built with **Composer** and **Gulp** usage in mind and is the recommended way to use this theme.
 
@@ -53,13 +53,14 @@ composer dump-autoload
 ```
 
 ## Resources
-1. [PSR-4 Autoloader](http://www.php-fig.org/psr/psr-4/)
-2. [PSR-2 PHP Coding Style Guide](http://www.php-fig.org/psr/psr-2/)
-3. [BEM Introduction](http://getbem.com/introduction/)
-4. [Sass 7-1 Pattern](https://sass-guidelin.es/#the-7-1-pattern)
-5. [Sass Lint](https://github.com/sasstools/sass-lint)
-6. [PHP CodeSniffer](https://github.com/squizlabs/PHP_CodeSniffer)
-7. [Modular JS Pattern](https://toddmotto.com/mastering-the-module-pattern/)
+1. [WordPlate - Extended ACF](https://github.com/wordplate/extended-acf)
+2. [PSR-4 Autoloader](http://www.php-fig.org/psr/psr-4/)
+3. [PSR-2 PHP Coding Style Guide](http://www.php-fig.org/psr/psr-2/)
+4. [BEM Introduction](http://getbem.com/introduction/)
+5. [Sass 7-1 Pattern](https://sass-guidelin.es/#the-7-1-pattern)
+6. [Sass Lint](https://github.com/sasstools/sass-lint)
+7. [PHP CodeSniffer](https://github.com/squizlabs/PHP_CodeSniffer)
+8. [Modular JS Pattern](https://toddmotto.com/mastering-the-module-pattern/)
 
 
 ## Copyright and License
