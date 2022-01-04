@@ -1,13 +1,13 @@
 <?php
 
-namespace JBH\App;
+namespace CW\App;
 
-use JBH\App\Interfaces\WordPressHooks;
+use CW\App\Interfaces\WordPressHooks;
 
 /**
  * Class Shortcodes
  *
- * @package JBH\App
+ * @package CW\App
  */
 class Shortcodes implements WordPressHooks
 {
@@ -19,6 +19,18 @@ class Shortcodes implements WordPressHooks
     {
         add_shortcode('button', [$this, 'button']);
         add_shortcode('tooltip', [$this, 'tooltip']);
+        add_shortcode('image-map', [$this, 'imageMap']);
+    }
+
+    /**
+     * Generate Image Map
+     */
+    public function imageMap()
+    {
+        ob_start();
+        include CW_THEME_DIR . 'content/image-map.php';
+
+        return ob_get_clean();
     }
 
     /**

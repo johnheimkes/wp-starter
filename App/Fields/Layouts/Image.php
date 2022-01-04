@@ -1,6 +1,6 @@
 <?php
 
-namespace JBH\App\Fields\Layouts;
+namespace CW\App\Fields\Layouts;
 
 use WordPlate\Acf\Fields\Image as WPImage;
 use WordPlate\Acf\Fields\Layout;
@@ -8,7 +8,7 @@ use WordPlate\Acf\Fields\Layout;
 /**
  * Class Image
  *
- * @package JBH\App\Fields\Layouts
+ * @package CW\App\Fields\Layouts
  */
 class Image extends Layouts
 {
@@ -20,7 +20,7 @@ class Image extends Layouts
     public function fields()
     {
         return apply_filters(
-            'jbh/layout/image',
+            'cw/layout/image',
             Layout::make('Image')
                 ->layout('block')
                 ->fields([

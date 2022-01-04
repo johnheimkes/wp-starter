@@ -1,13 +1,13 @@
 <?php
 
-namespace JBH\App\Fields;
+namespace CW\App\Fields;
 
-use JBH\App\Interfaces\WordPressHooks;
+use CW\App\Interfaces\WordPressHooks;
 
 /**
  * Class ACF
  *
- * @package JBH\App\Fields
+ * @package CW\App\Fields
  */
 class ACF implements WordPressHooks
 {
@@ -17,9 +17,9 @@ class ACF implements WordPressHooks
      */
     public function addHooks()
     {
-        // ACF field PHP exports will wrap text in the jbh-starter text domain.
+        // ACF field PHP exports will wrap text in the cw-starter text domain.
         add_filter('acf/settings/l10n_textdomain', function () {
-            return 'jbh-starter';
+            return 'cw-starter';
         });
     }
 
@@ -34,7 +34,7 @@ class ACF implements WordPressHooks
     {
         global $wpdb;
 
-        $cache_key = 'jbh_post_meta_' . $post_id;
+        $cache_key = 'cw_post_meta_' . $post_id;
         $post_meta = wp_cache_get($cache_key, 'meta');
 
         if (! $post_meta) {

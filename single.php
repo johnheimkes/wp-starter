@@ -2,29 +2,31 @@
 /**
  * The template for displaying all single posts.
  *
- * @package JBH
+ * @package CW
  */
 
-get_header(); ?>
+get_header();
+?>
 
-    <div class="container">
-        <div class="row">
-            <div id="primary" class="col-sm-8">
-                <?php
-                while (have_posts()) {
-                    the_post();
-                    // Loads the content/singular/page.php template.
-                    get_template_part('content/singular/' . get_post_type());
-                    // If comments are open or we have at least one comment, load up the comment template.
-                    if (comments_open() || get_comments_number()) :
-                        comments_template();
-                    endif;
-                }
-                ?>
-            </div><!-- /#primary -->
-
-            <?php get_sidebar(); ?>
+<?php if (have_posts()) : while (have_posts()) : the_post(); // @codingStandardsIgnoreLine ?>
+    <div class="module hero"
+         style="background: url('<?php echo get_the_post_thumbnail_url(get_the_ID()); ?>') no-repeat top center; background-size: cover;">
+        <div class="container">
+            <div class="hero__content">
+                <div class="hero__heading">
+                    <h1 class="hero__page-title hdg hdg--1"><?php the_title(); ?></h1>
+                    <div class="post--header">
+                        <span class="post-header--author">By <?php the_author(); ?></span>
+                        <span class="post-header--date"><?php the_date('F g, Y'); ?></span>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
-
+    <div class="blog-post">
+        <div class="container entry__content">
+            <?php the_content(); ?>
+        </div>
+    </div>
+<?php endwhile; endif; // @codingStandardsIgnoreLine?>
 <?php get_footer();

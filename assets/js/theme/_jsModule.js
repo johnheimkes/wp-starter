@@ -3,9 +3,9 @@
  *
  *  Example Javascript module with self-contained object interface.
  */
-var jsModule = (function () {
+const jsModule = (function ($) {
 
-  var pub = {}; // public facing functions
+  const pub = {}; // public facing functions
 
   pub.init = function () {
 
@@ -13,4 +13,4 @@ var jsModule = (function () {
 
   return pub;
 
-}());
+})(jQuery);

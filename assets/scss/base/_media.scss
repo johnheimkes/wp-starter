@@ -1,1 +1,40 @@
-// Image, Icon Style
+// Image, Icon Style, Video
+// sass-lint:disable force-element-nesting
+.wp-video,
+.wp-video-shortcode,
+.mejs-container,
+.mejs-overlay.load {
+  width: 100% !important; // sass-lint:disable-line no-important
+  height: 100% !important; // sass-lint:disable-line no-important
+}
+
+.mejs-container {
+  padding-top: 56.25%;
+}
+
+.wp-video,
+.wp-video-shortcode {
+  max-width: 100% !important; // sass-lint:disable-line no-important
+}
+
+.wp-video-shortcode {
+  position: relative;
+}
+
+.mejs-mediaelement {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.mejs-overlay-play {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: auto !important; // sass-lint:disable-line no-important
+  height: auto !important; // sass-lint:disable-line no-important
+}
+// sass-lint:enable force-element-nesting

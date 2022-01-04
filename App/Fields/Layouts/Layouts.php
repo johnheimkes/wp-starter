@@ -1,14 +1,14 @@
 <?php
 
-namespace JBH\App\Fields\Layouts;
+namespace CW\App\Fields\Layouts;
 
-use JBH\App\Fields\ACF;
+use CW\App\Fields\ACF;
 use WordPlate\Acf\Fields\Tab;
 
 /**
  * Class Layouts
  *
- * @package JBH\App\Fields\Layouts
+ * @package CW\App\Fields\Layouts
  */
 abstract class Layouts
 {
@@ -26,7 +26,7 @@ abstract class Layouts
      */
     public function contentTab()
     {
-        return Tab::make(__('Content', 'jbh-starter'), 'content-tab')
+        return Tab::make(__('Content', 'cw-starter'), 'content-tab')
             ->placement('left');
     }
 
@@ -37,7 +37,7 @@ abstract class Layouts
      */
     public function optionsTab()
     {
-        return Tab::make(__('Options', 'jbh-starter'), 'options-tab')
+        return Tab::make(__('Options', 'cw-starter'), 'options-tab')
             ->placement('left');
     }
 }

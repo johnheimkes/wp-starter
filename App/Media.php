@@ -1,13 +1,13 @@
 <?php
 
-namespace JBH\App;
+namespace CW\App;
 
-use JBH\App\Interfaces\WordPressHooks;
+use CW\App\Interfaces\WordPressHooks;
 
 /**
  * Class Media
  *
- * @package JBH\App
+ * @package CW\App
  */
 class Media implements WordPressHooks
 {
@@ -49,6 +49,7 @@ class Media implements WordPressHooks
      */
     public function addImageSizes()
     {
+        add_image_size('blog', 340, 255, true);
     }
 
     /**

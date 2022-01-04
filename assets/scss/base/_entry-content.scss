@@ -1,6 +1,48 @@
 // WordPress WYSIWYG Styles
 
 .entry__content {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    @include responsive-text((sm: 32px, md: 50px, lg: 70px));
+    font-weight: 700;
+  }
+
+  h2 {
+    @include responsive-text((sm: 24px, md: 36px, lg: 50px));
+    font-weight: 600;
+  }
+
+  h3 {
+    @include responsive-text((sm: 16px, md: 22px, lg: 24px));
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+  }
+
+  h4 {
+    @include responsive-text((sm: 14px, md: 14px, lg: 16px));
+  }
+
+  h5 {
+    @include responsive-text((sm: 12px, md: 14px, lg: 14px));
+  }
+
+  h6 {
+    @include responsive-text((sm: 12px));
+  }
+
+  p {
+    @include responsive-text((sm: 16px, md: 16px, lg: 20px));
+  }
+
   p,
   address,
   pre,
@@ -10,7 +52,7 @@
   dl,
   dd,
   table {
-    margin-bottom: 15px;
+    margin-bottom: 20px;
   }
 
   strong,

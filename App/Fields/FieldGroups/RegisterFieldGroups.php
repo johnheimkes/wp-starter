@@ -1,13 +1,13 @@
 <?php
 
-namespace JBH\App\Fields\FieldGroups;
+namespace CW\App\Fields\FieldGroups;
 
-use JBH\App\Interfaces\WordPressHooks;
+use CW\App\Interfaces\WordPressHooks;
 
 /**
  * Class RegisterFieldGroups
  *
- * @package JBH\App\Fields
+ * @package CW\App\Fields
  */
 abstract class RegisterFieldGroups implements WordPressHooks
 {

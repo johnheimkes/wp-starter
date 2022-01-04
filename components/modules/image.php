@@ -5,9 +5,9 @@
  * @global $data
  */
 
-use JBH\App\Fields\ACF;
-use JBH\App\Media;
-use JBH\App\Fields\Util;
+use CW\App\Fields\ACF;
+use CW\App\Media;
+use CW\App\Fields\Util;
 
 $image = ACF::getField('image', $data);
 

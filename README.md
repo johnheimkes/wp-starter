@@ -1,4 +1,4 @@
-# John's Starter Theme
+# Camping World Starter Theme
 Starter WordPress theme. Features [Bootstrap for Sass](https://github.com/twbs/bootstrap-sass), SCSS compiler, JS linting and minifying and class based functions.php
 
 Requires a minimum of WordPress 5.0.

@@ -1,11 +1,11 @@
 <?php
 
-namespace JBH\App\Posts;
+namespace CW\App\Posts;
 
 /**
  * Class PostTypes
  *
- * @package JBH\App\Posts
+ * @package CW\App\Posts
  */
 class PostTypes
 {
@@ -17,8 +17,8 @@ class PostTypes
      *
      * PostTypes::registerPostType(
      * 'project',
-     * __( 'Project', 'jbh-starter' ),
-     * __( 'Projects', 'jbh-starter' ),
+     * __( 'Project', 'cw-starter' ),
+     * __( 'Projects', 'cw-starter' ),
      * [
      * 'menu_icon'   => 'dashicons-portfolio'
      * ]
@@ -36,16 +36,16 @@ class PostTypes
             'singular_name'      => $singular,
             'menu_name'          => $plural,
             'name_admin_bar'     => $singular,
-            'add_new'            => sprintf(__('Add %1$s', 'jbh-starter'), $singular),
-            'add_new_item'       => sprintf(__('Add New %1$s', 'jbh-starter'), $singular),
-            'new_item'           => sprintf(__('New %1$s', 'jbh-starter'), $singular),
-            'edit_item'          => sprintf(__('Edit %1$s', 'jbh-starter'), $singular),
-            'view_item'          => sprintf(__('View %1$s', 'jbh-starter'), $plural),
-            'all_items'          => sprintf(__('%1$s', 'jbh-starter'), $plural),
-            'search_items'       => sprintf(__('search %1$s', 'jbh-starter'), $plural),
-            'parent_item_colon'  => sprintf(__('Parent %1$s:', 'jbh-starter'), $plural),
-            'not_found'          => sprintf(__('No %1$s found.', 'jbh-starter'), $plural),
-            'not_found_in_trash' => sprintf(__('No %1$s found in Trash.', 'jbh-starter'), $plural)
+            'add_new'            => sprintf(__('Add %1$s', 'cw-starter'), $singular),
+            'add_new_item'       => sprintf(__('Add New %1$s', 'cw-starter'), $singular),
+            'new_item'           => sprintf(__('New %1$s', 'cw-starter'), $singular),
+            'edit_item'          => sprintf(__('Edit %1$s', 'cw-starter'), $singular),
+            'view_item'          => sprintf(__('View %1$s', 'cw-starter'), $plural),
+            'all_items'          => sprintf(__('%1$s', 'cw-starter'), $plural),
+            'search_items'       => sprintf(__('search %1$s', 'cw-starter'), $plural),
+            'parent_item_colon'  => sprintf(__('Parent %1$s:', 'cw-starter'), $plural),
+            'not_found'          => sprintf(__('No %1$s found.', 'cw-starter'), $plural),
+            'not_found_in_trash' => sprintf(__('No %1$s found in Trash.', 'cw-starter'), $plural)
         ];
 
         $defaults = [

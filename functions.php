@@ -2,31 +2,45 @@
 /**
  * Functions and definitions
  *
- * @package JBH
+ * @package CW
  */
 
-use JBH\App\Core\Init;
-use JBH\App\Setup;
-use JBH\App\Scripts;
-use JBH\App\Media;
-use JBH\App\Shortcodes;
-use JBH\App\Fields\ACF;
-use JBH\App\Fields\Options;
-use JBH\App\Fields\Modules;
-use JBH\App\Fields\FieldGroups\SiteOptionsFieldGroup;
-use JBH\App\Fields\FieldGroups\PageBuilderFieldGroup;
-use JBH\App\Blocks\RegisterBlocks;
+use CW\App\Core\Init;
+use CW\App\Setup;
+use CW\App\Scripts;
+use CW\App\Media;
+use CW\App\Shortcodes;
+use CW\App\Archive\Blog;
+use CW\App\Fields\ACF;
+use CW\App\Fields\Options;
+use CW\App\Fields\Modules;
+use CW\App\Fields\FieldGroups\AboutPageFieldGroup;
+use CW\App\Fields\FieldGroups\BlogPageFieldGroup;
+use CW\App\Fields\FieldGroups\ContactUsFieldGroup;
+use CW\App\Fields\FieldGroups\GetStartedFieldGroup;
+use CW\App\Fields\FieldGroups\SiteOptionsFieldGroup;
+use CW\App\Fields\FieldGroups\PageBuilderFieldGroup;
+use CW\App\Fields\FieldGroups\TestimonialFieldGroup;
+use CW\App\Fields\FieldGroups\LeadershipFieldGroup;
+use CW\App\Fields\FieldGroups\OurWorkFieldGroup;
+use CW\App\Fields\FieldGroups\RepsFieldGroup;
+use CW\App\PostTypes\Rep;
+use CW\App\PostTypes\Faq;
+use CW\App\PostTypes\Testimonial;
+use CW\App\PostTypes\Leadership;
+use CW\App\GoodSamRepsUtil;
+use CW\App\Theme\Integrations;
 
 /**
  * Define Theme Version
  * Define Theme directories
  */
-define('THEME_VERSION', '2.5.0');
-define('JBH_THEME_DIR', trailingslashit(get_template_directory()));
-define('JBH_THEME_PATH_URL', trailingslashit(get_template_directory_uri()));
+define('THEME_VERSION', '2.6.2');
+define('CW_THEME_DIR', trailingslashit(get_template_directory()));
+define('CW_THEME_PATH_URL', trailingslashit(get_template_directory_uri()));
 
 // Require Autoloader
-require_once JBH_THEME_DIR . 'vendor/autoload.php';
+require_once CW_THEME_DIR . 'vendor/autoload.php';
 
 /**
  * Theme Setup
@@ -41,13 +55,27 @@ add_action('after_setup_theme', function () {
         ->add(new ACF())
         ->add(new Options())
         ->add(new Modules())
+        ->add(new AboutPageFieldGroup())
+        ->add(new BlogPageFieldGroup())
+        ->add(new ContactUsFieldGroup())
+        ->add(new GetStartedFieldGroup())
         ->add(new SiteOptionsFieldGroup())
         ->add(new PageBuilderFieldGroup())
-        ->add(new RegisterBlocks())
+        ->add(new TestimonialFieldGroup())
+        ->add(new LeadershipFieldGroup())
+        ->add(new OurWorkFieldGroup())
+        ->add(new RepsFieldGroup())
+        ->add(new Rep())
+        ->add(new Faq())
+        ->add(new Testimonial())
+        ->add(new Leadership())
+        ->add(new GoodSamRepsUtil())
+        ->add(new Blog())
+        ->add(new Integrations())
         ->initialize();
 
     // Translation setup
-    load_theme_textdomain('jbh-starter', JBH_THEME_DIR . '/languages');
+    load_theme_textdomain('cw-starter', CW_THEME_DIR . '/languages');
 
     // Let WordPress manage the document title.
     add_theme_support('title-tag');

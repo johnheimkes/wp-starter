@@ -1,15 +1,15 @@
 <?php
 
-namespace JBH\App\Core;
+namespace CW\App\Core;
 
-use JBH\App\Interfaces\WordPressHooks;
+use CW\App\Interfaces\WordPressHooks;
 
 /**
  * Class Init
  *
  * Adds the class objects into a container so we can iterate and call common methods on initialization
  *
- * @package JBH\App\Core
+ * @package CW\App\Core
  */
 class Init implements \IteratorAggregate
 {
