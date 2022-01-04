@@ -10,25 +10,13 @@ use CW\App\Setup;
 use CW\App\Scripts;
 use CW\App\Media;
 use CW\App\Shortcodes;
-use CW\App\Archive\Blog;
 use CW\App\Fields\ACF;
 use CW\App\Fields\Options;
 use CW\App\Fields\Modules;
-use CW\App\Fields\FieldGroups\AboutPageFieldGroup;
-use CW\App\Fields\FieldGroups\BlogPageFieldGroup;
-use CW\App\Fields\FieldGroups\ContactUsFieldGroup;
-use CW\App\Fields\FieldGroups\GetStartedFieldGroup;
 use CW\App\Fields\FieldGroups\SiteOptionsFieldGroup;
 use CW\App\Fields\FieldGroups\PageBuilderFieldGroup;
-use CW\App\Fields\FieldGroups\TestimonialFieldGroup;
-use CW\App\Fields\FieldGroups\LeadershipFieldGroup;
-use CW\App\Fields\FieldGroups\OurWorkFieldGroup;
-use CW\App\Fields\FieldGroups\RepsFieldGroup;
-use CW\App\PostTypes\Rep;
 use CW\App\PostTypes\Faq;
 use CW\App\PostTypes\Testimonial;
-use CW\App\PostTypes\Leadership;
-use CW\App\GoodSamRepsUtil;
 use CW\App\Theme\Integrations;
 
 /**
@@ -55,22 +43,10 @@ add_action('after_setup_theme', function () {
         ->add(new ACF())
         ->add(new Options())
         ->add(new Modules())
-        ->add(new AboutPageFieldGroup())
-        ->add(new BlogPageFieldGroup())
-        ->add(new ContactUsFieldGroup())
-        ->add(new GetStartedFieldGroup())
         ->add(new SiteOptionsFieldGroup())
         ->add(new PageBuilderFieldGroup())
-        ->add(new TestimonialFieldGroup())
-        ->add(new LeadershipFieldGroup())
-        ->add(new OurWorkFieldGroup())
-        ->add(new RepsFieldGroup())
-        ->add(new Rep())
         ->add(new Faq())
         ->add(new Testimonial())
-        ->add(new Leadership())
-        ->add(new GoodSamRepsUtil())
-        ->add(new Blog())
         ->add(new Integrations())
         ->initialize();
 

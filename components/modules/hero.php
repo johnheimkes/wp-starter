@@ -14,16 +14,12 @@ $image          = wp_get_attachment_url(ACF::getField('background_image', $data)
 $video          = wp_get_attachment_url(ACF::getField('background_video-file', $data));
 $video_s3       = ACF::getField('background_video-url', $data);
 $btn_title      = ACF::getField('button_title', $data);
-$btn_link       = get_permalink(ACF::getField('button_button-link', $data));
-$page_anchor_id = ACF::getField('button_page-anchor', $data);
+$btn_link       = get_permalink(ACF::getField('button_link', $data));
 
 $video_url = ! empty($video) ? $video : $video_s3;
 $styles    = '';
 if (empty($video_url)) {
     $styles = 'style="background: url(' . esc_url($image) . ') no-repeat top center; background-size: cover;"';
-}
-if (!empty($page_anchor_id)) {
-    $btn_link = $page_anchor_id;
 }
 ?>
 

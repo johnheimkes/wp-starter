@@ -14,7 +14,7 @@
                    value="<?php echo get_search_query() ?>" name="s"
                    title="<?php _e('Search for:', 'cw-starter') ?>"/>
             <div class="input-group-btn">
-                <button class="btn btn-default" type="submit">
+                <button class="btn btn--default" type="submit">
                     <span class="glyphicon glyphicon-search"></span>
                 </button>
             </div>

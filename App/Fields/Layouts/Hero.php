@@ -37,11 +37,8 @@ class Hero extends Layouts
                            ->layout('table')
                            ->fields([
                                Text::make(__('Title', 'cw-starter')),
-                               PageLink::make(__('Button Link', 'cw-starter'))
+                               PageLink::make(__('Link', 'cw-starter'))
                                        ->allowNull(),
-                               Text::make(__('Page Anchor', 'cw-starter'))
-                                   ->instructions(__('Add anchor name with hash. Add anchor name no hash in Marketing Calendly Module. When filled in, this will override the Button Link Field', 'cw-starter')),
-
                            ]),
                       $this->optionsTab(),
                       Group::make(__('Background', 'cw-starter'))

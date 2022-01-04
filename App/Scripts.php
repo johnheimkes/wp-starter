@@ -104,12 +104,6 @@ class Scripts implements WordPressHooks
         );
 
         wp_enqueue_style(
-            'bootstrap-icons',
-            'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css',
-            false
-        );
-
-        wp_enqueue_style(
             'slick',
             'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css',
             false

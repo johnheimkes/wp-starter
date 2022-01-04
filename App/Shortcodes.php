@@ -19,18 +19,6 @@ class Shortcodes implements WordPressHooks
     {
         add_shortcode('button', [$this, 'button']);
         add_shortcode('tooltip', [$this, 'tooltip']);
-        add_shortcode('image-map', [$this, 'imageMap']);
-    }
-
-    /**
-     * Generate Image Map
-     */
-    public function imageMap()
-    {
-        ob_start();
-        include CW_THEME_DIR . 'content/image-map.php';
-
-        return ob_get_clean();
     }
 
     /**

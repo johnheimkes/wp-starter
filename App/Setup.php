@@ -29,9 +29,6 @@ class Setup implements WordPressHooks
     {
         register_nav_menu('primary', __('Primary', 'cw-starter'));
         register_nav_menu('footer', __('Footer Bottom', 'cw-starter'));
-        register_nav_menu('footer_col_1', __('Footer Column 1', 'cw-starter'));
-        register_nav_menu('footer_col_2', __('Footer Column 2', 'cw-starter'));
-        register_nav_menu('footer_col_3', __('Footer Column 3', 'cw-starter'));
     }
 
     /**
