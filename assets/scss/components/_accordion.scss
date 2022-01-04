@@ -1,0 +1,43 @@
+.accordion {
+  color: $brand-gray-medium;
+
+  &-item {
+    margin-bottom: 15px;
+    border: 1px solid $brand-gray-medium !important; // sass-lint:disable-line no-important
+    border-radius: 4px !important; // sass-lint:disable-line no-important
+    border-collapse: collapse;
+    overflow: hidden;
+  }
+
+  &-button {
+    margin-bottom: 0;
+    font-weight: 700;
+
+    @include media-breakpoint-up(md) {
+      padding: _calc-rem(26px) _calc-rem(32px);
+    }
+
+    &:not(.collapsed) {
+      color: $brand-gray-medium;
+      background-color: $white;
+      border: 0;
+      box-shadow: none;
+
+      &:after {
+        background-image: escape-svg($accordion-button-icon);
+      }
+    }
+
+    &:hover,
+    &:focus {
+      cursor: pointer;
+    }
+  }
+
+  &-body {
+    @include media-breakpoint-up(md) {
+      padding-right: _calc-rem(32px);
+      padding-left: _calc-rem(32px);
+    }
+  }
+}

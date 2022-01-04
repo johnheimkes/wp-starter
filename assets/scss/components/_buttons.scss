@@ -1,0 +1,56 @@
+%btn,
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: _calc-rem(18px) _calc-rem(23px);
+  border: 0;
+  border-radius: 4px;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, .25);
+  font-size: _calc-rem(16px);
+  transition: all .2s ease;
+  text-decoration: none;
+
+  &:hover {
+    cursor: pointer;
+  }
+
+  &--default {
+    background-color: $brand-red;
+    color: $white;
+    font-weight: 700;
+
+    &:hover,
+    &:focus {
+      background-color: $brand-red-dark;
+    }
+  }
+
+  & > i {
+    margin-left: _calc-rem(8px);
+  }
+
+  &--white {
+    background-color: $white;
+    color: $black;
+    font-weight: 700;
+
+    &:hover,
+    &:focus {
+      background-color: $white-70;
+    }
+  }
+}
+
+.link__arrow {
+  display: inline-block;
+  width: 16px;
+  height: 9px;
+  background: url('../../assets/images/arrow-red.svg') top left no-repeat;
+  position: relative;
+  top: -2px;
+}
+
+.no-box-shadow {
+  box-shadow: none;
+}
