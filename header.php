@@ -25,11 +25,13 @@ $logo = Options::getSiteOption('header-logo');
             <div class="navbar__wrapper">
                 <a class="navbar__brand" href="<?php echo home_url(); ?>" title="<?php bloginfo('name'); ?>">
                     <?php
-                    echo Util::getImageHTML(
-                        Media::getAttachmentByID($logo),
-                        'full',
-                        ['class' => 'header__logo']
-                    );
+                    if (! empty($logo)) {
+                        echo Util::getImageHTML(
+                            Media::getAttachmentByID($logo),
+                            'full',
+                            ['class' => 'header__logo']
+                        );
+                    }
                     ?>
                 </a>
                 <button class="navbar__toggle" type="button" data-toggle="mobile-menu" data-target="#primary-menu"
