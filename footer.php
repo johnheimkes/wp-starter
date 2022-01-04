@@ -14,23 +14,9 @@ use CW\App\Theme\Footer;
 // Get site options
 $options = Options::getSiteOptions();
 
-// Footer Top
 $top_logo = ACF::getField('footer_logo', $options);
 $phone    = ACF::getField('phone', $options);
 $email    = ACF::getField('email', $options);
-
-// Footer Bottom
-$facebook     = ACF::getField('socials_facebook-url', $options);
-$twitter      = ACF::getField('socials_twitter-url', $options);
-$pinterest    = ACF::getField('socials_pinterest-url', $options);
-$instagram    = ACF::getField('socials_instagram-url', $options);
-
-$socials = [
-    'facebook'  => $facebook,
-    'twitter'   => $twitter,
-    'pinterest' => $pinterest,
-    'instagram' => $instagram
-];
 ?>
 
 <footer class="footer" role="contentinfo">
@@ -67,26 +53,6 @@ $socials = [
                 ?>
             </ul>
         </div>
-
-        <?php if (! empty($socials)) : ?>
-            <div class="footer__socials">
-                <?php foreach ($socials as $key => $link) : ?>
-                    <a href="<?php echo esc_url($link); ?>" title="<?php echo $key; ?> url" target="_blank">
-                        <?php
-                        $url = CW_THEME_PATH_URL . '/assets/images/' . $key . '.svg';
-
-                        $context_options = [
-                            "ssl" => [
-                                "verify_peer"      => false,
-                                "verify_peer_name" => false,
-                            ],
-                        ];
-                        echo file_get_contents($url, false, stream_context_create($context_options));
-                        ?>
-                    </a>
-                <?php endforeach; ?>
-            </div>
-        <?php endif; ?>
 
         <div class="footer__right">
             <?php
