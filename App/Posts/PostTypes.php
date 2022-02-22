@@ -41,7 +41,7 @@ class PostTypes
             'new_item'           => sprintf(__('New %1$s', 'cw-starter'), $singular),
             'edit_item'          => sprintf(__('Edit %1$s', 'cw-starter'), $singular),
             'view_item'          => sprintf(__('View %1$s', 'cw-starter'), $plural),
-            'all_items'          => sprintf(__('%1$s', 'cw-starter'), $plural),
+            'all_items'          => sprintf(__('All %1$s', 'cw-starter'), $plural),
             'search_items'       => sprintf(__('search %1$s', 'cw-starter'), $plural),
             'parent_item_colon'  => sprintf(__('Parent %1$s:', 'cw-starter'), $plural),
             'not_found'          => sprintf(__('No %1$s found.', 'cw-starter'), $plural),
