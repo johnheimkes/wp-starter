@@ -53,7 +53,7 @@ composer dump-autoload
 ```
 
 ## Resources
-1. [WordPlate - Extended ACF](https://github.com/wordplate/extended-acf)
+1. [WordPlate - Extended ACF](https://github.com/wordplate/extended-acf/tree/11.2.0)
 2. [PSR-4 Autoloader](http://www.php-fig.org/psr/psr-4/)
 3. [PSR-2 PHP Coding Style Guide](http://www.php-fig.org/psr/psr-2/)
 4. [BEM Introduction](http://getbem.com/introduction/)
