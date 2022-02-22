@@ -2,6 +2,7 @@
   "name": "johnheimkes/wp-starter-theme",
   "description": "A WordPress starter theme.",
   "type": "wordpress-theme",
+  "minimum-stability": "dev",
   "config": {
     "vendor-dir": "vendor",
     "bin-dir": "bin"
