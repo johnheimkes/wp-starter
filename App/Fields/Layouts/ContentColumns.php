@@ -56,13 +56,13 @@ class ContentColumns extends Layouts
                       ColorPicker::make(__('Background Color', 'cw-starter'))
                                  ->defaultValue('#ffffff'),
                       RadioButton::make(__('Header Alignment', 'cw-starter'))
-                           ->instructions(__('Alignment of Headline, Subheading and Button', 'cw-starter'))
-                           ->choices([
-                               'left'   => 'Left',
-                               'center' => 'Center',
-                               'right'  => 'Right'
-                           ])
-                           ->defaultValue('left')
+                                 ->instructions(__('Alignment of Headline, Subheading and Button', 'cw-starter'))
+                                 ->choices([
+                                     'left'   => 'Left',
+                                     'center' => 'Center',
+                                     'right'  => 'Right'
+                                 ])
+                                 ->defaultValue('left')
                   ])
         );
     }
