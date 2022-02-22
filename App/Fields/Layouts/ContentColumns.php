@@ -3,7 +3,7 @@
 namespace CW\App\Fields\Layouts;
 
 use WordPlate\Acf\Fields\ColorPicker;
-use WordPlate\Acf\Fields\Radio;
+use WordPlate\Acf\Fields\RadioButton;
 use WordPlate\Acf\Fields\Group;
 use WordPlate\Acf\Fields\Layout;
 use WordPlate\Acf\Fields\PageLink;
@@ -55,7 +55,7 @@ class ContentColumns extends Layouts
                       $this->optionsTab(),
                       ColorPicker::make(__('Background Color', 'cw-starter'))
                                  ->defaultValue('#ffffff'),
-                      Radio::make(__('Header Alignment', 'cw-starter'))
+                      RadioButton::make(__('Header Alignment', 'cw-starter'))
                            ->instructions(__('Alignment of Headline, Subheading and Button', 'cw-starter'))
                            ->choices([
                                'left'   => 'Left',
