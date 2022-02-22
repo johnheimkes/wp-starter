@@ -34,4 +34,13 @@
   <!-- Use PSR-2 Coding Standards. -->
   <rule ref="PSR2"/>
 
+  <!-- The text domain to use for i18n. This should match what's listed in style.css. -->
+  <rule ref="WordPress.WP.I18n">
+    <properties>
+      <property name="text_domain" type="array">
+        <element value="cw-starter"/>
+      </property>
+    </properties>
+  </rule>
+
 </ruleset>
