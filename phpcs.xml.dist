@@ -24,6 +24,9 @@
   <!-- Only sniff PHP files. -->
   <arg name="extensions" value="php"/>
 
+  <!-- Specify UTF-8 encoding. -->
+  <arg name="encoding" value="UTF-8"/>
+
   <!-- Don't sniff the following directories or file types. -->
   <exclude-pattern>/.idea/*</exclude-pattern>
   <exclude-pattern>/bin/*</exclude-pattern>
@@ -50,13 +53,18 @@
   <config name="testVersion" value="7.4-8.0"/>
 
   <!-- Sniffs for deprecated WordPress code. -->
-  <rule ref="WordPress.WP.AlternativeFunctions" />
-  <rule ref="WordPress.WP.DeprecatedFunctions" />
-  <rule ref="WordPress.WP.DeprecatedClasses" />
-  <rule ref="WordPress.WP.DeprecatedParameters" />
-  <rule ref="WordPress.WP.DeprecatedParameterValues" />
+  <rule ref="WordPress.WP.AlternativeFunctions"/>
+  <rule ref="WordPress.WP.DeprecatedFunctions"/>
+  <rule ref="WordPress.WP.DeprecatedClasses"/>
+  <rule ref="WordPress.WP.DeprecatedParameters"/>
+  <rule ref="WordPress.WP.DeprecatedParameterValues"/>
 
   <!-- Config for the "deprecated" sniffs. The minimum supported WordPress version. This should match what's listed in style.css. Ref: https://github.com/WordPress/WordPress-Coding-Standards/wiki/Customizable-sniff-properties#minimum-wp-version-to-check-for-usage-of-deprecated-functions-classes-and-function-parameters -->
   <config name="minimum_supported_wp_version" value="5.7"/>
+
+  <!-- Ignore side effects in functions.php -->
+  <rule ref="PSR1.Files.SideEffects.FoundWithSymbols">
+    <exclude-pattern>./functions.php</exclude-pattern>
+  </rule>
 
 </ruleset>
