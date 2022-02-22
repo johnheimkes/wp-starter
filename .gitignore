@@ -8,7 +8,6 @@ vendor
 
 # Ignore build directory
 build
-# /languages/*.pot
 
 # Package Manager
 node_modules
@@ -19,3 +18,6 @@ node_modules
 thumbs.db
 .idea
 .env
+
+# Github Actions + WP-Engine deploy
+.github/workflows/wpengine.yml
