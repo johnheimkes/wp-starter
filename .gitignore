@@ -10,11 +10,9 @@ vendor
 build
 # /languages/*.pot
 
-# Node Package Manager
+# Package Manager
 node_modules
-
-# Bower Components
-bower_components
+.yarn/
 
 # Mac
 *.DS_Store
