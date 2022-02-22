@@ -3,12 +3,12 @@
 namespace CW\App\Fields\Layouts;
 
 use WordPlate\Acf\Fields\ColorPicker;
-use WordPlate\Acf\Fields\Radio;
+use WordPlate\Acf\Fields\RadioButton;
 use WordPlate\Acf\Fields\Group;
 use WordPlate\Acf\Fields\Layout;
 use WordPlate\Acf\Fields\PageLink;
 use WordPlate\Acf\Fields\Repeater;
-use WordPlate\Acf\Fields\Wysiwyg;
+use WordPlate\Acf\Fields\WysiwygEditor;
 use WordPlate\Acf\Fields\Text;
 
 /**
@@ -43,10 +43,10 @@ class ContentColumns extends Layouts
                       Repeater::make('Column')
                               ->instructions(__('Add up to four (4) columns containing text or image', 'cw-starter'))
                               ->fields([
-                                  Wysiwyg::make(__('Content', 'cw-starter'))
-                                         ->mediaUpload(true)
-                                         ->toolbar('simple')
-                                         ->required(),
+                                  WysiwygEditor::make(__('Content', 'cw-starter'))
+                                               ->mediaUpload(true)
+                                               ->toolbar('simple')
+                                               ->required(),
                               ])
                               ->buttonLabel(__('Add Column', 'cw-starter'))
                               ->layout('block')
@@ -55,14 +55,14 @@ class ContentColumns extends Layouts
                       $this->optionsTab(),
                       ColorPicker::make(__('Background Color', 'cw-starter'))
                                  ->defaultValue('#ffffff'),
-                      Radio::make(__('Header Alignment', 'cw-starter'))
-                           ->instructions(__('Alignment of Headline, Subheading and Button', 'cw-starter'))
-                           ->choices([
-                               'left'   => 'Left',
-                               'center' => 'Center',
-                               'right'  => 'Right'
-                           ])
-                           ->defaultValue('left')
+                      RadioButton::make(__('Header Alignment', 'cw-starter'))
+                                 ->instructions(__('Alignment of Headline, Subheading and Button', 'cw-starter'))
+                                 ->choices([
+                                     'left'   => 'Left',
+                                     'center' => 'Center',
+                                     'right'  => 'Right'
+                                 ])
+                                 ->defaultValue('left')
                   ])
         );
     }
