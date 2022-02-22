@@ -67,4 +67,9 @@
     <exclude-pattern>./functions.php</exclude-pattern>
   </rule>
 
+  <!-- This warning appears to be ignored already, so we might as well disable it. -->
+  <rule ref="Generic.Files.LineLength.TooLong">
+    <severity>0</severity>
+  </rule>
+
 </ruleset>
