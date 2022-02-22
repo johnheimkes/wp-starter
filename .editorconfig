@@ -19,3 +19,8 @@ indent_size = 2
 # -----------------------------------
 [*.php]
 indent_size = 4
+
+# Files that need whitespace at the end of lines
+# ----------------------------------------------
+[*.md]
+trim_trailing_whitespace = false
