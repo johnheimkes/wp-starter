@@ -147,11 +147,7 @@ function phpCodeSniffer() {
       .src(PATHS.php)
       .pipe(phpcs({
         bin: './vendor/squizlabs/php_codesniffer/bin/phpcs',
-        standard: 'PSR2',
-        warningSeverity: 0,
-        colors: 1,
-        exclude: ['Generic.Files.LineEndings'],
-        ignore: ['node_modules', 'build']
+        warningSeverity: 0
       }))
       // Log all problems that was found
       .pipe(phpcs.reporter('log'))
@@ -165,7 +161,6 @@ function phpCodeBeautifier() {
       .src(PATHS.php)
       .pipe(phpcbf({
         bin: './vendor/squizlabs/php_codesniffer/bin/phpcbf',
-        standard: 'PSR2',
         warningSeverity: 0
       }))
       .pipe(gulp.dest('.'))
