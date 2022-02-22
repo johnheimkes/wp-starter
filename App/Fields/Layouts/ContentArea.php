@@ -32,7 +32,7 @@ class ContentArea extends Layouts
                       Textarea::make(__('Description', 'cw-starter'))
                               ->rows(2),
                       WysiwygEditor::make(__('Content', 'cw-starter'))
-                             ->mediaUpload(true),
+                                   ->mediaUpload(true),
                       $this->optionsTab(),
                       ColorPicker::make(__('Background Color', 'cw-starter'))
                                  ->defaultValue('#FFFFFF')

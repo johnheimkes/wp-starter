@@ -44,9 +44,9 @@ class ContentColumns extends Layouts
                               ->instructions(__('Add up to four (4) columns containing text or image', 'cw-starter'))
                               ->fields([
                                   WysiwygEditor::make(__('Content', 'cw-starter'))
-                                         ->mediaUpload(true)
-                                         ->toolbar('simple')
-                                         ->required(),
+                                               ->mediaUpload(true)
+                                               ->toolbar('simple')
+                                               ->required(),
                               ])
                               ->buttonLabel(__('Add Column', 'cw-starter'))
                               ->layout('block')
