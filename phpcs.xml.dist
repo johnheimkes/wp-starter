@@ -43,4 +43,10 @@
     </properties>
   </rule>
 
+  <!-- Use WordPress PHP Compatibility. -->
+  <rule ref="PHPCompatibilityWP"/>
+
+  <!-- Set to the supported PHP version(s). -->
+  <config name="testVersion" value="7.4-8.0"/>
+
 </ruleset>
