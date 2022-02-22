@@ -24,7 +24,7 @@ class Footer
 
         if (empty($copyright)) {
             $output = sprintf(
-                '&copy %1$s %2$s. ' . __('All Rights Reserved.', 'storymate'),
+                '&copy %1$s %2$s. ' . __('All Rights Reserved.', 'cw-starter'),
                 date('Y'),
                 get_bloginfo('name')
             );
