@@ -36,16 +36,26 @@ class PostTypes
             'singular_name'      => $singular,
             'menu_name'          => $plural,
             'name_admin_bar'     => $singular,
+            // Translators: 1: post type singular name.
             'add_new'            => sprintf(__('Add %1$s', 'cw-starter'), $singular),
+            // Translators: 1: post type singular name.
             'add_new_item'       => sprintf(__('Add New %1$s', 'cw-starter'), $singular),
+            // Translators: 1: post type singular name.
             'new_item'           => sprintf(__('New %1$s', 'cw-starter'), $singular),
+            // Translators: 1: post type singular name.
             'edit_item'          => sprintf(__('Edit %1$s', 'cw-starter'), $singular),
+            // Translators: 1: post type plural name.
             'view_item'          => sprintf(__('View %1$s', 'cw-starter'), $plural),
+            // Translators: 1: post type plural name.
             'all_items'          => sprintf(__('All %1$s', 'cw-starter'), $plural),
+            // Translators: 1: post type plural name.
             'search_items'       => sprintf(__('search %1$s', 'cw-starter'), $plural),
+            // Translators: 1: post type plural name.
             'parent_item_colon'  => sprintf(__('Parent %1$s:', 'cw-starter'), $plural),
+            // Translators: 1: post type plural name.
             'not_found'          => sprintf(__('No %1$s found.', 'cw-starter'), $plural),
-            'not_found_in_trash' => sprintf(__('No %1$s found in Trash.', 'cw-starter'), $plural)
+            // Translators: 1: post type plural name.
+            'not_found_in_trash' => sprintf(__('No %1$s found in Trash.', 'cw-starter'), $plural),
         ];
 
         $defaults = [

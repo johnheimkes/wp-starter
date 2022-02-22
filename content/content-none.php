@@ -19,6 +19,7 @@
         if (is_home() && current_user_can('publish_posts')) {
             printf(
                 '<p>' . wp_kses(
+                    /* Translators: 1: link to WP admin new post page. */
                     __('Ready to publish your first post? <a href="%1$s">Get started here</a>.', 'cw-starter'),
                     [
                         'a' => [
