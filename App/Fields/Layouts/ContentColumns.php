@@ -8,7 +8,7 @@ use WordPlate\Acf\Fields\Group;
 use WordPlate\Acf\Fields\Layout;
 use WordPlate\Acf\Fields\PageLink;
 use WordPlate\Acf\Fields\Repeater;
-use WordPlate\Acf\Fields\Wysiwyg;
+use WordPlate\Acf\Fields\WysiwygEditor;
 use WordPlate\Acf\Fields\Text;
 
 /**
@@ -43,7 +43,7 @@ class ContentColumns extends Layouts
                       Repeater::make('Column')
                               ->instructions(__('Add up to four (4) columns containing text or image', 'cw-starter'))
                               ->fields([
-                                  Wysiwyg::make(__('Content', 'cw-starter'))
+                                  WysiwygEditor::make(__('Content', 'cw-starter'))
                                          ->mediaUpload(true)
                                          ->toolbar('simple')
                                          ->required(),

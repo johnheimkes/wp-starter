@@ -4,7 +4,7 @@ namespace CW\App\Fields\Layouts;
 
 use WordPlate\Acf\Fields\ColorPicker;
 use WordPlate\Acf\Fields\Layout;
-use WordPlate\Acf\Fields\Wysiwyg;
+use WordPlate\Acf\Fields\WysiwygEditor;
 use WordPlate\Acf\Fields\Textarea;
 use WordPlate\Acf\Fields\Text;
 
@@ -31,7 +31,7 @@ class ContentArea extends Layouts
                       Text::make(__('Headline', 'cw-starter')),
                       Textarea::make(__('Description', 'cw-starter'))
                               ->rows(2),
-                      Wysiwyg::make(__('Content', 'cw-starter'))
+                      WysiwygEditor::make(__('Content', 'cw-starter'))
                              ->mediaUpload(true),
                       $this->optionsTab(),
                       ColorPicker::make(__('Background Color', 'cw-starter'))
