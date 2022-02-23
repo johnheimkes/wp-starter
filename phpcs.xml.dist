@@ -72,4 +72,7 @@
     <severity>0</severity>
   </rule>
 
+  <!-- Do not allow inline PHP lines that do not end with a semicolon. -->
+  <rule ref="Squiz.PHP.EmbeddedPhp.NoSemicolon" />
+
 </ruleset>
