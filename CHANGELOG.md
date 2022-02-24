@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [3.0.0] - 2022-02-22
+### Added
+- PHPCS annotated ruleset
+
+### Changed
+- Updated wordplate/acf to v 11.2.0
+- Yarn/NPM package tooling updates
+- Yarn 3 support
+- Minor i18n fixes
+
 ## [2.4.0] - 2019-03-29
 ### Changed
 - Updated Gulp to v4

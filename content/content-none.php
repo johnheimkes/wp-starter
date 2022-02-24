@@ -18,23 +18,30 @@
         <?php
         if (is_home() && current_user_can('publish_posts')) {
             printf(
-                __(
-                    '<p>Ready to publish your first post? <a href="%1$s">Get started here</a>.</p>',
-                    'cw-starter'
-                ),
+                '<p>' . wp_kses(
+                    /* Translators: 1: link to WP admin new post page. */
+                    __('Ready to publish your first post? <a href="%1$s">Get started here</a>.', 'cw-starter'),
+                    [
+                        'a' => [
+                            'href' => [],
+                        ],
+                    ]
+                ) . '</p>',
                 esc_url(admin_url('post-new.php'))
             );
         } elseif (is_search()) {
-            _e(
-                '<p>Sorry, but nothing matched your search terms. Please try again with some different keywords.</p>',
-                'cw-starter'
-            );
+            ?>
+            <p>
+                <?php esc_html_e('Sorry, but nothing matched your search terms. Please try again with some different keywords.', 'cw-starter'); ?>
+            </p>
+            <?php
             get_search_form();
         } else {
-            _e(
-                '<p>It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help.</p>',
-                'cw-starter'
-            );
+            ?>
+            <p>
+                <?php esc_html_e('It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help.', 'cw-starter'); ?>
+            </p>
+            <?php
             get_search_form();
         }
         ?>

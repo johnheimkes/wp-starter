@@ -1,7 +1,7 @@
 # Camping World Starter Theme
 Starter WordPress theme. Features [Bootstrap for Sass](https://github.com/twbs/bootstrap-sass), SCSS compiler, JS linting and minifying and class based functions.php
 
-Requires a minimum of WordPress 5.0.
+Requires a minimum of WordPress 5.7.
 
 WP Starter Theme is built with **Composer** and **Gulp** usage in mind and is the recommended way to use this theme.
 
