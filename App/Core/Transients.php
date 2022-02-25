@@ -14,7 +14,7 @@ use CW\App\Interfaces\WordPressHooks;
 class Transients implements WordPressHooks
 {
 
-    const KEY = 'cw_transient_keys';
+    public const KEY = 'cw_transient_keys';
 
     public $transientKeys = [];
 
