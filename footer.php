@@ -1,21 +1,73 @@
 <?php
+
 /**
  * The template for displaying the footer.
  *
- * @package JBH
+ * @package CW
  */
+
+use CW\App\Fields\ACF;
+use CW\App\Fields\Options;
+use CW\App\Fields\Util;
+use CW\App\Media;
+use CW\App\Theme\Footer;
+
+// Get site options
+$options = Options::getSiteOptions();
+
+$top_logo = ACF::getField('footer_logo', $options);
+$phone    = ACF::getField('phone', $options);
+$email    = ACF::getField('email', $options);
 ?>
 
 <footer class="footer" role="contentinfo">
     <div class="container">
-        <div class="footer__copyright">
-            <?php
+        <?php
+        if (! empty($top_logo)) {
             printf(
-                '&copy %1$s %2$s. ' . __('All Rights Reserved.', 'jbh-starter'),
-                date('Y'),
-                get_bloginfo('name')
+                '<div class="footer__logo">%1$s</div>',
+                Util::getImageHTML(
+                    Media::getAttachmentByID($top_logo),
+                    'medium_large'
+                )
             );
+        }
+        ?>
+
+        <div class="footer__contact">
+            <ul>
+                <?php
+                if (! empty($phone)) {
+                    printf(
+                        '<li><span class="icon-phone icon-footer"></span><a href="tel:%2$s" class=footer__contact-phone">%1$s</a></li>',
+                        esc_html($phone),
+                        preg_replace('/[^0-9]/', '', $phone)
+                    );
+                }
+
+                if (! empty($email)) {
+                    printf(
+                        '<li><span class="icon-email icon-footer"></span><a href="mailto:%1$s" class="footer__contact-email">%1$s</a></li>',
+                        sanitize_email($email)
+                    );
+                }
+                ?>
+            </ul>
+        </div>
+
+        <div class="footer__right">
+            <?php
+            wp_nav_menu([
+                'theme_location'  => 'footer',
+                'menu_class'      => 'footer__menu',
+                'container_class' => 'footer__menu-wrapper',
+                'depth'           => 1
+            ]);
             ?>
+        </div>
+
+        <div class="footer__copyright">
+            <?php echo Footer::getCopyright(); ?>
         </div>
     </div>
 </footer>

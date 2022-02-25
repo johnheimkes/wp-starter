@@ -1,9 +1,10 @@
 <?php
+
 /**
  * @phpcs:disable PSR1.Methods.CamelCapsMethodName.NotCamelCaps
  */
 
-namespace JBH\App\Menus;
+namespace CW\App\Menus;
 
 use Walker_Nav_Menu;
 
@@ -11,11 +12,10 @@ use Walker_Nav_Menu;
  * Class MenuWalker
  * A custom menu walker for the Foundation menu structure.
  *
- * @package JBH\App
+ * @package CW\App
  */
 class PrimaryMenuWalker extends Walker_Nav_Menu
 {
-
     public function __construct()
     {
         add_filter('nav_menu_css_class', [$this, 'navMenuCssClasses'], 10, 3);
@@ -96,7 +96,7 @@ class PrimaryMenuWalker extends Walker_Nav_Menu
         if ('primary' !== $args->theme_location) {
             return $title;
         }
-            
+
         if ($args->walker->has_children && $depth === 0) {
             $title .= ' <span class="caret"></span>';
         }

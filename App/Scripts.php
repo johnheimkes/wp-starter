@@ -1,17 +1,17 @@
 <?php
 
-namespace JBH\App;
+namespace CW\App;
 
-use JBH\App\Interfaces\WordPressHooks;
+use CW\App\Interfaces\WordPressHooks;
+use DirectoryIterator;
 
 /**
  * Class Scripts
  *
- * @package JBH\App
+ * @package CW\App
  */
 class Scripts implements WordPressHooks
 {
-
     /**
      * Add class hooks.
      */
@@ -28,7 +28,7 @@ class Scripts implements WordPressHooks
     {
         /**
          * wp_enqueue_script(
-         * 'jbh-vendor',
+         * 'cw-vendor',
          * get_stylesheet_directory_uri() . '/build/js/vendor.min.js',
          * ['jquery'],
          * THEME_VERSION,
@@ -42,13 +42,29 @@ class Scripts implements WordPressHooks
             $filename = '';
         }
 
+        $js_dir = new DirectoryIterator(get_stylesheet_directory() . '/build/js');
+
+        foreach ($js_dir as $file) {
+            if (pathinfo($file, PATHINFO_EXTENSION) === 'js') {
+                $fullName = basename($file);
+                $name     = substr(basename($fullName), 0, strpos(basename($fullName), '.'));
+
+                wp_enqueue_script(
+                    $name,
+                    get_template_directory_uri() . '/build/js/' . $fullName,
+                    ['jquery'],
+                    null,
+                    true
+                );
+            }
+        }
+
         wp_enqueue_script(
-            'jbh-theme',
-            get_stylesheet_directory_uri() . "/build/js/theme{$filename}.js",
-            ['jquery'],
-            THEME_VERSION,
+            'cw-slick',
+            'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js',
             true
         );
+
 
         if (is_singular() && comments_open() && get_option('thread_comments')) {
             wp_enqueue_script('comment-reply');
@@ -60,11 +76,42 @@ class Scripts implements WordPressHooks
      */
     public function enqueueStyles()
     {
+        $css_dir = new DirectoryIterator(get_stylesheet_directory() . '/build/css');
+
+        foreach ($css_dir as $file) {
+            if (pathinfo($file, PATHINFO_EXTENSION) === 'css') {
+                $fullName = basename($file);
+                $name     = substr(basename($fullName), 0, strpos(basename($fullName), '.'));
+
+                if ($name === 'editor') {
+                    continue;
+                }
+
+                wp_enqueue_style(
+                    $name,
+                    get_template_directory_uri() . '/build/css/' . $fullName,
+                    false,
+                    null
+                );
+            }
+        }
+
         wp_enqueue_style(
-            'jbh-styles',
-            get_stylesheet_directory_uri() . '/build/css/theme.min.css',
-            [],
-            THEME_VERSION
+            'google-fonts',
+            'https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap',
+            false
+        );
+
+        wp_enqueue_style(
+            'slick',
+            'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css',
+            false
+        );
+
+        wp_enqueue_style(
+            'slick-theme',
+            'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css',
+            false
         );
     }
 }

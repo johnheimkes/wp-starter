@@ -1,0 +1,22 @@
+// Responsive Text
+@mixin responsive-text($map) {
+  font-size: _calc-rem(map-get($map, sm));
+
+  @if map-has-key($map, 'md') {
+    @media (min-width: map-get($container-max-widths, 'md')) {
+      font-size: _calc-rem(map-get($map, md));
+    }
+  }
+
+  @if map-has-key($map, 'lg') {
+    @media (min-width: map-get($container-max-widths, 'lg')) {
+      font-size: _calc-rem(map-get($map, lg));
+    }
+  }
+
+  @if map-has-key($map, 'xl') {
+    @media (min-width: map-get($container-max-widths, 'xl')) {
+      font-size: _calc-rem(map-get($map, xl));
+    }
+  }
+}

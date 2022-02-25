@@ -1,20 +1,19 @@
 <?php
 
-namespace JBH\App\Core;
+namespace CW\App\Core;
 
-use JBH\App\Interfaces\WordPressHooks;
+use CW\App\Interfaces\WordPressHooks;
 
 /**
  * Class Transients
  *
  * Class for handling transient data in the theme
  *
- * @package JBH\App\Core
+ * @package CW\App\Core
  */
 class Transients implements WordPressHooks
 {
-
-    const KEY = 'jbh_transient_keys';
+    public const KEY = 'cw_transient_keys';
 
     public $transientKeys = [];
 

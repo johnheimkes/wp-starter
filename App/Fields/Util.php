@@ -1,17 +1,16 @@
 <?php
 
-namespace JBH\App\Fields;
+namespace CW\App\Fields;
 
-use JBH\App\Media;
+use CW\App\Media;
 
 /**
  * Class Util
  *
- * @package JBH\App\Fields
+ * @package CW\App\Fields
  */
 class Util
 {
-
     /**
      * Wraps data in HTML w/ optional attributes / escaping.
      *
@@ -125,7 +124,7 @@ class Util
             'url( ' . (! empty($attachment) ? esc_url($src) : '') . ')',
             ACF::getField('background_repeat', $data, 'no-repeat'),
             ACF::getField('background_position', $data, 'center center'),
-            ACF::getField('background_size', $data, 'auto auto')
+            ACF::getField('background_size', $data, 'cover')
         );
 
         return $styles;
@@ -146,7 +145,7 @@ class Util
             return $output;
         }
         $defaults = [
-            'class' => 'btn btn-primary',
+            'class' => 'btn btn--default',
         ];
         $atts     = wp_parse_args($args, $defaults);
         $output   = sprintf(

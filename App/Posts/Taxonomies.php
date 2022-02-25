@@ -1,15 +1,14 @@
 <?php
 
-namespace JBH\App\Posts;
+namespace CW\App\Posts;
 
 /**
  * Class Taxonomies
  *
- * @package JBH\App\Posts
+ * @package CW\App\Posts
  */
 class Taxonomies
 {
-
     /**
      * Taxonomies constructor.
      *
@@ -17,8 +16,8 @@ class Taxonomies
      *
      * Taxonomies::registerTaxonomy(
      * 'location',
-     * __( 'Location', 'jbh-starter' ),
-     * __( 'Locations', 'jbh-starter' ),
+     * __( 'Location', 'cw-starter' ),
+     * __( 'Locations', 'cw-starter' ),
      * [ 'project' ]
      * );
      *
@@ -34,14 +33,22 @@ class Taxonomies
             'name'              => $plural,
             'singular_name'     => $singular,
             'menu_name'         => $plural,
-            'search_items'      => sprintf(__('Search %1$s', 'jbh-starter'), $plural),
-            'all_items'         => sprintf(__('All %1$s', 'jbh-starter'), $plural),
-            'parent_item'       => sprintf(__('Parent %1$s', 'jbh-starter'), $singular),
-            'parent_item_colon' => sprintf(__('Parent %1$s:', 'jbh-starter'), $singular),
-            'edit_item'         => sprintf(__('Edit %1$s', 'jbh-starter'), $singular),
-            'update_item'       => sprintf(__('Update %1$s', 'jbh-starter'), $singular),
-            'add_new_item'      => sprintf(__('Add New %1$s', 'jbh-starter'), $singular),
-            'new_item_name'     => sprintf(__('New %1$s Name', 'jbh-starter'), $singular)
+            // Translators: 1: taxonomy plural name.
+            'search_items'      => sprintf(__('Search %1$s', 'cw-starter'), $plural),
+            // Translators: 1: taxonomy plural name.
+            'all_items'         => sprintf(__('All %1$s', 'cw-starter'), $plural),
+            // Translators: 1: taxonomy singular name.
+            'parent_item'       => sprintf(__('Parent %1$s', 'cw-starter'), $singular),
+            // Translators: 1: taxonomy singular name.
+            'parent_item_colon' => sprintf(__('Parent %1$s:', 'cw-starter'), $singular),
+            // Translators: 1: taxonomy singular name.
+            'edit_item'         => sprintf(__('Edit %1$s', 'cw-starter'), $singular),
+            // Translators: 1: taxonomy singular name.
+            'update_item'       => sprintf(__('Update %1$s', 'cw-starter'), $singular),
+            // Translators: 1: taxonomy singular name.
+            'add_new_item'      => sprintf(__('Add New %1$s', 'cw-starter'), $singular),
+            // Translators: 1: taxonomy singular name.
+            'new_item_name'     => sprintf(__('New %1$s Name', 'cw-starter'), $singular)
         ];
 
         $defaults = [

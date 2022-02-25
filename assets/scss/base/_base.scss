@@ -7,4 +7,25 @@
 body {
   word-wrap: break-word;
   text-rendering: optimizeLegibility;
+  font-family: 'Montserrat', sans-serif;
+  color: $brand-gray-dark;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+%flex-row {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+%flex-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }

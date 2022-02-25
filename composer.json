@@ -2,17 +2,34 @@
   "name": "johnheimkes/wp-starter-theme",
   "description": "A WordPress starter theme.",
   "type": "wordpress-theme",
+  "prefer-stable": true,
+  "minimum-stability": "dev",
   "config": {
     "vendor-dir": "vendor",
-    "bin-dir": "bin"
+    "bin-dir": "bin",
+    "sort-packages": true,
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    }
   },
   "autoload": {
     "psr-4": {
-      "JBH\\": ""
+      "CW\\": ""
     }
   },
   "require": {
-    "squizlabs/php_codesniffer": "*",
-    "wordplate/acf": "^8.4"
+    "wordplate/acf": "^11.2",
+    "mmucklo/krumo": "*"
+  },
+  "require-dev": {
+    "dealerdirect/phpcodesniffer-composer-installer": "*",
+    "phpcompatibility/phpcompatibility-wp": "*",
+    "squizlabs/php_codesniffer": "^3.6",
+    "wp-coding-standards/wpcs": "*"
+  },
+  "scripts": {
+    "format": "@php ./vendor/squizlabs/php_codesniffer/bin/phpcbf --report=summary,source .",
+    "lint": "@php ./vendor/squizlabs/php_codesniffer/bin/phpcs --report=summary,source .",
+    "lint-errors": "@lint -n"
   }
 }

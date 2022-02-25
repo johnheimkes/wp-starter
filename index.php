@@ -1,4 +1,5 @@
 <?php
+
 /**
  * The main template file.
  *
@@ -8,7 +9,7 @@
  * E.g., it puts together the home page when no home.php file exists.
  * Learn more: http://codex.wordpress.org/Template_Hierarchy
  *
- * @package JBH
+ * @package CW
  */
 
 get_header(); ?>

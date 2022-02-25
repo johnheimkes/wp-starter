@@ -1,17 +1,16 @@
 <?php
 
-namespace JBH\App;
+namespace CW\App;
 
-use JBH\App\Interfaces\WordPressHooks;
+use CW\App\Interfaces\WordPressHooks;
 
 /**
  * Class Shortcodes
  *
- * @package JBH\App
+ * @package CW\App
  */
 class Shortcodes implements WordPressHooks
 {
-
     /**
      * Add class hooks.
      */

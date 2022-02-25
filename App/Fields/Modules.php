@@ -1,23 +1,22 @@
 <?php
 
-namespace JBH\App\Fields;
+namespace CW\App\Fields;
 
-use JBH\App\Interfaces\WordPressHooks;
+use CW\App\Interfaces\WordPressHooks;
 
 /**
  * Class Modules
  *
- * @package JBH\App\Fields
+ * @package CW\App\Fields
  */
 class Modules implements WordPressHooks
 {
-
     /**
      * Add class hooks.
      */
     public function addHooks()
     {
-        add_action('jbh/modules/output', [$this, 'outputFlexibleModules']);
+        add_action('cw/modules/output', [$this, 'outputFlexibleModules']);
         add_action('admin_head', [$this, 'disableClassicEditor']);
         add_filter('gutenberg_can_edit_post_type', [$this, 'disableGutenberg'], 10, 2);
         add_filter('use_block_editor_for_post_type', [$this, 'disableGutenberg'], 10, 2);
@@ -93,6 +92,7 @@ class Modules implements WordPressHooks
     {
         $disabled_templates = [
             'templates/page-builder.php',
+            'templates/about.php'
         ];
 
         if (empty($id)) {

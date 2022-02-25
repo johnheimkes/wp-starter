@@ -1,6 +1,6 @@
 <?php
 
-namespace JBH\App\Fields\Options;
+namespace CW\App\Fields\Options;
 
 use WordPlate\Acf\Fields\Tab;
 use WordPlate\Acf\Fields\Image;
@@ -8,7 +8,7 @@ use WordPlate\Acf\Fields\Image;
 /**
  * Class Branding
  *
- * @package JBH\App\Fields\Options
+ * @package CW\App\Fields\Options
  */
 class Branding
 {
@@ -20,13 +20,13 @@ class Branding
     public function fields()
     {
         return apply_filters(
-            'jbh/options/branding',
+            'cw/options/branding',
             [
                 Tab::make('Branding')
-                    ->placement('left'),
-                Image::make('Site Logo')
-                    ->returnFormat('array')
-                    ->previewSize('thumbnail')
+                   ->placement('left'),
+                Image::make('Header Logo')
+                     ->returnFormat('array')
+                     ->previewSize('thumbnail')
             ]
         );
     }

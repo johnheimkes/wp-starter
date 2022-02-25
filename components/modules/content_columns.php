@@ -1,0 +1,74 @@
+<?php
+
+/**
+ * ACF Module: Content columns
+ *
+ * @global $data
+ */
+
+use CW\App\Fields\ACF;
+use CW\App\Fields\Util;
+
+$headline     = ACF::getField('headline', $data);
+$subheading   = ACF::getField('subheading', $data);
+$btn_title    = ACF::getField('button_title', $data);
+$btn_link     = ACF::getField('button_link', $data);
+$columns      = ACF::getRowsLayout('column', $data);
+$background   = ACF::getField('background-color', $data);
+$header_align = ACF::getField('header-alignment', $data);
+
+switch ($header_align) {
+    case 'center':
+        $header_class = 'content-columns__header--center';
+        break;
+    case 'right':
+        $header_class = 'content-columns__header--right';
+        break;
+    default:
+        $header_class = 'content-columns__header--left';
+}
+
+$col_flex = '';
+if (count($columns) === 1) {
+    $col_flex = 'no-flex';
+}
+?>
+
+<div class="module content-columns" style="background-color: <?php echo esc_attr($background); ?>;">
+    <div class="container">
+        <div class="content-columns__header <?php echo $header_class; ?>">
+            <?php
+            if (! empty($headline)) {
+                echo nl2br(Util::getHTML(
+                    $headline,
+                    'h2',
+                    ['class' => 'content-columns__title hdg hdg--3']
+                ));
+            }
+
+            if (! empty($subheading)) {
+                echo nl2br(Util::getHTML(
+                    $subheading,
+                    'h3',
+                    ['class' => 'content-columns__subheading hdg hdg--2']
+                ));
+            }
+            ?>
+            <?php if (! empty($btn_link) && ! empty($btn_title)) : ?>
+                <div class="content-columns__cta">
+                    <a href="<?php echo get_permalink($btn_link); ?>"
+                       class="btn btn--default"><?php echo esc_html($btn_title); ?></a>
+                </div>
+            <?php endif; ?>
+        </div>
+        <div class="row content-columns__columns">
+            <?php foreach ($columns as $column) : ?>
+                <div class="col-md <?php echo $col_flex; ?>">
+                    <div class="content-columns__column entry__content">
+                        <?php echo apply_filters('the_content', $column['content']); ?>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</div>

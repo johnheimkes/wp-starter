@@ -1,7 +1,7 @@
-# John's Starter Theme
+# Camping World Starter Theme
 Starter WordPress theme. Features [Bootstrap for Sass](https://github.com/twbs/bootstrap-sass), SCSS compiler, JS linting and minifying and class based functions.php
 
-Requires a minimum of WordPress 5.0.
+Requires a minimum of WordPress 5.7.
 
 WP Starter Theme is built with **Composer** and **Gulp** usage in mind and is the recommended way to use this theme.
 
@@ -53,7 +53,7 @@ composer dump-autoload
 ```
 
 ## Resources
-1. [WordPlate - Extended ACF](https://github.com/wordplate/extended-acf)
+1. [WordPlate - Extended ACF](https://github.com/wordplate/extended-acf/tree/11.2.0)
 2. [PSR-4 Autoloader](http://www.php-fig.org/psr/psr-4/)
 3. [PSR-2 PHP Coding Style Guide](http://www.php-fig.org/psr/psr-2/)
 4. [BEM Introduction](http://getbem.com/introduction/)

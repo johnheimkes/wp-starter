@@ -8,16 +8,16 @@ vendor
 
 # Ignore build directory
 build
-# /languages/*.pot
 
-# Node Package Manager
+# Package Manager
 node_modules
-
-# Bower Components
-bower_components
+.yarn/
 
 # Mac
 *.DS_Store
 thumbs.db
 .idea
 .env
+
+# Github Actions + WP-Engine deploy
+.github/workflows/wpengine.yml

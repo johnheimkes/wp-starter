@@ -1,9 +1,11 @@
 <?php
+
 /**
  * The template used for displaying page content in page.php
  *
- * @package JBH
+ * @package CW
  */
+
 ?>
 
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
@@ -16,7 +18,7 @@
         <?php
         the_content();
         wp_link_pages([
-            'before' => '<div class="page-links">' . __('Pages:', 'jbh-starter'),
+            'before' => '<div class="page-links">' . __('Pages:', 'cw-starter'),
             'after'  => '</div>',
         ]);
         ?>

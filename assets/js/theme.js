@@ -1,12 +1,13 @@
 /**
  * Custom JS Scripts
  *
- * @package JBH
+ * @package CW
  */
 
 (function () {
 
   // Initialize Javascript modules here.
   // jsModule.init();
+  mobileNavigation.init();
 
 })();

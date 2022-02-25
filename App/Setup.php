@@ -1,17 +1,16 @@
 <?php
 
-namespace JBH\App;
+namespace CW\App;
 
-use JBH\App\Interfaces\WordPressHooks;
+use CW\App\Interfaces\WordPressHooks;
 
 /**
  * Class Setup
  *
- * @package JBH\App
+ * @package CW\App
  */
 class Setup implements WordPressHooks
 {
-
     /**
      * Add class hooks.
      */
@@ -19,6 +18,7 @@ class Setup implements WordPressHooks
     {
         add_action('init', [$this, 'registerMenus']);
         add_action('widgets_init', [$this, 'registerSidebars'], 5);
+        add_action('after_setup_theme', [$this, 'adminBarCheck']);
     }
 
     /**
@@ -26,7 +26,8 @@ class Setup implements WordPressHooks
      */
     public function registerMenus()
     {
-        register_nav_menu('primary', __('Primary', 'jbh-starter'));
+        register_nav_menu('primary', __('Primary', 'cw-starter'));
+        register_nav_menu('footer', __('Footer Bottom', 'cw-starter'));
     }
 
     /**
@@ -37,11 +38,21 @@ class Setup implements WordPressHooks
         register_sidebar(
             [
                 'id'            => 'primary',
-                'name'          => __('Sidebar', 'jbh-starter'),
-                'description'   => __('Main sidebar area displayed on right side of page via trigger.', 'jbh-starter'),
+                'name'          => __('Sidebar', 'cw-starter'),
+                'description'   => __('Main sidebar area displayed on right side of page via trigger.', 'cw-starter'),
                 'before_widget' => '<div id="%1$s" class="widget %2$s">',
                 'after_widget'  => '</div>',
             ]
         );
+    }
+
+    /**
+     * Hide admin bar from all non-admins
+     */
+    public function adminBarCheck()
+    {
+        if (! current_user_can('administrator') && ! is_admin()) {
+            show_admin_bar(false);
+        }
     }
 }
