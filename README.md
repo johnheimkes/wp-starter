@@ -7,20 +7,21 @@ WP Starter Theme is built with **Composer** and **Gulp** usage in mind and is th
 
 ## What tools do I need to use the theme?
 1. [Node.js](https://github.com/ModernClimate/mc-wp-starter-theme/wiki/Install-Node.js)
-1. [Yarn](https://yarnpkg.com/en/docs/install)
+1. [Yarn](https://yarnpkg.com/getting-started/install)
 2. [Composer](https://getcomposer.org/doc/00-intro.md#globally)
 
 ## Instructions
 1. `$ yarn install` :  Install yarn packages _(postinstall will run composer install and gulp build)_
-exports.vendor      = buildScriptsVendor;
-exports.theme       = buildScriptsTheme;
-exports.styles      = buildStyles;
-exports.scriptsLint = scriptsLint;
-exports.sassLint    = stylesLint;
-exports.phpcs       = phpCodeSniffer;
-exports.js          = js;
-exports.build       = build;
-exports.watch       = watch;
+   exports.vendor      = buildScriptsVendor;
+   exports.theme       = buildScriptsTheme;
+   exports.styles      = buildStyles;
+   exports.scriptsLint = scriptsLint;
+   exports.sassLint    = stylesLint;
+   exports.phpcs       = phpCodeSniffer;
+   exports.js          = js;
+   exports.build       = build;
+   exports.watch       = watch;
+2. `$ gulp build` : test your install.
 ## Gulp Commands
 All minified assets are created to the `/build/` directory of the theme.
 
@@ -30,7 +31,7 @@ All minified assets are created to the `/build/` directory of the theme.
 
 `$ gulp watchDev` : Similar to `watch`, does not minify /js/theme files.
 
-`$ gulp scriptsLint` : Runs linters on files in assets/js 
+`$ gulp scriptsLint` : Runs linters on files in assets/js
 
 `$ gulp sassLint` : Runs linters on files in assets/scss
 
@@ -53,9 +54,9 @@ composer dump-autoload
 ```
 
 ## Resources
-1. [WordPlate - Extended ACF](https://github.com/wordplate/extended-acf/tree/11.2.0)
-2. [PSR-4 Autoloader](http://www.php-fig.org/psr/psr-4/)
-3. [PSR-2 PHP Coding Style Guide](http://www.php-fig.org/psr/psr-2/)
+1. [WordPlate - Extended ACF (v11.2)](https://github.com/wordplate/extended-acf/tree/11.2.0)
+2. [PSR-4 Autoloader](https://www.php-fig.org/psr/psr-4/)
+3. [PSR-12 PHP Coding Style Guide](https://www.php-fig.org/psr/psr-12/)
 4. [BEM Introduction](http://getbem.com/introduction/)
 5. [Sass 7-1 Pattern](https://sass-guidelin.es/#the-7-1-pattern)
 6. [Sass Lint](https://github.com/sasstools/sass-lint)
@@ -66,6 +67,6 @@ composer dump-autoload
 ## Copyright and License
 The following resources are included or used in part within the theme package.
 
-* [Underscores](http://underscores.me/) by Automattic, Inc. - Licensed under the [GPL, version 2 or later](http://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
+* [Underscores](https://underscores.me/) by Automattic, Inc. - Licensed under the [GPL, version 2 or later](http://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
 
 All other resources and theme elements are licensed under the [GNU GPL](http://www.gnu.org/licenses/old-licenses/gpl-2.0.html), version 2 or later.
