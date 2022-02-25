@@ -13,7 +13,6 @@ use CW\App\Interfaces\WordPressHooks;
  */
 class Init implements \IteratorAggregate
 {
-
     /**
      * A container for objects that implement WordPressHooks interface
      *

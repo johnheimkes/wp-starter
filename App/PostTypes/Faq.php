@@ -12,7 +12,6 @@ use CW\App\Posts\PostTypes;
  */
 class Faq implements WordPressHooks
 {
-
     public function addHooks()
     {
         add_action('init', [$this, 'registerFaq']);

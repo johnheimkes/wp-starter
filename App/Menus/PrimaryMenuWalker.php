@@ -15,7 +15,6 @@ use Walker_Nav_Menu;
  */
 class PrimaryMenuWalker extends Walker_Nav_Menu
 {
-
     public function __construct()
     {
         add_filter('nav_menu_css_class', [$this, 'navMenuCssClasses'], 10, 3);
