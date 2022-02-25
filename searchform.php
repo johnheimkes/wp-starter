@@ -1,9 +1,11 @@
 <?php
+
 /**
  * Default search form.
  *
  * @package CW
  */
+
 ?>
 
 <form role="search" method="get" id="searchform" class="searchform" action="<?php echo get_home_url(); ?>">

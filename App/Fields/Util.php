@@ -11,7 +11,6 @@ use CW\App\Media;
  */
 class Util
 {
-
     /**
      * Wraps data in HTML w/ optional attributes / escaping.
      *

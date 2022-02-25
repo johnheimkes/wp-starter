@@ -11,7 +11,6 @@ use CW\App\Interfaces\WordPressHooks;
  */
 abstract class RegisterFieldGroups implements WordPressHooks
 {
-
     /**
      * Add class hooks.
      */

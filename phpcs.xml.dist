@@ -34,8 +34,8 @@
   <exclude-pattern>/node_modules/*</exclude-pattern>
   <exclude-pattern>/vendor/*</exclude-pattern>
 
-  <!-- Use PSR-2 Coding Standards. -->
-  <rule ref="PSR2"/>
+  <!-- Use PSR-12 Coding Standards. -->
+  <rule ref="PSR12"/>
 
   <!-- The text domain to use for i18n. This should match what's listed in style.css. -->
   <rule ref="WordPress.WP.I18n">

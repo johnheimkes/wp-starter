@@ -1,4 +1,5 @@
 <?php
+
 /**
  * The template for displaying comments.
  * If the current post is protected by a password and

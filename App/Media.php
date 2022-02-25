@@ -11,7 +11,6 @@ use CW\App\Interfaces\WordPressHooks;
  */
 class Media implements WordPressHooks
 {
-
     public function __construct()
     {
         $this->addImageSizes();

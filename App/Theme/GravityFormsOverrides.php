@@ -11,7 +11,6 @@ use CW\App\Interfaces\WordPressHooks;
  */
 class GravityFormsOverrides implements WordPressHooks
 {
-
     public function addHooks()
     {
         add_filter('gform_submit_button', [$this, 'changeSubmitButtonElement'], 10, 2);

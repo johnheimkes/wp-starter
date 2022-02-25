@@ -11,7 +11,6 @@ use CW\App\Interfaces\WordPressHooks;
  */
 class Integrations implements WordPressHooks
 {
-
     public function addHooks()
     {
         add_action('wp_head', [$this, 'hotjarEmbed'], 20);

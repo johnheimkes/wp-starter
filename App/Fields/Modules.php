@@ -11,7 +11,6 @@ use CW\App\Interfaces\WordPressHooks;
  */
 class Modules implements WordPressHooks
 {
-
     /**
      * Add class hooks.
      */

@@ -11,7 +11,6 @@ use CW\App\Interfaces\WordPressHooks;
  */
 class Options implements WordPressHooks
 {
-
     /**
      * Add class hooks.
      */

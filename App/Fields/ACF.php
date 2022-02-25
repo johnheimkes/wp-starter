@@ -11,7 +11,6 @@ use CW\App\Interfaces\WordPressHooks;
  */
 class ACF implements WordPressHooks
 {
-
     /**
      * Add hooks.
      */

@@ -9,7 +9,6 @@ namespace CW\App\Posts;
  */
 class PostTypes
 {
-
     /**
      * PostTypes constructor.
      *

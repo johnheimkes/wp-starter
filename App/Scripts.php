@@ -12,7 +12,6 @@ use DirectoryIterator;
  */
 class Scripts implements WordPressHooks
 {
-
     /**
      * Add class hooks.
      */
