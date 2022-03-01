@@ -134,4 +134,64 @@ class ACF implements WordPressHooks
 
         return false;
     }
+
+    /**
+     * Transform the shape of a get_post_meta array, to that of the getPostMeta method.
+     *
+     * "Flattens" the meta value from a single member,
+     * 0 indexed array, to the actual value.
+     * Optionally removes ACF Field Key Rows from the return.
+     *
+     * This method does no validation on your input array,
+     * it is assumed that you are passing in an appropriately shaped array
+     * obtained via get_post_meta.
+     *
+     * Example post meta array structure...
+     *     $post_meta = [
+     *         'event_start_date'  => [
+     *             0 => '20220812',
+     *         ],
+     *         'event_end_date'    => [
+     *             0 => '20220814',
+     *         ],
+     *     ];
+     *
+     * Example transformed array structure...
+     *     $transformed = [
+     *         'event_start_date' => '20220812',
+     *         'event_end_date'   => '20220814',
+     *     ];
+     *
+     * @param array $post_meta           Array of meta as returned by get_post_meta.
+     * @param bool  $strip_field_key_row Whether to remove ACF Field Key Rows.
+     *
+     * @return array The transformed array.
+     */
+    public static function transform(array $post_meta, bool $strip_field_key_row = true): array
+    {
+        if (empty($post_meta)) {
+            return $post_meta;
+        }
+
+        $transformed = [];
+
+        /**
+         * @var string $meta_key   The post meta key.
+         * @var array  $meta_value The post meta value array.
+         */
+        foreach ($post_meta as $meta_key => $meta_value) {
+            // Maybe remove ACF Field Key Rows.
+            if (
+                true === $strip_field_key_row
+                && is_string($meta_value[0])
+                && self::isAcfFieldKeyRow($meta_key, $meta_value[0])
+            ) {
+                continue;
+            }
+
+            $transformed[$meta_key] = maybe_unserialize($meta_value[0]);
+        }
+
+        return $transformed;
+    }
 }
