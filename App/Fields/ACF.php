@@ -104,4 +104,34 @@ class ACF implements WordPressHooks
     {
         return ! empty($data[$selector]) ? $data[$selector] : $default;
     }
+
+    /**
+     * Check if the given "row" of a get_post_meta array is an ACF Field Key Row.
+     *
+     * ACF Field Key Rows have a meta key that begins with the string '_',
+     * and a meta value that begins with the string 'field_'.
+     *
+     * Example post meta array structure of an ACF Field Key Row...
+     *     $post_meta = [
+     *         '_event_start_date' => [
+     *             0 => 'field_7b36ee44',
+     *         ],
+     *     ];
+     *
+     * @param string $meta_key   A meta key string as returned by get_post_meta.
+     * @param string $meta_value A meta value string as returned by get_post_meta.
+     *
+     * @return bool
+     */
+    public static function isAcfFieldKeyRow(string $meta_key, string $meta_value): bool
+    {
+        if (
+            0 === strpos($meta_key, '_')
+            && 0 === strpos($meta_value, 'field_')
+        ) {
+            return true;
+        }
+
+        return false;
+    }
 }
