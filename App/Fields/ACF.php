@@ -31,26 +31,19 @@ class ACF implements WordPressHooks
      */
     public static function getPostMeta(int $post_id, bool $strip_field_key_row = true): array
     {
-        global $wpdb;
+        /**
+         * @var array $post_meta
+         */
+        $post_meta = (array)get_post_meta(
+            $post_id,
+            '',
+            true
+        );
 
-        $cache_key = 'cw_post_meta_' . $post_id;
-        $post_meta = wp_cache_get($cache_key, 'meta');
-
-        if (! $post_meta) {
-            $post_meta_db = $wpdb->get_results(
-                "SELECT meta_key, meta_value FROM $wpdb->postmeta WHERE post_id=$post_id AND meta_value NOT LIKE 'field\_%'"
-            );
-            $post_meta    = [];
-            foreach ((array)$post_meta_db as $o) {
-                $post_meta[$o->meta_key] = maybe_unserialize($o->meta_value);
-            }
-
-            if (! wp_installing() || ! is_multisite()) {
-                wp_cache_add($cache_key, $post_meta, 'meta');
-            }
-        }
-
-        return $post_meta;
+        return (array)self::transform(
+            $post_meta,
+            $strip_field_key_row
+        );
     }
 
     /**
