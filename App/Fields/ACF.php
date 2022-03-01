@@ -29,7 +29,7 @@ class ACF implements WordPressHooks
      *
      * @return bool|mixed
      */
-    public static function getPostMeta($post_id)
+    public static function getPostMeta(int $post_id, bool $strip_field_key_row = true): array
     {
         global $wpdb;
 
