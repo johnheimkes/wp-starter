@@ -54,6 +54,11 @@
       @include media-breakpoint-up(md) {
         padding-top: 0;
         padding-bottom: 0;
+
+        &.skinny-column {
+          max-width: 70%;
+          margin: 0 auto;
+        }
       }
 
       &:not(.no-flex) {
