@@ -52,6 +52,28 @@ class Media implements WordPressHooks
     }
 
     /**
+     * Get SVG file from camping-world-starter/assets/images/ directory.
+     *
+     * @param string $name <p>
+     * Only the file name, minus .svg extension
+     * example: "red-arrow"
+     * </p>
+     *
+     * @param string $subdirectory <p>
+     * $subdirectory should lead with folder name and end with a slash
+     * example: "icons/arrows/"
+     * </p>
+     *
+     * @return false|string
+     */
+    public static function getSvg(string $name = '', string $subdirectory = '')
+    {
+        $path = CW_THEME_DIR . 'assets/images/' . $subdirectory . $name . '.svg';
+
+        return file_get_contents($path);
+    }
+
+    /**
      * Allow uploading of SVG file types within the WP Media Uploader.
      *
      * @param $data
