@@ -17,11 +17,16 @@ $columns      = ACF::getRowsLayout('column', $data);
 $background   = ACF::getField('background-color', $data);
 $header_align = ACF::getField('header-alignment', $data);
 
-$header_class = match ($header_align) {
-    'center' => 'content-columns__header--center',
-    'right' => 'content-columns__header--right',
-    default => 'content-columns__header--left',
-};
+switch ($header_align) {
+    case 'center':
+        $header_class = 'content-columns__header--center';
+        break;
+    case 'right':
+        $header_class = 'content-columns__header--right';
+        break;
+    default:
+        $header_class = 'content-columns__header--left';
+}
 
 $col_class = '';
 if (count($columns) === 1) {
