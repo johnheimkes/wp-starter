@@ -21,7 +21,7 @@
     margin: 0 auto;
 
     .gfield {
-      padding: 0 15px !important;
+      padding: 0 15px !important; /* stylelint-disable-line declaration-no-important */
     }
   }
 }

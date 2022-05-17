@@ -63,7 +63,7 @@ function buildScriptsTheme() {
       .pipe(rename({
         suffix: '.min'
       }))
-      // .pipe(hash(options))
+      .pipe(hash(options))
       .pipe(terser())
       .pipe(gulp.dest('build/js'))
   );
@@ -138,7 +138,7 @@ function stylesLint() {
         failAfterError: true,
         reportOutputDir: 'reports/lint',
         reporters: [
-          {formatter: 'verbose', console: true},
+          {formatter: 'string', console: true},
           {formatter: 'json', save: 'report.json'}
         ],
         debug: true
