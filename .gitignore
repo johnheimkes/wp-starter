@@ -6,8 +6,9 @@
 bin
 vendor
 
-# Ignore build directory
+# Ignore build directory and lint reports
 build
+reports/
 
 # Package Manager
 node_modules
