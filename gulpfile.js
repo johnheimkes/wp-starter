@@ -7,7 +7,7 @@ const terser       = require('gulp-terser');
 const sourcemaps   = require('gulp-sourcemaps');
 const autoprefixer = require('gulp-autoprefixer');
 var sass           = require('gulp-sass')(require('node-sass'));
-const sassLint     = require('gulp-sass-lint');
+const stylelint    = require('gulp-stylelint');
 const eslint       = require('gulp-eslint');
 const phpcs        = require('gulp-phpcs');
 const phpcbf       = require('gulp-phpcbf');
@@ -15,7 +15,7 @@ const hash         = require('gulp-hash');
 const del          = require('del');
 
 const options = {
-  hashLength: 4,
+  hashLength: 8,
   template: '<%= name %>.<%= hash %><%= ext %>'
 };
 
@@ -63,7 +63,7 @@ function buildScriptsTheme() {
       .pipe(rename({
         suffix: '.min'
       }))
-      .pipe(hash(options))
+      // .pipe(hash(options))
       .pipe(terser())
       .pipe(gulp.dest('build/js'))
   );
@@ -134,9 +134,15 @@ function stylesLint() {
   return (
     gulp
       .src(PATHS.sass)
-      .pipe(sassLint())
-      .pipe(sassLint.format())
-      .pipe(sassLint.failOnError())
+      .pipe(stylelint({
+        failAfterError: true,
+        reportOutputDir: 'reports/lint',
+        reporters: [
+          {formatter: 'verbose', console: true},
+          {formatter: 'json', save: 'report.json'}
+        ],
+        debug: true
+      }))
   );
 }
 
@@ -206,7 +212,7 @@ exports.themeDev       = devScriptsTheme;
 exports.styles         = buildStyles;
 exports.editor         = buildEditorStyles;
 exports.scriptsLint    = scriptsLint;
-exports.sassLint       = stylesLint;
+exports.styleLint      = stylesLint;
 exports.phpcs          = phpCodeSniffer;
 exports.beautify       = phpCodeBeautifier;
 exports.watchDev       = watchDevFiles;
