@@ -15,7 +15,7 @@
     "@ronilaukkarinen/gulp-stylelint": "^14.0.6",
     "gulp": "^4.0.2",
     "gulp-autoprefixer": "^8.0.0",
-    "gulp-concat": "^2.6",
+    "gulp-concat": "^2.6.1",
     "gulp-eslint": "^6.0.0",
     "gulp-hash": "^4.2.2",
     "gulp-phpcbf": "^0.1.2",
@@ -31,15 +31,15 @@
     "stylelint-scss": "^4.2.0"
   },
   "dependencies": {
-    "@popperjs/core": "^2.10.2",
-    "ajv": "^8.10.0",
-    "bootstrap": ">=5.1.3",
-    "del": "^6.0.0",
-    "eslint": "^8.9.0",
+    "@popperjs/core": "^2.11.5",
+    "ajv": "^8.11.0",
+    "bootstrap": "^5.1.3",
+    "del": "^6.1.0",
+    "eslint": "^8.15.0",
     "fsevents": "^2.3.2",
     "lodash": "^4.17.21",
     "node-sass": "^7.0.1",
-    "postcss": "^8.2.13",
+    "postcss": "^8.4.13",
     "source-map-resolve": "^0.6.0"
   },
   "scripts": {
