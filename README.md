@@ -59,7 +59,7 @@ composer dump-autoload
 3. [PSR-12 PHP Coding Style Guide](https://www.php-fig.org/psr/psr-12/)
 4. [BEM Introduction](http://getbem.com/introduction/)
 5. [Sass 7-1 Pattern](https://sass-guidelin.es/#the-7-1-pattern)
-6. [Sass Lint](https://github.com/sasstools/sass-lint)
+6. [Stylelint](https://stylelint.io/)
 7. [PHP CodeSniffer](https://github.com/squizlabs/PHP_CodeSniffer)
 8. [Modular JS Pattern](https://toddmotto.com/mastering-the-module-pattern/)
 

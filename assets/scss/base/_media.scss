@@ -1,11 +1,10 @@
 // Image, Icon Style, Video
-// sass-lint:disable force-element-nesting
 .wp-video,
 .wp-video-shortcode,
 .mejs-container,
 .mejs-overlay.load {
-  width: 100% !important; // sass-lint:disable-line no-important
-  height: 100% !important; // sass-lint:disable-line no-important
+  width: 100% !important; /* stylelint-disable-line declaration-no-important */
+  height: 100% !important; /* stylelint-disable-line declaration-no-important */
 }
 
 .mejs-container {
@@ -14,7 +13,7 @@
 
 .wp-video,
 .wp-video-shortcode {
-  max-width: 100% !important; // sass-lint:disable-line no-important
+  max-width: 100% !important; /* stylelint-disable-line declaration-no-important */
 }
 
 .wp-video-shortcode {
@@ -34,7 +33,6 @@
   right: 0;
   bottom: 0;
   left: 0;
-  width: auto !important; // sass-lint:disable-line no-important
-  height: auto !important; // sass-lint:disable-line no-important
+  width: auto !important; /* stylelint-disable-line declaration-no-important */
+  height: auto !important; /* stylelint-disable-line declaration-no-important */
 }
-// sass-lint:enable force-element-nesting

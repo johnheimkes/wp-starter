@@ -1,4 +1,5 @@
 // Responsive Text
+/* stylelint-disable */
 @mixin responsive-text($map) {
   font-size: _calc-rem(map-get($map, sm));
 
@@ -20,3 +21,4 @@
     }
   }
 }
+/* stylelint-enable */

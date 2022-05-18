@@ -1,5 +1,5 @@
 // CSS Reset (DO NOT EDIT)
-
+/* stylelint-disable */
 html,
 body,
 div,
@@ -117,8 +117,6 @@ q {
   quotes: none;
 }
 
-// sass-lint:disable force-pseudo-nesting
-
 blockquote:before,
 blockquote:after,
 q:before,
@@ -130,3 +128,4 @@ table {
   border-collapse: collapse;
   border-spacing: 0;
 }
+/* stylelint-enable */
