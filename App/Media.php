@@ -70,6 +70,7 @@ class Media implements WordPressHooks
     {
         $path = CW_THEME_DIR . 'assets/images/' . $subdirectory . $name . '.svg';
 
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Not a remote URL, but a local file.
         return file_get_contents($path);
     }
 
