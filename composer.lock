@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c67be880bedabb8bca046633f7063ef9",
+    "content-hash": "09d020ea4777b5a17cc07266f7820fbd",
     "packages": [
         {
             "name": "mmucklo/krumo",
@@ -497,9 +497,7 @@
     "stability-flags": [],
     "prefer-stable": true,
     "prefer-lowest": false,
-    "platform": {
-        "php": "^7.4 || ^8.0"
-    },
+    "platform": [],
     "platform-dev": [],
-    "plugin-api-version": "2.2.0"
+    "plugin-api-version": "2.1.0"
 }

@@ -28,9 +28,9 @@ switch ($header_align) {
         $header_class = 'content-columns__header--left';
 }
 
-$col_flex = '';
+$col_class = '';
 if (count($columns) === 1) {
-    $col_flex = 'no-flex';
+    $col_class .= 'no-flex';
 }
 ?>
 
@@ -39,19 +39,19 @@ if (count($columns) === 1) {
         <div class="content-columns__header <?php echo $header_class; ?>">
             <?php
             if (! empty($headline)) {
-                echo nl2br(Util::getHTML(
+                echo Util::getHTML(
                     $headline,
                     'h2',
                     ['class' => 'content-columns__title hdg hdg--3']
-                ));
+                );
             }
 
             if (! empty($subheading)) {
-                echo nl2br(Util::getHTML(
+                echo Util::getHTML(
                     $subheading,
                     'h3',
                     ['class' => 'content-columns__subheading hdg hdg--2']
-                ));
+                );
             }
             ?>
             <?php if (! empty($btn_link) && ! empty($btn_title)) : ?>
@@ -63,7 +63,14 @@ if (count($columns) === 1) {
         </div>
         <div class="row content-columns__columns">
             <?php foreach ($columns as $column) : ?>
-                <div class="col-md <?php echo $col_flex; ?>">
+                <?php
+                $skinny_column = array_key_exists('skinny-column', $column) ? $column['skinny-column'] : '';
+
+                if ($skinny_column === '1') {
+                    $col_class .= ' skinny-column';
+                }
+                ?>
+                <div class="col-md <?php echo $col_class; ?>">
                     <div class="content-columns__column entry__content">
                         <?php echo apply_filters('the_content', $column['content']); ?>
                     </div>

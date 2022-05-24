@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [3.1.0] - 2022-03-02
+### Added
+- Add ACF::isAcfFieldKeyRow() helper method to determine if a meta_key and meta_value pair constitute an ACF Field Key Row 
+- Add ACF::transform() helper method to transform arrays returned by get_post_meta() into the same shape as ACF::getPostMeta arrays
+
+### Changed
+- Changed ACF::getPostMeta() to use get_post_meta() internally rather than a custom SQL statement
+
 ## [3.0.0] - 2022-02-22
 ### Added
 - PHPCS annotated ruleset
