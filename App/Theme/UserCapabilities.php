@@ -55,7 +55,7 @@ class UserCapabilities implements WordPressHooks
      *
      * @return WP_Role|null
      */
-    protected function getUserRole(string $role): ?WP_Role
+    private function getUserRole(string $role): ?WP_Role
     {
         return get_role($role);
     }
@@ -67,7 +67,7 @@ class UserCapabilities implements WordPressHooks
      *
      * @return void
      */
-    protected function addThemeOptionsCapability(object $role)
+    private function addThemeOptionsCapability(object $role): void
     {
         $role->add_cap('edit_theme_options');
     }
