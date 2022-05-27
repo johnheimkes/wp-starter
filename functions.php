@@ -19,12 +19,13 @@ use CW\App\Fields\FieldGroups\PageBuilderFieldGroup;
 use CW\App\PostTypes\Faq;
 use CW\App\PostTypes\Testimonial;
 use CW\App\Theme\Integrations;
+use CW\App\Theme\UserCapabilities;
 
 /**
  * Define Theme Version
  * Define Theme directories
  */
-define('THEME_VERSION', '3.1.0');
+define('THEME_VERSION', '3.3.0');
 define('CW_THEME_DIR', trailingslashit(get_template_directory()));
 define('CW_THEME_PATH_URL', trailingslashit(get_template_directory_uri()));
 
@@ -49,6 +50,7 @@ add_action('after_setup_theme', function () {
         ->add(new Faq())
         ->add(new Testimonial())
         ->add(new Integrations())
+        ->add(new UserCapabilities())
         ->initialize();
 
     // Translation setup
