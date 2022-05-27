@@ -3,7 +3,9 @@
 namespace CW\App\Theme;
 
 use CW\App\Interfaces\WordPressHooks;
+use WP_Admin_Bar;
 use WP_Role;
+use WP_User;
 
 /**
  * Class UserCapabilities
@@ -12,9 +14,31 @@ use WP_Role;
  */
 class UserCapabilities implements WordPressHooks
 {
+    /**
+     * The capability we are adding for the roles.
+     *
+     * @var string
+     */
+    public const CAP = 'edit_theme_options';
+
+    /**
+     * Array of roles to add nav menu editing caps to.
+     *
+     * @var string[]
+     */
+    public $roles = [
+        'editor',
+        'wpseo_manager',
+    ];
+
+    /**
+     * Add class hooks.
+     */
     public function addHooks()
     {
         add_action('admin_init', [$this, 'giveRolesThemeOptions']);
+        add_action('admin_menu', [$this, 'removeSubMenuPages']);
+        add_action('wp_before_admin_bar_render', [$this, 'removeCustomizeFromAdminBar']);
     }
 
     /**
@@ -25,26 +49,16 @@ class UserCapabilities implements WordPressHooks
      */
     public function giveRolesThemeOptions(): void
     {
-        $roles = [
-            'editor',
-            'wpseo_manager'
-        ];
-
-        foreach ($roles as $role_name) {
+        foreach ($this->roles as $role_name) {
             $role = $this->getUserRole($role_name);
 
             if (is_null($role)) {
                 continue;
             }
 
-            $this->addThemeOptionsCapability($role);
-
-            // remove Themes from the submenu.
-            remove_submenu_page('themes.php', 'themes.php');
-
-            // remove Customize from the options
-            global $submenu;
-            unset($submenu['themes.php'][6]);
+            if (! $role->has_cap(self::CAP)) {
+                $this->addThemeOptionsCapability($role);
+            }
         }
     }
 
@@ -69,6 +83,85 @@ class UserCapabilities implements WordPressHooks
      */
     private function addThemeOptionsCapability(object $role): void
     {
-        $role->add_cap('edit_theme_options');
+        $role->add_cap(self::CAP);
+    }
+
+    /**
+     * Remove the Themes and Customize submenus for specific roles.
+     *
+     * @return void
+     * @global array $submenu
+     *
+     */
+    public function removeSubMenuPages(): void
+    {
+        // Not worried about users who do not have this cap.
+        if (! current_user_can(self::CAP)) {
+            return;
+        }
+
+        if (! $this->shouldRemoveCustomizer()) {
+            return;
+        }
+
+        global $submenu;
+
+        if (! isset($submenu['themes.php'])) {
+            return;
+        }
+
+        // Avoid hardcoding index number, it can change.
+        foreach ($submenu['themes.php'] as $index => $menu_item) {
+            // Remove Customize submenu.
+            if (count(array_intersect(['Customize', 'customize'], $menu_item))) {
+                unset($submenu['themes.php'][$index]);
+            }
+        }
+
+        // Remove Themes submenu.
+        remove_submenu_page(
+            'themes.php',
+            'themes.php'
+        );
+    }
+
+    /**
+     * Remove Customize from the front facing Admin Bar.
+     *
+     * @return void
+     * @global WP_Admin_Bar $wp_admin_bar
+     *
+     */
+    public function removeCustomizeFromAdminBar(): void
+    {
+        // Not worried about users who do not have this cap.
+        if (! current_user_can(self::CAP)) {
+            return;
+        }
+
+        if (! $this->shouldRemoveCustomizer()) {
+            return;
+        }
+
+        global $wp_admin_bar;
+
+        $wp_admin_bar->remove_menu('customize');
+    }
+
+    /**
+     * Determine if the current user should not see the Customizer menu options.
+     *
+     * @return bool
+     */
+    protected function shouldRemoveCustomizer(): bool
+    {
+        /**
+         * The current logged in user object.
+         *
+         * @var WP_User $user
+         */
+        $user = wp_get_current_user();
+
+        return (bool)count(array_intersect($this->roles, $user->roles));
     }
 }
