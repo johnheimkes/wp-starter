@@ -71,7 +71,7 @@ if (count($columns) === 1) {
                 }
                 ?>
                 <div class="col-md <?php echo $col_class; ?>">
-                    <div class="content-columns__column entry__content">
+                    <div class="content-columns__column entry__content <?php echo str_contains($column['content'], 'youtube.com') ? 'entry__content__embed' : ''; ?>">
                         <?php echo apply_filters('the_content', $column['content']); ?>
                     </div>
                 </div>
