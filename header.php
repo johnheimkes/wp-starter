@@ -17,6 +17,7 @@ $logo = Options::getSiteOption('header-logo');
     <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
+<?php wp_body_open(); ?>
 <!-- skip to main content -->
 <a href="#primary" class="screen-reader-text"><?php _e('Skip to Main Content', 'cw-starter'); ?></a>
 
