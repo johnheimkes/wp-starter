@@ -18,7 +18,7 @@ get_header();
                     <h1 class="hero__page-title hdg hdg--1"><?php the_title(); ?></h1>
                     <div class="post--header">
                         <span class="post-header--author">By <?php the_author(); ?></span>
-                        <span class="post-header--date"><?php the_date('F g, Y'); ?></span>
+                        <span class="post-header--date"><?php the_date('F j, Y'); ?></span>
                     </div>
                 </div>
             </div>

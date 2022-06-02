@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [3.3.0] - 2022-05-26
+### Added
+- Added UserCapabilities::class for user capability adjustments
+- Allowed the editor and wpseo_manager roles to gain access to a limited version of the Appearance menu so they can at a minimum adjust nav menus
+
+## [3.2.0] - 2022-05-16
+### Changed
+- Replaced outdated and unsupported sass-lint with stylelint
+- Yarn/npm package cleanup and updates
+
 ## [3.1.0] - 2022-03-02
 ### Added
 - Add ACF::isAcfFieldKeyRow() helper method to determine if a meta_key and meta_value pair constitute an ACF Field Key Row 

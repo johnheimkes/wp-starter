@@ -7,24 +7,26 @@
  */
 
 use CW\App\Core\Init;
-use CW\App\Setup;
-use CW\App\Scripts;
-use CW\App\Media;
-use CW\App\Shortcodes;
 use CW\App\Fields\ACF;
-use CW\App\Fields\Options;
-use CW\App\Fields\Modules;
-use CW\App\Fields\FieldGroups\SiteOptionsFieldGroup;
 use CW\App\Fields\FieldGroups\PageBuilderFieldGroup;
+use CW\App\Fields\FieldGroups\SiteOptionsFieldGroup;
+use CW\App\Fields\Modules;
+use CW\App\Fields\Options;
+use CW\App\FieldTypes\JavaScriptEditorHook;
+use CW\App\Media;
 use CW\App\PostTypes\Faq;
 use CW\App\PostTypes\Testimonial;
+use CW\App\Scripts;
+use CW\App\Setup;
+use CW\App\Shortcodes;
 use CW\App\Theme\Integrations;
+use CW\App\Theme\UserCapabilities;
 
 /**
  * Define Theme Version
  * Define Theme directories
  */
-define('THEME_VERSION', '3.1.0');
+define('THEME_VERSION', '3.3.0');
 define('CW_THEME_DIR', trailingslashit(get_template_directory()));
 define('CW_THEME_PATH_URL', trailingslashit(get_template_directory_uri()));
 
@@ -49,6 +51,8 @@ add_action('after_setup_theme', function () {
         ->add(new Faq())
         ->add(new Testimonial())
         ->add(new Integrations())
+        ->add(new UserCapabilities())
+        ->add(new JavaScriptEditorHook())
         ->initialize();
 
     // Translation setup
