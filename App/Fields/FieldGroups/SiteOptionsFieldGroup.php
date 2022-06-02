@@ -2,9 +2,10 @@
 
 namespace CW\App\Fields\FieldGroups;
 
+use CW\App\Fields\Options\AdditionalScripts;
+use CW\App\Fields\Options\Branding;
 use CW\App\Fields\Options\Footer;
 use WordPlate\Acf\Location;
-use CW\App\Fields\Options\Branding;
 
 /**
  * Class SiteOptionsFieldGroup
@@ -38,6 +39,7 @@ class SiteOptionsFieldGroup extends RegisterFieldGroups
         return apply_filters(
             'cw/field-group/site-options/fields',
             array_merge(
+                (new AdditionalScripts())->fields(),
                 (new Branding())->fields(),
                 (new Footer())->fields()
             )

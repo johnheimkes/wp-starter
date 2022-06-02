@@ -2,6 +2,7 @@
 
 namespace CW\App;
 
+use CW\App\Fields\Options;
 use CW\App\Interfaces\WordPressHooks;
 use DirectoryIterator;
 
@@ -19,6 +20,9 @@ class Scripts implements WordPressHooks
     {
         add_action('wp_enqueue_scripts', [$this, 'enqueueScripts']);
         add_action('wp_enqueue_scripts', [$this, 'enqueueStyles']);
+        add_action('wp_head', [$this, 'printAdditionalScripts']);
+        add_action('wp_body_open', [$this, 'printAdditionalScripts']);
+        add_action('wp_footer', [$this, 'printAdditionalScripts']);
     }
 
     /**
@@ -113,5 +117,45 @@ class Scripts implements WordPressHooks
             'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css',
             false
         );
+    }
+
+    /**
+     * Print additonal scripts from theme options.
+     *
+     * @return void
+     */
+    public function printAdditionalScripts(): void
+    {
+        /**
+         * Use the currently executing action
+         * as a switch to get the appropriate option.
+         */
+        $action = current_action();
+
+        switch ($action) {
+            case 'wp_head':
+                $option = 'head_scripts';
+                break;
+            case 'wp_body_open':
+                $option = 'body_scripts';
+                break;
+            case 'wp_footer':
+                $option = 'footer_scripts';
+                break;
+            default:
+                $option = null;
+        }
+
+        if (null === $option) {
+            return;
+        }
+
+        $script = Options::getSiteOption($option);
+
+        if (empty($script)) {
+            return;
+        }
+
+        echo $script;
     }
 }
