@@ -16,6 +16,16 @@ class Shortcodes implements WordPressHooks
      */
     public function addHooks()
     {
+        add_action('init', [$this, 'register']);
+    }
+
+    /**
+     * Register shortcodes.
+     *
+     * @return void
+     */
+    public function register()
+    {
         add_shortcode('button', [$this, 'button']);
         add_shortcode('tooltip', [$this, 'tooltip']);
     }
