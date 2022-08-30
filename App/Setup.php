@@ -27,7 +27,7 @@ class Setup implements WordPressHooks
     public function registerMenus()
     {
         register_nav_menu('primary', __('Primary', 'cw-starter'));
-        register_nav_menu('footer', __('Footer Bottom', 'cw-starter'));
+        register_nav_menu('footer', __('Footer', 'cw-starter'));
     }
 
     /**
