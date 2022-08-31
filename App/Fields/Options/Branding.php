@@ -24,9 +24,13 @@ class Branding
             [
                 Tab::make('Branding')
                    ->placement('left'),
-                Image::make('Header Logo')
+                Image::make('Header Logo', 'header_logo')
+                     ->returnFormat('array')
+                     ->previewSize('thumbnail'),
+                Image::make('Favicon', 'favicon')
                      ->returnFormat('array')
                      ->previewSize('thumbnail')
+                     ->instructions(__('Upload an SVG for your favicon. If not set here, default will be GoodSam\'s favicon', 'cw-starter')),
             ]
         );
     }
