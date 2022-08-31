@@ -40,12 +40,6 @@ class Scripts implements WordPressHooks
          * );
          */
 
-        // set the unminified file type if we're in development env.
-        $filename = '.min';
-        if (isset($_ENV['WP_ENV']) && 'development' === $_ENV['WP_ENV']) {
-            $filename = '';
-        }
-
         $js_dir = new DirectoryIterator(get_stylesheet_directory() . '/build/js');
 
         foreach ($js_dir as $file) {
