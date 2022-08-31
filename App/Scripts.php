@@ -14,6 +14,20 @@ use DirectoryIterator;
 class Scripts implements WordPressHooks
 {
     /**
+     * The JS build directory path component.
+     *
+     * @var string
+     */
+    public const JS_DIR = 'build/js/';
+
+    /**
+     * The CSS build directory path component.
+     *
+     * @var string
+     */
+    public const CSS_DIR = 'build/css/';
+
+    /**
      * Add class hooks.
      */
     public function addHooks()
