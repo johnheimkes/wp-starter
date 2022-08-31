@@ -54,7 +54,9 @@ class Scripts implements WordPressHooks
          * );
          */
 
-        $iterator = new DirectoryIterator(get_stylesheet_directory() . '/build/js');
+        $iterator = new DirectoryIterator(
+            CW_THEME_DIR . self::JS_DIR
+        );
 
         foreach ($iterator as $file) {
             if (pathinfo($file, PATHINFO_EXTENSION) === 'js') {
@@ -63,7 +65,7 @@ class Scripts implements WordPressHooks
 
                 wp_enqueue_script(
                     $name,
-                    get_template_directory_uri() . '/build/js/' . $fullName,
+                    CW_THEME_PATH_URL . self::JS_DIR . $fullName,
                     ['jquery'],
                     null,
                     true
@@ -88,7 +90,9 @@ class Scripts implements WordPressHooks
      */
     public function enqueueStyles()
     {
-        $iterator = new DirectoryIterator(get_stylesheet_directory() . '/build/css');
+        $iterator = new DirectoryIterator(
+            CW_THEME_DIR . self::CSS_DIR
+        );
 
         foreach ($iterator as $file) {
             if (pathinfo($file, PATHINFO_EXTENSION) === 'css') {
@@ -101,7 +105,7 @@ class Scripts implements WordPressHooks
 
                 wp_enqueue_style(
                     $name,
-                    get_template_directory_uri() . '/build/css/' . $fullName,
+                    CW_THEME_PATH_URL . self::CSS_DIR . $fullName,
                     false,
                     null
                 );
