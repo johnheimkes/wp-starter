@@ -40,9 +40,9 @@ class Scripts implements WordPressHooks
          * );
          */
 
-        $js_dir = new DirectoryIterator(get_stylesheet_directory() . '/build/js');
+        $iterator = new DirectoryIterator(get_stylesheet_directory() . '/build/js');
 
-        foreach ($js_dir as $file) {
+        foreach ($iterator as $file) {
             if (pathinfo($file, PATHINFO_EXTENSION) === 'js') {
                 $fullName = basename($file);
                 $name     = substr(basename($fullName), 0, strpos(basename($fullName), '.'));
@@ -74,9 +74,9 @@ class Scripts implements WordPressHooks
      */
     public function enqueueStyles()
     {
-        $css_dir = new DirectoryIterator(get_stylesheet_directory() . '/build/css');
+        $iterator = new DirectoryIterator(get_stylesheet_directory() . '/build/css');
 
-        foreach ($css_dir as $file) {
+        foreach ($iterator as $file) {
             if (pathinfo($file, PATHINFO_EXTENSION) === 'css') {
                 $fullName = basename($file);
                 $name     = substr(basename($fullName), 0, strpos(basename($fullName), '.'));
