@@ -85,7 +85,9 @@ class Scripts implements WordPressHooks
         wp_enqueue_script(
             'cw-slick',
             'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js',
-            []
+            [],
+            false,
+            true
         );
 
 
