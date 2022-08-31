@@ -85,7 +85,7 @@ class Scripts implements WordPressHooks
         wp_enqueue_script(
             'cw-slick',
             'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js',
-            true
+            []
         );
 
 
@@ -124,7 +124,7 @@ class Scripts implements WordPressHooks
             wp_enqueue_style(
                 $name_parts[0],
                 CW_THEME_PATH_URL . self::CSS_DIR . $file->getFilename(),
-                false,
+                [],
                 $file->getMTime()
             );
         }
@@ -132,19 +132,19 @@ class Scripts implements WordPressHooks
         wp_enqueue_style(
             'bootstrap-icons',
             'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css',
-            false
+            []
         );
 
         wp_enqueue_style(
             'slick',
             'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css',
-            false
+            []
         );
 
         wp_enqueue_style(
             'slick-theme',
             'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css',
-            false
+            []
         );
     }
 
