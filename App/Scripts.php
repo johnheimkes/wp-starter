@@ -5,6 +5,7 @@ namespace CW\App;
 use CW\App\Fields\Options;
 use CW\App\Interfaces\WordPressHooks;
 use DirectoryIterator;
+use Throwable;
 
 /**
  * Class Scripts
@@ -54,9 +55,15 @@ class Scripts implements WordPressHooks
          * );
          */
 
-        $iterator = new DirectoryIterator(
-            CW_THEME_DIR . self::JS_DIR
-        );
+        try {
+            $iterator = new DirectoryIterator(
+                CW_THEME_DIR . self::JS_DIR
+            );
+        } catch (Throwable $e) {
+            // Log error and return to prevent fatal error.
+            error_log($e->getMessage());
+            return;
+        }
 
         foreach ($iterator as $file) {
             if (pathinfo($file, PATHINFO_EXTENSION) === 'js') {
@@ -90,9 +97,15 @@ class Scripts implements WordPressHooks
      */
     public function enqueueStyles()
     {
-        $iterator = new DirectoryIterator(
-            CW_THEME_DIR . self::CSS_DIR
-        );
+        try {
+            $iterator = new DirectoryIterator(
+                CW_THEME_DIR . self::CSS_DIR
+            );
+        } catch (Throwable $e) {
+            // Log error and return to prevent fatal error.
+            error_log($e->getMessage());
+            return;
+        }
 
         foreach ($iterator as $file) {
             if (pathinfo($file, PATHINFO_EXTENSION) === 'css') {
