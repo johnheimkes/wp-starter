@@ -66,18 +66,20 @@ class Scripts implements WordPressHooks
         }
 
         foreach ($iterator as $file) {
-            if (pathinfo($file, PATHINFO_EXTENSION) === 'js') {
-                $fullName = basename($file);
-                $name     = substr(basename($fullName), 0, strpos(basename($fullName), '.'));
-
-                wp_enqueue_script(
-                    $name,
-                    CW_THEME_PATH_URL . self::JS_DIR . $fullName,
-                    ['jquery'],
-                    null,
-                    true
-                );
+            // Skip directories and files that don't have a .js extension.
+            if (!$file->isFile() || 'js' !== $file->getExtension()) {
+                continue;
             }
+
+            $name_parts = explode('.', $file->getBasename());
+
+            wp_enqueue_script(
+                $name_parts[0],
+                CW_THEME_PATH_URL . self::JS_DIR . $file->getFilename(),
+                ['jquery'],
+                $file->getMTime(),
+                true
+            );
         }
 
         wp_enqueue_script(
@@ -108,21 +110,23 @@ class Scripts implements WordPressHooks
         }
 
         foreach ($iterator as $file) {
-            if (pathinfo($file, PATHINFO_EXTENSION) === 'css') {
-                $fullName = basename($file);
-                $name     = substr(basename($fullName), 0, strpos(basename($fullName), '.'));
-
-                if ($name === 'editor') {
-                    continue;
-                }
-
-                wp_enqueue_style(
-                    $name,
-                    CW_THEME_PATH_URL . self::CSS_DIR . $fullName,
-                    false,
-                    null
-                );
+            // Skip directories and files that don't have a .css extension.
+            if (!$file->isFile() || 'css' !== $file->getExtension()) {
+                continue;
             }
+
+            $name_parts = explode('.', $file->getBasename());
+
+            if ('editor' === $name_parts[0]) {
+                continue;
+            }
+
+            wp_enqueue_style(
+                $name_parts[0],
+                CW_THEME_PATH_URL . self::CSS_DIR . $file->getFilename(),
+                false,
+                $file->getMTime()
+            );
         }
 
         wp_enqueue_style(
