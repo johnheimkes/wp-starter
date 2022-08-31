@@ -133,20 +133,17 @@ class Scripts implements WordPressHooks
 
         wp_enqueue_style(
             'bootstrap-icons',
-            'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css',
-            []
+            'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css'
         );
 
         wp_enqueue_style(
             'slick',
-            'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css',
-            []
+            'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css'
         );
 
         wp_enqueue_style(
             'slick-theme',
-            'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css',
-            []
+            'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css'
         );
     }
 
