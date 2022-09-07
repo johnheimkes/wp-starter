@@ -25,7 +25,7 @@ class PageBuilderFieldGroup extends RegisterFieldGroups
             'title'    => __('Page Builder', 'cw-starter'),
             'fields'   => $this->getFields(),
             'location' => [
-                Location::if('page_template', 'templates/page-builder.php')
+                Location::where('page_template', 'templates/page-builder.php')
             ],
             'style'    => 'default'
         ]);
