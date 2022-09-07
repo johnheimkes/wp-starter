@@ -23,7 +23,7 @@ class SiteOptionsFieldGroup extends RegisterFieldGroups
             'title'    => __('Site Options', 'cw-starter'),
             'fields'   => $this->getFields(),
             'location' => [
-                Location::if('options_page', 'theme-general-options')
+                Location::where('options_page', 'theme-general-options')
             ],
             'style' => 'default'
         ]);

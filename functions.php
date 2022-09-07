@@ -28,7 +28,7 @@ use CW\App\Theme\UserCapabilities;
  * Define Theme Version
  * Define Theme directories
  */
-define('THEME_VERSION', '3.4.0');
+define('THEME_VERSION', '3.5.0');
 define('CW_THEME_DIR', trailingslashit(get_template_directory()));
 define('CW_THEME_PATH_URL', trailingslashit(get_template_directory_uri()));
 

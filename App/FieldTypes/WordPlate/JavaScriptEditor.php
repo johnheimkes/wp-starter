@@ -11,11 +11,11 @@
 
 namespace CW\App\FieldTypes\WordPlate;
 
-use WordPlate\Acf\Fields\Attributes\ConditionalLogic;
-use WordPlate\Acf\Fields\Attributes\DefaultValue;
-use WordPlate\Acf\Fields\Attributes\Instructions;
-use WordPlate\Acf\Fields\Attributes\Required;
-use WordPlate\Acf\Fields\Attributes\Wrapper;
+use WordPlate\Acf\Fields\Settings\ConditionalLogic;
+use WordPlate\Acf\Fields\Settings\DefaultValue;
+use WordPlate\Acf\Fields\Settings\Instructions;
+use WordPlate\Acf\Fields\Settings\Required;
+use WordPlate\Acf\Fields\Settings\Wrapper;
 use WordPlate\Acf\Fields\Field;
 
 class JavaScriptEditor extends Field
@@ -29,9 +29,9 @@ class JavaScriptEditor extends Field
     /**
      * The Field Type.
      *
-     * @var string
+     * @var string|null
      */
-    protected $type = 'javascript_editor';
+    protected ?string $type = 'javascript_editor';
 
     /**
      * Rows method.
@@ -40,9 +40,9 @@ class JavaScriptEditor extends Field
      *
      * @return static
      */
-    public function rows(int $rows): self
+    public function rows(int $rows): static
     {
-        $this->config->set('rows', $rows);
+        $this->settings['rows'] = $rows;
 
         return $this;
     }
