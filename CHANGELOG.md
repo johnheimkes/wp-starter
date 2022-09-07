@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [3.5.0] - 2022-08-30
+### Changed
+- Switched from `wordplate/extended-acf` to `vinkla/extended-acf` for ACF support since Composer was saying the former was abandoned and suggested the new one.
+
 ## [3.4.0] - 2022-08-30
 ### Added
 - Added Header::class with two helper functions to get the logo and favicon.

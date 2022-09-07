@@ -8,20 +8,20 @@
     "packages": [
         {
             "name": "mmucklo/krumo",
-            "version": "v0.6.1",
+            "version": "v0.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mmucklo/krumo.git",
-                "reference": "916b8587a6d7f5fe71504f9f0d3568f3fad33f15"
+                "reference": "29a6fada283f430bf3a7d87f981da61979c33d2e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mmucklo/krumo/zipball/916b8587a6d7f5fe71504f9f0d3568f3fad33f15",
-                "reference": "916b8587a6d7f5fe71504f9f0d3568f3fad33f15",
+                "url": "https://api.github.com/repos/mmucklo/krumo/zipball/29a6fada283f430bf3a7d87f981da61979c33d2e",
+                "reference": "29a6fada283f430bf3a7d87f981da61979c33d2e",
                 "shasum": ""
             },
             "require": {
-                "php": ">=5.2.17"
+                "php": ">=7.0"
             },
             "require-dev": {
                 "fabpot/php-cs-fixer": "dev-master",
@@ -67,9 +67,9 @@
             ],
             "support": {
                 "issues": "https://github.com/mmucklo/krumo/issues",
-                "source": "https://github.com/mmucklo/krumo/tree/v0.6.1"
+                "source": "https://github.com/mmucklo/krumo/tree/v0.7.0"
             },
-            "time": "2021-02-10T16:55:20+00:00"
+            "time": "2022-08-07T01:49:32+00:00"
         },
         {
             "name": "wordplate/acf",
@@ -133,6 +133,7 @@
                 "issues": "https://github.com/wordplate/extended-acf/issues",
                 "source": "https://github.com/wordplate/extended-acf/tree/11.2.0"
             },
+            "abandoned": "vinkla/extended-acf",
             "time": "2021-11-03T13:41:55+00:00"
         }
     ],
@@ -386,16 +387,16 @@
         },
         {
             "name": "squizlabs/php_codesniffer",
-            "version": "3.6.2",
+            "version": "3.7.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/squizlabs/PHP_CodeSniffer.git",
-                "reference": "5e4e71592f69da17871dba6e80dd51bce74a351a"
+                "reference": "1359e176e9307e906dc3d890bcc9603ff6d90619"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/squizlabs/PHP_CodeSniffer/zipball/5e4e71592f69da17871dba6e80dd51bce74a351a",
-                "reference": "5e4e71592f69da17871dba6e80dd51bce74a351a",
+                "url": "https://api.github.com/repos/squizlabs/PHP_CodeSniffer/zipball/1359e176e9307e906dc3d890bcc9603ff6d90619",
+                "reference": "1359e176e9307e906dc3d890bcc9603ff6d90619",
                 "shasum": ""
             },
             "require": {
@@ -438,7 +439,7 @@
                 "source": "https://github.com/squizlabs/PHP_CodeSniffer",
                 "wiki": "https://github.com/squizlabs/PHP_CodeSniffer/wiki"
             },
-            "time": "2021-12-12T21:44:58+00:00"
+            "time": "2022-06-18T07:21:10+00:00"
         },
         {
             "name": "wp-coding-standards/wpcs",
