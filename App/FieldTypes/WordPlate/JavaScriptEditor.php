@@ -4,25 +4,27 @@
  * JavaScriptEditor WordPlate Field class.
  *
  * This is to make the custom ACF javascript_editor field type
- * available for use with WordPlate\Acf.
+ * available for use with Extended\ACF.
  *
  * @package CW\App\FieldTypes\WordPlate
  */
 
 namespace CW\App\FieldTypes\WordPlate;
 
-use WordPlate\Acf\Fields\Settings\ConditionalLogic;
-use WordPlate\Acf\Fields\Settings\DefaultValue;
-use WordPlate\Acf\Fields\Settings\Instructions;
-use WordPlate\Acf\Fields\Settings\Required;
-use WordPlate\Acf\Fields\Settings\Wrapper;
-use WordPlate\Acf\Fields\Field;
+use Extended\ACF\Fields\Settings\ConditionalLogic;
+use Extended\ACF\Fields\Settings\DefaultValue;
+use Extended\ACF\Fields\Settings\Instructions;
+use Extended\ACF\Fields\Settings\Placeholder;
+use Extended\ACF\Fields\Settings\Required;
+use Extended\ACF\Fields\Settings\Wrapper;
+use Extended\ACF\Fields\Field;
 
 class JavaScriptEditor extends Field
 {
     use ConditionalLogic;
     use DefaultValue;
     use Instructions;
+    use Placeholder;
     use Required;
     use Wrapper;
 

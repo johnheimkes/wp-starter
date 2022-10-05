@@ -2,14 +2,14 @@
 
 namespace CW\App\Fields\Layouts;
 
-use WordPlate\Acf\Fields\ColorPicker;
-use WordPlate\Acf\Fields\RadioButton;
-use WordPlate\Acf\Fields\Group;
-use WordPlate\Acf\Fields\Layout;
-use WordPlate\Acf\Fields\PageLink;
-use WordPlate\Acf\Fields\Repeater;
-use WordPlate\Acf\Fields\WysiwygEditor;
-use WordPlate\Acf\Fields\Text;
+use Extended\ACF\Fields\ColorPicker;
+use Extended\ACF\Fields\RadioButton;
+use Extended\ACF\Fields\Group;
+use Extended\ACF\Fields\Layout;
+use Extended\ACF\Fields\PageLink;
+use Extended\ACF\Fields\Repeater;
+use Extended\ACF\Fields\WysiwygEditor;
+use Extended\ACF\Fields\Text;
 
 /**
  * Class ContentColumns

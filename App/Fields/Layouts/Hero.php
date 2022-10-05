@@ -2,13 +2,13 @@
 
 namespace CW\App\Fields\Layouts;
 
-use WordPlate\Acf\Fields\File;
-use WordPlate\Acf\Fields\Group;
-use WordPlate\Acf\Fields\Image;
-use WordPlate\Acf\Fields\Layout;
-use WordPlate\Acf\Fields\PageLink;
-use WordPlate\Acf\Fields\Text;
-use WordPlate\Acf\Fields\Textarea;
+use Extended\ACF\Fields\File;
+use Extended\ACF\Fields\Group;
+use Extended\ACF\Fields\Image;
+use Extended\ACF\Fields\Layout;
+use Extended\ACF\Fields\PageLink;
+use Extended\ACF\Fields\Text;
+use Extended\ACF\Fields\Textarea;
 
 /**
  * Class Hero

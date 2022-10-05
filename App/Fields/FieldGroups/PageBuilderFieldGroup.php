@@ -6,8 +6,8 @@ use CW\App\Fields\Layouts\ContentArea;
 use CW\App\Fields\Layouts\ContentColumns;
 use CW\App\Fields\Layouts\Hero;
 use CW\App\Fields\Layouts\Image;
-use WordPlate\Acf\Location;
-use WordPlate\Acf\Fields\FlexibleContent;
+use Extended\ACF\Location;
+use Extended\ACF\Fields\FlexibleContent;
 
 /**
  * Class PageBuilderFieldGroup
