@@ -18,8 +18,8 @@
     }
   },
   "require": {
-    "vinkla/extended-acf": "^12.0",
-    "mmucklo/krumo": "*"
+    "mmucklo/krumo": "*",
+    "vinkla/extended-acf": "^13.0"
   },
   "require-dev": {
     "dealerdirect/phpcodesniffer-composer-installer": "*",

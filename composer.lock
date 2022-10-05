@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b7f75a73b4f2875319673399403d15ce",
+    "content-hash": "b4481439b024873912778f48c2f11d66",
     "packages": [
         {
             "name": "mmucklo/krumo",
@@ -73,29 +73,28 @@
         },
         {
             "name": "vinkla/extended-acf",
-            "version": "12.0.3",
+            "version": "13.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/vinkla/extended-acf.git",
-                "reference": "3780e2ef0ffc093a9068b0c9290e3c8816e31109"
+                "reference": "e7f8d0c7ea3f1c12d368a552a7977a0beb80c170"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/vinkla/extended-acf/zipball/3780e2ef0ffc093a9068b0c9290e3c8816e31109",
-                "reference": "3780e2ef0ffc093a9068b0c9290e3c8816e31109",
+                "url": "https://api.github.com/repos/vinkla/extended-acf/zipball/e7f8d0c7ea3f1c12d368a552a7977a0beb80c170",
+                "reference": "e7f8d0c7ea3f1c12d368a552a7977a0beb80c170",
                 "shasum": ""
             },
             "require": {
                 "php": "^8.0"
             },
             "require-dev": {
-                "phpunit/phpunit": "^9.5",
-                "squizlabs/php_codesniffer": "^3.6"
+                "phpunit/phpunit": "^9.5"
             },
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "12.1-dev"
+                    "dev-master": "13.2-dev"
                 }
             },
             "autoload": {
@@ -103,7 +102,7 @@
                     "src/helpers.php"
                 ],
                 "psr-4": {
-                    "WordPlate\\Acf\\": "src/"
+                    "Extended\\ACF\\": "src/"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -114,10 +113,6 @@
                 {
                     "name": "Vincent Klaiber",
                     "email": "hello@doubledip.se"
-                },
-                {
-                    "name": "Chris Andersson",
-                    "email": "hello@puredazzle.se"
                 }
             ],
             "description": "Register advanced custom fields with object oriented PHP",
@@ -125,15 +120,15 @@
                 "acf",
                 "advanced",
                 "custom",
+                "extended",
                 "fields",
-                "wordplate",
                 "wordpress"
             ],
             "support": {
                 "issues": "https://github.com/vinkla/extended-acf/issues",
-                "source": "https://github.com/vinkla/extended-acf/tree/12.0.3"
+                "source": "https://github.com/vinkla/extended-acf/tree/13.1.2"
             },
-            "time": "2021-12-19T15:03:31+00:00"
+            "time": "2022-09-22T09:07:31+00:00"
         }
     ],
     "packages-dev": [
@@ -499,5 +494,5 @@
     "prefer-lowest": false,
     "platform": [],
     "platform-dev": [],
-    "plugin-api-version": "2.1.0"
+    "plugin-api-version": "2.3.0"
 }
