@@ -14,6 +14,7 @@ namespace CW\App\FieldTypes\WordPlate;
 use Extended\ACF\Fields\Settings\ConditionalLogic;
 use Extended\ACF\Fields\Settings\DefaultValue;
 use Extended\ACF\Fields\Settings\Instructions;
+use Extended\ACF\Fields\Settings\Placeholder;
 use Extended\ACF\Fields\Settings\Required;
 use Extended\ACF\Fields\Settings\Wrapper;
 use Extended\ACF\Fields\Field;
@@ -23,6 +24,7 @@ class JavaScriptEditor extends Field
     use ConditionalLogic;
     use DefaultValue;
     use Instructions;
+    use Placeholder;
     use Required;
     use Wrapper;
 
