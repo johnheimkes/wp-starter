@@ -3,7 +3,7 @@
 namespace CW\App\Fields\Options;
 
 use CW\App\FieldTypes\WordPlate\JavaScriptEditor;
-use WordPlate\Acf\Fields\Tab;
+use Extended\ACF\Fields\Tab;
 
 /**
  * Class MarketingJavaScript

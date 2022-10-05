@@ -2,11 +2,11 @@
 
 namespace CW\App\Fields\Layouts;
 
-use WordPlate\Acf\Fields\ColorPicker;
-use WordPlate\Acf\Fields\Layout;
-use WordPlate\Acf\Fields\WysiwygEditor;
-use WordPlate\Acf\Fields\Textarea;
-use WordPlate\Acf\Fields\Text;
+use Extended\ACF\Fields\ColorPicker;
+use Extended\ACF\Fields\Layout;
+use Extended\ACF\Fields\WysiwygEditor;
+use Extended\ACF\Fields\Textarea;
+use Extended\ACF\Fields\Text;
 
 /**
  * Class ContentArea

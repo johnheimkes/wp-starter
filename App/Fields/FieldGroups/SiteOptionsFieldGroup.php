@@ -5,7 +5,7 @@ namespace CW\App\Fields\FieldGroups;
 use CW\App\Fields\Options\AdditionalScripts;
 use CW\App\Fields\Options\Branding;
 use CW\App\Fields\Options\Footer;
-use WordPlate\Acf\Location;
+use Extended\ACF\Location;
 
 /**
  * Class SiteOptionsFieldGroup
