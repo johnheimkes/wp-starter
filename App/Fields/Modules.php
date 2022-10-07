@@ -30,8 +30,7 @@ class Modules implements WordPressHooks
      */
     public function outputFlexibleModules($post_id)
     {
-        $post_id = $post_id ?: get_the_ID();
-        $meta    = ACF::getPostMeta($post_id);
+        $meta = ACF::getPostMeta($post_id);
 
         if (! empty($meta['modules']) && is_array($meta['modules'])) {
             $modules = ACF::getRowsLayout('modules', $meta);
@@ -64,6 +63,29 @@ class Modules implements WordPressHooks
     }
 
     /**
+     * Templates and Page IDs without editor
+     *
+     * @param bool $id
+     *
+     * @return bool
+     */
+    public static function disableEditor($id = false)
+    {
+        $disabled_templates = [
+            'templates/page-builder.php',
+            'templates/about.php',
+        ];
+
+        if (empty($id)) {
+            return false;
+        }
+
+        $template = get_page_template_slug($id);
+
+        return ! in_array($template, $disabled_templates);
+    }
+
+    /**
      * Disable Gutenberg by template
      *
      * @param $can_edit
@@ -79,28 +101,5 @@ class Modules implements WordPressHooks
         }
 
         return self::disableEditor($post_id);
-    }
-
-    /**
-     * Templates and Page IDs without editor
-     *
-     * @param bool $id
-     *
-     * @return bool
-     */
-    public static function disableEditor($id = false)
-    {
-        $disabled_templates = [
-            'templates/page-builder.php',
-            'templates/about.php'
-        ];
-
-        if (empty($id)) {
-            return false;
-        }
-
-        $template = get_page_template_slug($id);
-
-        return ! in_array($template, $disabled_templates);
     }
 }
