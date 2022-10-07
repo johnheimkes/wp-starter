@@ -35,17 +35,19 @@ class Modules implements WordPressHooks
     {
         $meta = ACF::getPostMeta($post_id);
 
-        if (! empty($meta['modules']) && is_array($meta['modules'])) {
-            $modules = ACF::getRowsLayout('modules', $meta);
+        if (empty($meta['modules']) || ! is_array($meta['modules'])) {
+            return;
+        }
 
-            foreach ($meta['modules'] as $index => $module) {
-                $data   = $modules[$index];
-                $row_id = $module . '-' . $index;
+        $modules = ACF::getRowsLayout('modules', $meta);
 
-                $file = locate_template("components/modules/{$module}.php");
-                if (file_exists($file)) {
-                    include($file);
-                }
+        foreach ($meta['modules'] as $index => $module) {
+            $data   = $modules[$index];
+            $row_id = $module . '-' . $index;
+
+            $file = locate_template("components/modules/{$module}.php");
+            if (file_exists($file)) {
+                include($file);
             }
         }
     }
