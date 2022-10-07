@@ -42,9 +42,7 @@ class Modules implements WordPressHooks
         $modules = ACF::getRowsLayout('modules', $meta);
 
         foreach ($meta['modules'] as $index => $module) {
-            $data   = $modules[$index];
-            $row_id = $module . '-' . $index;
-
+            $data = $modules[$index];
             $file = locate_template("components/modules/{$module}.php");
             if (file_exists($file)) {
                 include($file);
