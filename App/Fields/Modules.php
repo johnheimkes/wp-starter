@@ -26,9 +26,11 @@ class Modules implements WordPressHooks
      * Loop through flexible modules meta and include each module file to the page.
      * $data is set to the scope of just the current module, so that only relevant values are passed to each file.
      *
-     * @param $post_id
+     * @param int $post_id The post ID.
+     *
+     * @return void
      */
-    public function outputFlexibleModules($post_id)
+    public function outputFlexibleModules(int $post_id): void
     {
         $meta = ACF::getPostMeta($post_id);
 
