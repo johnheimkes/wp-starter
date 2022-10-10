@@ -165,4 +165,55 @@ class Modules implements WordPressHooks
 
         return $module_data;
     }
+
+    /**
+     * Output the given module.
+     *
+     * Since this could be used to output a module
+     * from a post other than the current global post,
+     * we should setup_postdata and reset_postdata,
+     * so that any WP functions that rely on the global post object
+     * continue to work as expected.
+     *
+     * @see self::getModulesData()
+     *
+     * @global \WP_Post $post   Global post object.
+     *
+     * @param array     $module {
+     *     The array of module data in the shape returned by getModulesData.
+     *
+     *     @type int    $post_id The post ID where the module data came from.
+     *     @type int    $count   The count of total modules from the post.
+     *     @type int    $index   The index of the module in the larger modules array.
+     *     @type string $name    The name key of the module.
+     *     @type ?array $data    The module data.
+     * }
+     *
+     * @return void
+     */
+    public static function doModule(array $module): void
+    {
+        $file = locate_template("components/modules/{$module['name']}.php");
+
+        if (! is_readable($file)) {
+            return;
+        }
+
+        global $post;
+
+        $post = get_post($module['post_id']);
+
+        setup_postdata($post);
+
+        /**
+         * For back compat, make $data available as a standalone array.
+         * Technically, any variable that is defined in this function's scope
+         * is available in the partial, including the larger input $module array itself.
+         */
+        $data = (array)$module['data'] ?? [];
+
+        include $file;
+
+        wp_reset_postdata();
+    }
 }
