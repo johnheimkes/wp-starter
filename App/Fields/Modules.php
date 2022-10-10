@@ -33,21 +33,14 @@ class Modules implements WordPressHooks
      */
     public function outputFlexibleModules(int $post_id): void
     {
-        $meta = ACF::getPostMeta($post_id);
+        $modules = self::getModulesData($post_id);
 
-        if (empty($meta['modules']) || ! is_array($meta['modules'])) {
-            return;
-        }
-
-        $modules = ACF::getRowsLayout('modules', $meta);
         $index = 0;
+
         while (have_rows('modules', $post_id)) {
             the_row();
-            $module = $meta['modules'][$index];
-            $data   = $modules[$index];
-            $file = locate_template("components/modules/{$module}.php");
-            if (file_exists($file)) {
-                include($file);
+            if (isset($modules[$index])) {
+                self::doModule($modules[$index]);
             }
             $index++;
         }
