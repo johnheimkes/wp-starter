@@ -108,4 +108,61 @@ class Modules implements WordPressHooks
 
         return self::disableEditor($post_id);
     }
+
+    /**
+     * Get module data for the given post ID.
+     *
+     * @param int $post_id The post ID where the module data is saved.
+     *
+     * @return mixed[]
+     */
+    public static function getModulesData(int $post_id): array
+    {
+        $module_data = [];
+
+        $meta = ACF::getPostMeta($post_id);
+
+        if (empty($meta['modules']) || ! is_array($meta['modules'])) {
+            return $module_data;
+        }
+
+        /**
+         * Array of module names.
+         *
+         * Example...
+         * $modules = [
+         *     0 => 'hero',
+         *     1 => 'content_columns',
+         *     2 => 'image',
+         *     3 => 'content_area',
+         * ];
+         *
+         * @var array $modules
+         */
+        $modules = $meta['modules'];
+
+        $rows = ACF::getRowsLayout('modules', $meta);
+
+        $count = count($modules);
+
+        /**
+         * Some ACF Fields, such as "Message" do not have data,
+         * so it is possible to have a module layout
+         * that contains a single field that has no data.
+         *
+         * @var int    $index       The index of this module in the larger modules array.
+         * @var string $module_name The module name.
+         */
+        foreach ($modules as $index => $module_name) {
+            $module_data[$index] = [
+                'post_id' => $post_id,
+                'count'   => $count,
+                'index'   => $index,
+                'name'    => $module_name,
+                'data'    => $rows[$index] ?? null,
+            ];
+        }
+
+        return $module_data;
+    }
 }
