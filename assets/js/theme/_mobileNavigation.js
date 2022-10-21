@@ -12,7 +12,7 @@ const mobileNavigation = (function ($) {
       pub._subMenuToggleListener();
     }
 
-    $('.placeholder-link a').click(function(evt) {
+    $('.placeholder-link > a').click(function(evt) {
       evt.preventDefault();
     });
   };
