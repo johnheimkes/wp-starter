@@ -8,6 +8,7 @@
 
 use CW\App\Core\Init;
 use CW\App\Fields\ACF;
+use CW\App\Fields\Editor;
 use CW\App\Fields\FieldGroups\PageBuilderFieldGroup;
 use CW\App\Fields\FieldGroups\SiteOptionsFieldGroup;
 use CW\App\Fields\Modules;
@@ -37,6 +38,7 @@ require_once CW_THEME_DIR . 'vendor/autoload.php';
 
 (new Init())
     ->add(new ACF())
+    ->add(new Editor())
     ->add(new Faq())
     ->add(new I18n())
     ->add(new Integrations())
