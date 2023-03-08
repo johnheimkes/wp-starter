@@ -4,34 +4,36 @@
  * JavaScriptEditor WordPlate Field class.
  *
  * This is to make the custom ACF javascript_editor field type
- * available for use with WordPlate\Acf.
+ * available for use with Extended\ACF.
  *
  * @package CW\App\FieldTypes\WordPlate
  */
 
 namespace CW\App\FieldTypes\WordPlate;
 
-use WordPlate\Acf\Fields\Attributes\ConditionalLogic;
-use WordPlate\Acf\Fields\Attributes\DefaultValue;
-use WordPlate\Acf\Fields\Attributes\Instructions;
-use WordPlate\Acf\Fields\Attributes\Required;
-use WordPlate\Acf\Fields\Attributes\Wrapper;
-use WordPlate\Acf\Fields\Field;
+use Extended\ACF\Fields\Settings\ConditionalLogic;
+use Extended\ACF\Fields\Settings\DefaultValue;
+use Extended\ACF\Fields\Settings\Instructions;
+use Extended\ACF\Fields\Settings\Placeholder;
+use Extended\ACF\Fields\Settings\Required;
+use Extended\ACF\Fields\Settings\Wrapper;
+use Extended\ACF\Fields\Field;
 
 class JavaScriptEditor extends Field
 {
     use ConditionalLogic;
     use DefaultValue;
     use Instructions;
+    use Placeholder;
     use Required;
     use Wrapper;
 
     /**
      * The Field Type.
      *
-     * @var string
+     * @var string|null
      */
-    protected $type = 'javascript_editor';
+    protected ?string $type = 'javascript_editor';
 
     /**
      * Rows method.
@@ -40,9 +42,9 @@ class JavaScriptEditor extends Field
      *
      * @return static
      */
-    public function rows(int $rows): self
+    public function rows(int $rows): static
     {
-        $this->config->set('rows', $rows);
+        $this->settings['rows'] = $rows;
 
         return $this;
     }

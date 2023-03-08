@@ -6,8 +6,8 @@ use CW\App\Fields\Layouts\ContentArea;
 use CW\App\Fields\Layouts\ContentColumns;
 use CW\App\Fields\Layouts\Hero;
 use CW\App\Fields\Layouts\Image;
-use WordPlate\Acf\Location;
-use WordPlate\Acf\Fields\FlexibleContent;
+use Extended\ACF\Location;
+use Extended\ACF\Fields\FlexibleContent;
 
 /**
  * Class PageBuilderFieldGroup
@@ -25,7 +25,7 @@ class PageBuilderFieldGroup extends RegisterFieldGroups
             'title'    => __('Page Builder', 'cw-starter'),
             'fields'   => $this->getFields(),
             'location' => [
-                Location::if('page_template', 'templates/page-builder.php')
+                Location::where('page_template', 'templates/page-builder.php')
             ],
             'style'    => 'default'
         ]);

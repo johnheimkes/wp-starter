@@ -5,6 +5,7 @@ namespace CW\App;
 use CW\App\Fields\Options;
 use CW\App\Interfaces\WordPressHooks;
 use DirectoryIterator;
+use Throwable;
 
 /**
  * Class Scripts
@@ -13,6 +14,20 @@ use DirectoryIterator;
  */
 class Scripts implements WordPressHooks
 {
+    /**
+     * The JS build directory path component.
+     *
+     * @var string
+     */
+    public const JS_DIR = 'build/js/';
+
+    /**
+     * The CSS build directory path component.
+     *
+     * @var string
+     */
+    public const CSS_DIR = 'build/css/';
+
     /**
      * Add class hooks.
      */
@@ -40,32 +55,38 @@ class Scripts implements WordPressHooks
          * );
          */
 
-        // set the unminified file type if we're in development env.
-        $filename = '.min';
-        if (isset($_ENV['WP_ENV']) && 'development' === $_ENV['WP_ENV']) {
-            $filename = '';
+        try {
+            $iterator = new DirectoryIterator(
+                CW_THEME_DIR . self::JS_DIR
+            );
+        } catch (Throwable $e) {
+            // Log error and return to prevent fatal error.
+            error_log($e->getMessage());
+            return;
         }
 
-        $js_dir = new DirectoryIterator(get_stylesheet_directory() . '/build/js');
-
-        foreach ($js_dir as $file) {
-            if (pathinfo($file, PATHINFO_EXTENSION) === 'js') {
-                $fullName = basename($file);
-                $name     = substr(basename($fullName), 0, strpos(basename($fullName), '.'));
-
-                wp_enqueue_script(
-                    $name,
-                    get_template_directory_uri() . '/build/js/' . $fullName,
-                    ['jquery'],
-                    null,
-                    true
-                );
+        foreach ($iterator as $file) {
+            // Skip directories and files that don't have a .js extension.
+            if (!$file->isFile() || 'js' !== $file->getExtension()) {
+                continue;
             }
+
+            $name_parts = explode('.', $file->getBasename());
+
+            wp_enqueue_script(
+                $name_parts[0],
+                CW_THEME_PATH_URL . self::JS_DIR . $file->getFilename(),
+                ['jquery'],
+                $file->getMTime(),
+                true
+            );
         }
 
         wp_enqueue_script(
             'cw-slick',
             'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js',
+            [],
+            false,
             true
         );
 
@@ -80,42 +101,49 @@ class Scripts implements WordPressHooks
      */
     public function enqueueStyles()
     {
-        $css_dir = new DirectoryIterator(get_stylesheet_directory() . '/build/css');
+        try {
+            $iterator = new DirectoryIterator(
+                CW_THEME_DIR . self::CSS_DIR
+            );
+        } catch (Throwable $e) {
+            // Log error and return to prevent fatal error.
+            error_log($e->getMessage());
+            return;
+        }
 
-        foreach ($css_dir as $file) {
-            if (pathinfo($file, PATHINFO_EXTENSION) === 'css') {
-                $fullName = basename($file);
-                $name     = substr(basename($fullName), 0, strpos(basename($fullName), '.'));
-
-                if ($name === 'editor') {
-                    continue;
-                }
-
-                wp_enqueue_style(
-                    $name,
-                    get_template_directory_uri() . '/build/css/' . $fullName,
-                    false,
-                    null
-                );
+        foreach ($iterator as $file) {
+            // Skip directories and files that don't have a .css extension.
+            if (!$file->isFile() || 'css' !== $file->getExtension()) {
+                continue;
             }
+
+            $name_parts = explode('.', $file->getBasename());
+
+            if ('editor' === $name_parts[0]) {
+                continue;
+            }
+
+            wp_enqueue_style(
+                $name_parts[0],
+                CW_THEME_PATH_URL . self::CSS_DIR . $file->getFilename(),
+                [],
+                $file->getMTime()
+            );
         }
 
         wp_enqueue_style(
-            'google-fonts',
-            'https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap',
-            false
+            'bootstrap-icons',
+            'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css'
         );
 
         wp_enqueue_style(
             'slick',
-            'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css',
-            false
+            'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css'
         );
 
         wp_enqueue_style(
             'slick-theme',
-            'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css',
-            false
+            'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css'
         );
     }
 

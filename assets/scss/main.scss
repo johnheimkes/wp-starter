@@ -5,23 +5,7 @@
 @import 'abstracts/variables';
 @import 'abstracts/mixins';
 @import 'abstracts/mixins/responsive-text';
-@import 'abstracts/mixins/box-shadow';
-@import 'abstracts/mixins/backdrop';
-@import 'node_modules/bootstrap/scss/functions';
-@import 'node_modules/bootstrap/scss/variables';
-@import 'node_modules/bootstrap/scss/mixins/border-radius';
-@import 'node_modules/bootstrap/scss/mixins/breakpoints';
-@import 'node_modules/bootstrap/scss/mixins/container';
-@import 'node_modules/bootstrap/scss/mixins/grid';
-@import 'node_modules/bootstrap/scss/mixins/transition';
-@import 'node_modules/bootstrap/scss/mixins/visually-hidden';
-@import 'node_modules/bootstrap/scss/containers';
-@import 'node_modules/bootstrap/scss/grid';
-@import 'node_modules/bootstrap/scss/vendor/rfs';
-@import 'node_modules/bootstrap/scss/transitions';
-@import 'node_modules/bootstrap/scss/accordion';
-@import 'node_modules/bootstrap/scss/modal';
-@import 'node_modules/bootstrap/scss/helpers/ratio';
+@import 'vendors/bootstrap';
 
 // Base
 @import 'base/reset';

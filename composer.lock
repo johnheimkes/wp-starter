@@ -4,24 +4,24 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "09d020ea4777b5a17cc07266f7820fbd",
+    "content-hash": "b4481439b024873912778f48c2f11d66",
     "packages": [
         {
             "name": "mmucklo/krumo",
-            "version": "v0.6.1",
+            "version": "v0.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mmucklo/krumo.git",
-                "reference": "916b8587a6d7f5fe71504f9f0d3568f3fad33f15"
+                "reference": "29a6fada283f430bf3a7d87f981da61979c33d2e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mmucklo/krumo/zipball/916b8587a6d7f5fe71504f9f0d3568f3fad33f15",
-                "reference": "916b8587a6d7f5fe71504f9f0d3568f3fad33f15",
+                "url": "https://api.github.com/repos/mmucklo/krumo/zipball/29a6fada283f430bf3a7d87f981da61979c33d2e",
+                "reference": "29a6fada283f430bf3a7d87f981da61979c33d2e",
                 "shasum": ""
             },
             "require": {
-                "php": ">=5.2.17"
+                "php": ">=7.0"
             },
             "require-dev": {
                 "fabpot/php-cs-fixer": "dev-master",
@@ -67,35 +67,34 @@
             ],
             "support": {
                 "issues": "https://github.com/mmucklo/krumo/issues",
-                "source": "https://github.com/mmucklo/krumo/tree/v0.6.1"
+                "source": "https://github.com/mmucklo/krumo/tree/v0.7.0"
             },
-            "time": "2021-02-10T16:55:20+00:00"
+            "time": "2022-08-07T01:49:32+00:00"
         },
         {
-            "name": "wordplate/acf",
-            "version": "11.2.0",
+            "name": "vinkla/extended-acf",
+            "version": "13.1.2",
             "source": {
                 "type": "git",
-                "url": "https://github.com/wordplate/extended-acf.git",
-                "reference": "4ed02a95435b49e37459b8a0c4759797314aafd1"
+                "url": "https://github.com/vinkla/extended-acf.git",
+                "reference": "e7f8d0c7ea3f1c12d368a552a7977a0beb80c170"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wordplate/extended-acf/zipball/4ed02a95435b49e37459b8a0c4759797314aafd1",
-                "reference": "4ed02a95435b49e37459b8a0c4759797314aafd1",
+                "url": "https://api.github.com/repos/vinkla/extended-acf/zipball/e7f8d0c7ea3f1c12d368a552a7977a0beb80c170",
+                "reference": "e7f8d0c7ea3f1c12d368a552a7977a0beb80c170",
                 "shasum": ""
             },
             "require": {
-                "php": "^7.4 || ^8.0"
+                "php": "^8.0"
             },
             "require-dev": {
-                "phpunit/phpunit": "^9.5",
-                "squizlabs/php_codesniffer": "^3.6"
+                "phpunit/phpunit": "^9.5"
             },
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "11.2-dev"
+                    "dev-master": "13.2-dev"
                 }
             },
             "autoload": {
@@ -103,7 +102,7 @@
                     "src/helpers.php"
                 ],
                 "psr-4": {
-                    "WordPlate\\Acf\\": "src/"
+                    "Extended\\ACF\\": "src/"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -114,10 +113,6 @@
                 {
                     "name": "Vincent Klaiber",
                     "email": "hello@doubledip.se"
-                },
-                {
-                    "name": "Chris Andersson",
-                    "email": "hello@puredazzle.se"
                 }
             ],
             "description": "Register advanced custom fields with object oriented PHP",
@@ -125,15 +120,15 @@
                 "acf",
                 "advanced",
                 "custom",
+                "extended",
                 "fields",
-                "wordplate",
                 "wordpress"
             ],
             "support": {
-                "issues": "https://github.com/wordplate/extended-acf/issues",
-                "source": "https://github.com/wordplate/extended-acf/tree/11.2.0"
+                "issues": "https://github.com/vinkla/extended-acf/issues",
+                "source": "https://github.com/vinkla/extended-acf/tree/13.1.2"
             },
-            "time": "2021-11-03T13:41:55+00:00"
+            "time": "2022-09-22T09:07:31+00:00"
         }
     ],
     "packages-dev": [
@@ -386,16 +381,16 @@
         },
         {
             "name": "squizlabs/php_codesniffer",
-            "version": "3.6.2",
+            "version": "3.7.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/squizlabs/PHP_CodeSniffer.git",
-                "reference": "5e4e71592f69da17871dba6e80dd51bce74a351a"
+                "reference": "1359e176e9307e906dc3d890bcc9603ff6d90619"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/squizlabs/PHP_CodeSniffer/zipball/5e4e71592f69da17871dba6e80dd51bce74a351a",
-                "reference": "5e4e71592f69da17871dba6e80dd51bce74a351a",
+                "url": "https://api.github.com/repos/squizlabs/PHP_CodeSniffer/zipball/1359e176e9307e906dc3d890bcc9603ff6d90619",
+                "reference": "1359e176e9307e906dc3d890bcc9603ff6d90619",
                 "shasum": ""
             },
             "require": {
@@ -438,7 +433,7 @@
                 "source": "https://github.com/squizlabs/PHP_CodeSniffer",
                 "wiki": "https://github.com/squizlabs/PHP_CodeSniffer/wiki"
             },
-            "time": "2021-12-12T21:44:58+00:00"
+            "time": "2022-06-18T07:21:10+00:00"
         },
         {
             "name": "wp-coding-standards/wpcs",
@@ -499,5 +494,5 @@
     "prefer-lowest": false,
     "platform": [],
     "platform-dev": [],
-    "plugin-api-version": "2.1.0"
+    "plugin-api-version": "2.3.0"
 }

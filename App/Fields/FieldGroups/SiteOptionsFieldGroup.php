@@ -5,7 +5,7 @@ namespace CW\App\Fields\FieldGroups;
 use CW\App\Fields\Options\AdditionalScripts;
 use CW\App\Fields\Options\Branding;
 use CW\App\Fields\Options\Footer;
-use WordPlate\Acf\Location;
+use Extended\ACF\Location;
 
 /**
  * Class SiteOptionsFieldGroup
@@ -23,7 +23,7 @@ class SiteOptionsFieldGroup extends RegisterFieldGroups
             'title'    => __('Site Options', 'cw-starter'),
             'fields'   => $this->getFields(),
             'location' => [
-                Location::if('options_page', 'theme-general-options')
+                Location::where('options_page', 'theme-general-options')
             ],
             'style' => 'default'
         ]);

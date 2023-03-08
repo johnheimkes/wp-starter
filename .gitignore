@@ -4,7 +4,7 @@
 
 # Vendor (e.g. Composer)
 bin
-vendor
+*vendor
 
 # Ignore build directory and lint reports
 build
@@ -12,7 +12,8 @@ reports/
 
 # Package Manager
 node_modules
-.yarn/
+.yarn/*
+!.yarn/plugins*
 
 # Mac
 *.DS_Store

@@ -3,7 +3,7 @@
 namespace CW\App\Fields\Layouts;
 
 use CW\App\Fields\ACF;
-use WordPlate\Acf\Fields\Tab;
+use Extended\ACF\Fields\Tab;
 
 /**
  * Class Layouts

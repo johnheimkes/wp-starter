@@ -1,10 +1,7 @@
 <?php
 
-use CW\App\Fields\Options;
-use CW\App\Fields\Util;
-use CW\App\Media;
+use CW\App\Theme\Header;
 
-$logo = Options::getSiteOption('header-logo');
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -12,7 +9,7 @@ $logo = Options::getSiteOption('header-logo');
     <meta charset="<?php bloginfo('charset'); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="profile" href="http://gmpg.org/xfn/11">
-    <link rel="icon" type="image/svg+xml" href="<?php echo CW_THEME_PATH_URL; ?>assets/images/GS-Favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="<?php echo Header::getFaviconUrl(); ?>">
 
     <?php wp_head(); ?>
 </head>
@@ -26,15 +23,7 @@ $logo = Options::getSiteOption('header-logo');
         <nav class="navbar navbar-expand-lg">
             <div class="navbar__wrapper">
                 <a class="navbar__brand" href="<?php echo home_url(); ?>" title="<?php bloginfo('name'); ?>">
-                    <?php
-                    if (! empty($logo)) {
-                        echo Util::getImageHTML(
-                            Media::getAttachmentByID($logo),
-                            'full',
-                            ['class' => 'header__logo']
-                        );
-                    }
-                    ?>
+                    <?php echo Header::getHeaderLogo(); ?>
                 </a>
                 <button class="navbar__toggle" type="button" data-toggle="mobile-menu" data-target="#primary-menu"
                         aria-controls="primary-menu" aria-expanded="false"
