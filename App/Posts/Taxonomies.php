@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * Taxonomies class file.
+ *
+ * @package CW\App\Posts
+ */
+
 namespace CW\App\Posts;
 
 /**
@@ -15,20 +21,29 @@ class Taxonomies
      * Example Usage:
      *
      * Taxonomies::registerTaxonomy(
-     * 'location',
-     * __( 'Location', 'cw-starter' ),
-     * __( 'Locations', 'cw-starter' ),
-     * [ 'project' ]
+     *     'location',
+     *     __( 'Location', 'cw-starter' ),
+     *     __( 'Locations', 'cw-starter' ),
+     *     [ 'project' ]
      * );
      *
-     * @param $slug
-     * @param $singular
-     * @param $plural
-     * @param array $types Object type or array of object types
-     * @param array $args
+     * @param string $slug     Taxonomy key, must not exceed 32 characters and
+     *                         may only contain lowercase alphanumeric characters,
+     *                         dashes, and underscores. See sanitize_key().
+     * @param string $singular Singular name for one object of this taxonomy.
+     * @param string $plural   Plural name for multiple objects of this taxonomy.
+     * @param array  $types    Object types with which the taxonomy should be associated.
+     * @param array  $args     Arguments for registering a taxonomy.
+     *
+     * @return void
      */
-    public static function registerTaxonomy($slug, $singular, $plural, $types = [], $args = [])
-    {
+    public static function registerTaxonomy(
+        string $slug,
+        string $singular,
+        string $plural,
+        array $types = [],
+        array $args = []
+    ): void {
         $labels = [
             'name'              => $plural,
             'singular_name'     => $singular,
@@ -48,7 +63,7 @@ class Taxonomies
             // Translators: 1: taxonomy singular name.
             'add_new_item'      => sprintf(__('Add New %1$s', 'cw-starter'), $singular),
             // Translators: 1: taxonomy singular name.
-            'new_item_name'     => sprintf(__('New %1$s Name', 'cw-starter'), $singular)
+            'new_item_name'     => sprintf(__('New %1$s Name', 'cw-starter'), $singular),
         ];
 
         $defaults = [
@@ -56,9 +71,33 @@ class Taxonomies
             'hierarchical'      => true,
             'show_ui'           => true,
             'show_admin_column' => true,
-            'query_var'         => true
+            'query_var'         => true,
         ];
 
-        register_taxonomy($slug, $types, wp_parse_args($args, $defaults));
+        register_taxonomy(
+            $slug,
+            $types,
+            wp_parse_args($args, $defaults)
+        );
+
+        /**
+         * As noted in the register_taxonomy documentation:
+         *
+         * Better to be safe than sorry when registering custom taxonomies for
+         * custom post types. Use register_taxonomy_for_object_type() right after
+         * the function to interconnect them. Else you could run into mine traps
+         * where the post type isn’t attached inside filter callback that run
+         * during parse_request or pre_get_posts.
+         *
+         * @link https://developer.wordpress.org/reference/functions/register_taxonomy/#more-information
+         *
+         * @var string $object_type Name of the object type.
+         */
+        foreach ($types as $object_type) {
+            register_taxonomy_for_object_type(
+                $slug,
+                $object_type
+            );
+        }
     }
 }
