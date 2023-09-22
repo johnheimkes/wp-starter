@@ -10,7 +10,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
   - `CW` namespace and package are now `Starter`
   - `cw-starter` text domain is now `wp-starter`
   - all `CW_*` constants now are `STARTER_*`
-  - 
 
 ## [3.5.0] - 2022-08-30
 ### Changed
