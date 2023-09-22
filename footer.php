@@ -3,14 +3,14 @@
 /**
  * The template for displaying the footer.
  *
- * @package CW
+ * @package Starter
  */
 
-use CW\App\Fields\ACF;
-use CW\App\Fields\Options;
-use CW\App\Fields\Util;
-use CW\App\Media;
-use CW\App\Theme\Footer;
+use Starter\App\Fields\ACF;
+use Starter\App\Fields\Options;
+use Starter\App\Fields\Util;
+use Starter\App\Media;
+use Starter\App\Theme\Footer;
 
 // Get site options
 $options = Options::getSiteOptions();

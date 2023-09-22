@@ -1,13 +1,13 @@
 <?php
 
-namespace CW\App\Fields;
+namespace Starter\App\Fields;
 
-use CW\App\Interfaces\WordPressHooks;
+use Starter\App\Interfaces\WordPressHooks;
 
 /**
  * Class Options
  *
- * @package CW\App\Fields
+ * @package Starter\App\Fields
  */
 class Options implements WordPressHooks
 {
@@ -27,8 +27,8 @@ class Options implements WordPressHooks
     {
         if (function_exists('acf_add_options_page')) {
             acf_add_options_page([
-                'page_title' => __('Site Options', 'cw-starter'),
-                'menu_title' => __('Options', 'cw-starter'),
+                'page_title' => __('Site Options', 'wp-starter'),
+                'menu_title' => __('Options', 'wp-starter'),
                 'menu_slug'  => 'theme-general-options',
                 'capability' => 'edit_posts',
                 'position'   => 28,
@@ -47,7 +47,7 @@ class Options implements WordPressHooks
     {
         global $wpdb;
 
-        $acf_options = wp_cache_get('cw_acf_options', 'options');
+        $acf_options = wp_cache_get('starter_acf_options', 'options');
 
         if (! $acf_options) {
             $acf_options_db = $wpdb->get_results("SELECT option_name, option_value FROM $wpdb->options WHERE option_name LIKE 'options_%'");
@@ -57,7 +57,7 @@ class Options implements WordPressHooks
                 $acf_options[$new_key] = maybe_unserialize($o->option_value);
             }
             if (! wp_installing() || ! is_multisite()) {
-                wp_cache_add('cw_acf_options', $acf_options, 'options');
+                wp_cache_add('starter_acf_options', $acf_options, 'options');
             }
         }
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace CW\App\Fields\Layouts;
+namespace Starter\App\Fields\Layouts;
 
 use Extended\ACF\Fields\Image as WPImage;
 use Extended\ACF\Fields\Layout;
@@ -8,7 +8,7 @@ use Extended\ACF\Fields\Layout;
 /**
  * Class Image
  *
- * @package CW\App\Fields\Layouts
+ * @package Starter\App\Fields\Layouts
  */
 class Image extends Layouts
 {
@@ -20,7 +20,7 @@ class Image extends Layouts
     public function fields()
     {
         return apply_filters(
-            'cw/layout/image',
+            'starter/layout/image',
             Layout::make('Image')
                 ->layout('block')
                 ->fields([

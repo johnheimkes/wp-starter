@@ -3,7 +3,7 @@
 /**
  * Default search form.
  *
- * @package CW
+ * @package Starter
  */
 
 ?>
@@ -12,9 +12,9 @@
     <div class="form-group">
         <div class="input-group">
             <input type="text" class="form-control"
-                   placeholder="<?php _e('Search …', 'cw-starter'); ?>"
+                   placeholder="<?php _e('Search …', 'wp-starter'); ?>"
                    value="<?php echo get_search_query(); ?>" name="s"
-                   title="<?php _e('Search for:', 'cw-starter'); ?>"/>
+                   title="<?php _e('Search for:', 'wp-starter'); ?>"/>
             <div class="input-group-btn">
                 <button class="btn btn--default" type="submit">
                     <span class="glyphicon glyphicon-search"></span>

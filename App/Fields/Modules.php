@@ -1,13 +1,13 @@
 <?php
 
-namespace CW\App\Fields;
+namespace Starter\App\Fields;
 
-use CW\App\Interfaces\WordPressHooks;
+use Starter\App\Interfaces\WordPressHooks;
 
 /**
  * Class Modules
  *
- * @package CW\App\Fields
+ * @package Starter\App\Fields
  */
 class Modules implements WordPressHooks
 {
@@ -16,7 +16,7 @@ class Modules implements WordPressHooks
      */
     public function addHooks()
     {
-        add_action('cw/modules/output', [$this, 'outputFlexibleModules']);
+        add_action('starter/modules/output', [$this, 'outputFlexibleModules']);
     }
 
     /**

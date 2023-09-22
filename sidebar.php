@@ -3,7 +3,7 @@
 /**
  * The sidebar containing the main widget area
  *
- * @package CW
+ * @package Starter
  */
 
 if (! is_active_sidebar('primary')) {

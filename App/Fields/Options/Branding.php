@@ -1,6 +1,6 @@
 <?php
 
-namespace CW\App\Fields\Options;
+namespace Starter\App\Fields\Options;
 
 use Extended\ACF\Fields\Tab;
 use Extended\ACF\Fields\Image;
@@ -8,7 +8,7 @@ use Extended\ACF\Fields\Image;
 /**
  * Class Branding
  *
- * @package CW\App\Fields\Options
+ * @package Starter\App\Fields\Options
  */
 class Branding
 {
@@ -20,17 +20,18 @@ class Branding
     public function fields()
     {
         return apply_filters(
-            'cw/options/branding',
+            'starter/options/branding',
             [
                 Tab::make('Branding')
                    ->placement('left'),
                 Image::make('Header Logo', 'header_logo')
                      ->returnFormat('array')
-                     ->previewSize('thumbnail'),
+                     ->previewSize('thumbnail')
+                     ->instructions(__('If logo is not set here, default will be WordPress\'s logo', 'wp-starter')),
                 Image::make('Favicon', 'favicon')
                      ->returnFormat('array')
                      ->previewSize('thumbnail')
-                     ->instructions(__('Upload an SVG for your favicon. If not set here, default will be GoodSam\'s favicon', 'cw-starter')),
+                     ->instructions(__('Upload an SVG for your favicon. If not set here, default will be WordPress\'s favicon', 'wp-starter')),
             ]
         );
     }

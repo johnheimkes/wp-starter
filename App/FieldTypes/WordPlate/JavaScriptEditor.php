@@ -6,10 +6,10 @@
  * This is to make the custom ACF javascript_editor field type
  * available for use with Extended\ACF.
  *
- * @package CW\App\FieldTypes\WordPlate
+ * @package Starter\App\FieldTypes\WordPlate
  */
 
-namespace CW\App\FieldTypes\WordPlate;
+namespace Starter\App\FieldTypes\WordPlate;
 
 use Extended\ACF\Fields\Settings\ConditionalLogic;
 use Extended\ACF\Fields\Settings\DefaultValue;

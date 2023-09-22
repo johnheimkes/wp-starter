@@ -1,16 +1,16 @@
 <?php
 
-namespace CW\App;
+namespace Starter\App;
 
-use CW\App\Fields\Options;
-use CW\App\Interfaces\WordPressHooks;
+use Starter\App\Fields\Options;
+use Starter\App\Interfaces\WordPressHooks;
 use DirectoryIterator;
 use Throwable;
 
 /**
  * Class Scripts
  *
- * @package CW\App
+ * @package Starter\App
  */
 class Scripts implements WordPressHooks
 {
@@ -47,7 +47,7 @@ class Scripts implements WordPressHooks
     {
         /**
          * wp_enqueue_script(
-         * 'cw-vendor',
+         * 'wp-starter-vendor',
          * get_stylesheet_directory_uri() . '/build/js/vendor.min.js',
          * ['jquery'],
          * THEME_VERSION,
@@ -57,7 +57,7 @@ class Scripts implements WordPressHooks
 
         try {
             $iterator = new DirectoryIterator(
-                CW_THEME_DIR . self::JS_DIR
+                STARTER_THEME_DIR . self::JS_DIR
             );
         } catch (Throwable $e) {
             // Log error and return to prevent fatal error.
@@ -75,7 +75,7 @@ class Scripts implements WordPressHooks
 
             wp_enqueue_script(
                 $name_parts[0],
-                CW_THEME_PATH_URL . self::JS_DIR . $file->getFilename(),
+                STARTER_THEME_PATH_URL . self::JS_DIR . $file->getFilename(),
                 ['jquery'],
                 $file->getMTime(),
                 true
@@ -83,7 +83,7 @@ class Scripts implements WordPressHooks
         }
 
         wp_enqueue_script(
-            'cw-slick',
+            'wp-starter-slick',
             'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js',
             [],
             false,
@@ -103,7 +103,7 @@ class Scripts implements WordPressHooks
     {
         try {
             $iterator = new DirectoryIterator(
-                CW_THEME_DIR . self::CSS_DIR
+                STARTER_THEME_DIR . self::CSS_DIR
             );
         } catch (Throwable $e) {
             // Log error and return to prevent fatal error.
@@ -125,7 +125,7 @@ class Scripts implements WordPressHooks
 
             wp_enqueue_style(
                 $name_parts[0],
-                CW_THEME_PATH_URL . self::CSS_DIR . $file->getFilename(),
+                STARTER_THEME_PATH_URL . self::CSS_DIR . $file->getFilename(),
                 [],
                 $file->getMTime()
             );

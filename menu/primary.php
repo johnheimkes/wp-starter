@@ -3,10 +3,10 @@
 /**
  * The Primary Site navigation
  *
- * @package CW
+ * @package Starter
  */
 
-use CW\App\Menus\PrimaryMenuWalker;
+use Starter\App\Menus\PrimaryMenuWalker;
 
 wp_nav_menu(
     [

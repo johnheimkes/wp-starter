@@ -1,6 +1,6 @@
 <?php
 
-namespace CW\App\Fields\Options;
+namespace Starter\App\Fields\Options;
 
 use Extended\ACF\Fields\Group;
 use Extended\ACF\Fields\Tab;
@@ -12,7 +12,7 @@ use Extended\ACF\Fields\Url;
 /**
  * Class Footer
  *
- * @package CW\App\Fields\Options
+ * @package Starter\App\Fields\Options
  */
 class Footer
 {
@@ -24,21 +24,21 @@ class Footer
     public function fields()
     {
         return apply_filters(
-            'cw/options/footer',
+            'starter/options/footer',
             [
                 Tab::make('Footer')
                    ->placement('left'),
                 Image::make('Footer Logo')
                      ->returnFormat('array'),
-                Text::make(__('Phone', 'cw-starter'))
+                Text::make(__('Phone', 'wp-starter'))
                     ->wrapper([
                         'width' => '50'
                     ]),
-                Text::make(__('Email', 'cw-starter'))
+                Text::make(__('Email', 'wp-starter'))
                     ->wrapper([
                         'width' => '50'
                     ]),
-                Group::make(__('Socials', 'cw-starter'))
+                Group::make(__('Socials', 'wp-starter'))
                      ->fields([
                          Url::make('Facebook URL')
                             ->wrapper([

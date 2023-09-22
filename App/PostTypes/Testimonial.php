@@ -1,14 +1,14 @@
 <?php
 
-namespace CW\App\PostTypes;
+namespace Starter\App\PostTypes;
 
-use CW\App\Interfaces\WordPressHooks;
-use CW\App\Posts\PostTypes;
+use Starter\App\Interfaces\WordPressHooks;
+use Starter\App\Posts\PostTypes;
 
 /**
  * Class Testimonial
  *
- * @package CW\App\PostTypes
+ * @package Starter\App\PostTypes
  */
 class Testimonial implements WordPressHooks
 {
@@ -24,8 +24,8 @@ class Testimonial implements WordPressHooks
     {
         PostTypes::registerPostType(
             'testimonial',
-            __('Testimonials', 'cw-starter'),
-            __('Testimonial', 'cw-starter'),
+            __('Testimonials', 'wp-starter'),
+            __('Testimonial', 'wp-starter'),
             [
                 'has_archive'        => false,
                 'public'             => false,

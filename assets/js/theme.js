@@ -1,7 +1,7 @@
 /**
  * Custom JS Scripts
  *
- * @package CW
+ * @package Starter
  */
 
 (function () {

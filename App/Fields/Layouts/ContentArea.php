@@ -1,6 +1,6 @@
 <?php
 
-namespace CW\App\Fields\Layouts;
+namespace Starter\App\Fields\Layouts;
 
 use Extended\ACF\Fields\ColorPicker;
 use Extended\ACF\Fields\Layout;
@@ -11,7 +11,7 @@ use Extended\ACF\Fields\Text;
 /**
  * Class ContentArea
  *
- * @package CW\App\Fields\Layouts
+ * @package Starter\App\Fields\Layouts
  */
 class ContentArea extends Layouts
 {
@@ -23,18 +23,18 @@ class ContentArea extends Layouts
     public function fields()
     {
         return apply_filters(
-            'cw/layout/content-area',
-            Layout::make(__('Content Area', 'cw-starter'))
+            'starter/layout/content-area',
+            Layout::make(__('Content Area', 'wp-starter'))
                   ->layout('block')
                   ->fields([
                       $this->contentTab(),
-                      Text::make(__('Headline', 'cw-starter')),
-                      Textarea::make(__('Description', 'cw-starter'))
+                      Text::make(__('Headline', 'wp-starter')),
+                      Textarea::make(__('Description', 'wp-starter'))
                               ->rows(2),
-                      WysiwygEditor::make(__('Content', 'cw-starter'))
+                      WysiwygEditor::make(__('Content', 'wp-starter'))
                                    ->mediaUpload(true),
                       $this->optionsTab(),
-                      ColorPicker::make(__('Background Color', 'cw-starter'))
+                      ColorPicker::make(__('Background Color', 'wp-starter'))
                                  ->defaultValue('#FFFFFF')
                   ])
         );

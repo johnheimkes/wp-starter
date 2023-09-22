@@ -1,14 +1,14 @@
 <?php
 
-namespace CW\App\Theme;
+namespace Starter\App\Theme;
 
-use CW\App\Fields\ACF;
-use CW\App\Fields\Options;
+use Starter\App\Fields\ACF;
+use Starter\App\Fields\Options;
 
 /**
  * Class Footer
  *
- * @package CW\App
+ * @package Starter\App
  */
 class Footer
 {
@@ -24,7 +24,7 @@ class Footer
 
         if (empty($copyright)) {
             $output = sprintf(
-                '&copy %1$s %2$s. ' . __('All Rights Reserved.', 'cw-starter'),
+                '&copy %1$s %2$s. ' . __('All Rights Reserved.', 'wp-starter'),
                 date('Y'),
                 get_bloginfo('name')
             );

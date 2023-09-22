@@ -3,7 +3,7 @@
 /**
  * The template for displaying 404 pages (not found).
  *
- * @package CW
+ * @package Starter
  */
 
 get_header(); ?>
@@ -13,7 +13,7 @@ get_header(); ?>
             <div id="primary" class="col-sm-8">
                 <header class="entry__header">
                     <h1 class="hdg hdg--1">
-                        <?php _e('Page Not Found', 'cw-starter'); ?>
+                        <?php _e('Page Not Found', 'wp-starter'); ?>
                     </h1>
                 </header><!-- /.entry__header -->
 
@@ -21,7 +21,7 @@ get_header(); ?>
                     <?php
                     _e(
                         '<p>It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help.</p>',
-                        'cw-starter'
+                        'wp-starter'
                     );
                     get_search_form();
                     ?>

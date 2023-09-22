@@ -1,13 +1,13 @@
 <?php
 
-namespace CW\App\Fields;
+namespace Starter\App\Fields;
 
-use CW\App\Interfaces\WordPressHooks;
+use Starter\App\Interfaces\WordPressHooks;
 
 /**
  * Class Editor
  *
- * @package CW\App\Fields
+ * @package Starter\App\Fields
  */
 class Editor implements WordPressHooks
 {

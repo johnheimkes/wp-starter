@@ -6,12 +6,12 @@
  * This template displays Advanced Custom Fields
  * flexible content fields in a user-defined order.
  *
- * @package CW
+ * @package Starter
  */
 
 get_header();
 
 // hook: App/Fields/Modules/outputFlexibleModules()
-do_action('cw/modules/output', get_the_ID());
+do_action('starter/modules/output', get_the_ID());
 
 get_footer();

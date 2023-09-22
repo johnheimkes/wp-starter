@@ -1,13 +1,13 @@
 <?php
 
-namespace CW\App\Fields;
+namespace Starter\App\Fields;
 
-use CW\App\Interfaces\WordPressHooks;
+use Starter\App\Interfaces\WordPressHooks;
 
 /**
  * Class ACF
  *
- * @package CW\App\Fields
+ * @package Starter\App\Fields
  */
 class ACF implements WordPressHooks
 {
@@ -16,9 +16,9 @@ class ACF implements WordPressHooks
      */
     public function addHooks()
     {
-        // ACF field PHP exports will wrap text in the cw-starter text domain.
+        // ACF field PHP exports will wrap text in the wp-starter text domain.
         add_filter('acf/settings/l10n_textdomain', function () {
-            return 'cw-starter';
+            return 'wp-starter';
         });
     }
 

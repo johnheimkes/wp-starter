@@ -6,8 +6,8 @@
  * @global $data
  */
 
-use CW\App\Fields\ACF;
-use CW\App\Fields\Util;
+use Starter\App\Fields\ACF;
+use Starter\App\Fields\Util;
 
 $headline     = ACF::getField('headline', $data);
 $subheading   = ACF::getField('subheading', $data);

@@ -1,6 +1,6 @@
 <?php
 
-use CW\App\Theme\Header;
+use Starter\App\Theme\Header;
 
 ?>
 <!DOCTYPE html>
@@ -16,7 +16,7 @@ use CW\App\Theme\Header;
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <!-- skip to main content -->
-<a href="#primary" class="screen-reader-text"><?php _e('Skip to Main Content', 'cw-starter'); ?></a>
+<a href="#primary" class="screen-reader-text"><?php _e('Skip to Main Content', 'wp-starter'); ?></a>
 
 <header id="masthead" class="header" role="banner">
     <div class="container">
@@ -27,7 +27,7 @@ use CW\App\Theme\Header;
                 </a>
                 <button class="navbar__toggle" type="button" data-toggle="mobile-menu" data-target="#primary-menu"
                         aria-controls="primary-menu" aria-expanded="false"
-                        aria-label="<?php _e('Toggle navigation', 'cw-starter'); ?>">
+                        aria-label="<?php _e('Toggle navigation', 'wp-starter'); ?>">
                     <span class="hamburger-box">
                         <i class="navbar__toggle--icon bi bi-list"></i>
                     </span>

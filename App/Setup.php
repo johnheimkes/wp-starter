@@ -1,13 +1,13 @@
 <?php
 
-namespace CW\App;
+namespace Starter\App;
 
-use CW\App\Interfaces\WordPressHooks;
+use Starter\App\Interfaces\WordPressHooks;
 
 /**
  * Class Setup
  *
- * @package CW\App
+ * @package Starter\App
  */
 class Setup implements WordPressHooks
 {
@@ -26,8 +26,8 @@ class Setup implements WordPressHooks
      */
     public function registerMenus()
     {
-        register_nav_menu('primary', __('Primary', 'cw-starter'));
-        register_nav_menu('footer', __('Footer', 'cw-starter'));
+        register_nav_menu('primary', __('Primary', 'wp-starter'));
+        register_nav_menu('footer', __('Footer', 'wp-starter'));
     }
 
     /**
@@ -38,8 +38,8 @@ class Setup implements WordPressHooks
         register_sidebar(
             [
                 'id'            => 'primary',
-                'name'          => __('Sidebar', 'cw-starter'),
-                'description'   => __('Main sidebar area displayed on right side of page via trigger.', 'cw-starter'),
+                'name'          => __('Sidebar', 'wp-starter'),
+                'description'   => __('Main sidebar area displayed on right side of page via trigger.', 'wp-starter'),
                 'before_widget' => '<div id="%1$s" class="widget %2$s">',
                 'after_widget'  => '</div>',
             ]

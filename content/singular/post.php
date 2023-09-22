@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package CW
+ * @package Starter
  */
 
 ?>
@@ -16,7 +16,7 @@
         <?php
         the_content();
         wp_link_pages([
-            'before' => '<div class="page-links">' . __('Pages:', 'cw-starter'),
+            'before' => '<div class="page-links">' . __('Pages:', 'wp-starter'),
             'after'  => '</div>',
         ]);
         ?>
