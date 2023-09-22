@@ -3,12 +3,12 @@
 /**
  * I18n class file.
  *
- * @package CW\App\Theme
+ * @package Starter\App\Theme
  */
 
-namespace CW\App\Theme;
+namespace Starter\App\Theme;
 
-use CW\App\Interfaces\WordPressHooks;
+use Starter\App\Interfaces\WordPressHooks;
 
 /**
  * Class I18n
@@ -35,8 +35,8 @@ class I18n implements WordPressHooks
     public function loadThemeTextdomain(): void
     {
         load_theme_textdomain(
-            'cw-starter',
-            CW_THEME_DIR . '/languages'
+            'wp-starter',
+            STARTER_THEME_DIR . '/languages'
         );
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace CW\App\Fields\Layouts;
+namespace Starter\App\Fields\Layouts;
 
 use Extended\ACF\Fields\ColorPicker;
 use Extended\ACF\Fields\RadioButton;
@@ -14,7 +14,7 @@ use Extended\ACF\Fields\Text;
 /**
  * Class ContentColumns
  *
- * @package CW\App\Fields\Layouts
+ * @package Starter\App\Fields\Layouts
  */
 class ContentColumns extends Layouts
 {
@@ -26,37 +26,37 @@ class ContentColumns extends Layouts
     public function fields()
     {
         return apply_filters(
-            'cw/layout/content-columns',
-            Layout::make(__('Content Columns', 'cw-starter'))
+            'starter/layout/content-columns',
+            Layout::make(__('Content Columns', 'wp-starter'))
                   ->layout('block')
                   ->fields([
                       $this->contentTab(),
-                      Text::make(__('Headline', 'cw-starter')),
-                      Text::make(__('Subheading', 'cw-starter')),
-                      Group::make(__('Button', 'cw-starter'))
+                      Text::make(__('Headline', 'wp-starter')),
+                      Text::make(__('Subheading', 'wp-starter')),
+                      Group::make(__('Button', 'wp-starter'))
                            ->layout('table')
                            ->fields([
-                               Text::make(__('Title', 'cw-starter')),
-                               PageLink::make(__('Link', 'cw-starter'))
+                               Text::make(__('Title', 'wp-starter')),
+                               PageLink::make(__('Link', 'wp-starter'))
                                        ->allowNull(),
                            ]),
                       Repeater::make('Column')
-                              ->instructions(__('Add up to four (4) columns containing text or image', 'cw-starter'))
+                              ->instructions(__('Add up to four (4) columns containing text or image', 'wp-starter'))
                               ->fields([
-                                  WysiwygEditor::make(__('Content', 'cw-starter'))
+                                  WysiwygEditor::make(__('Content', 'wp-starter'))
                                                ->mediaUpload(true)
                                                ->toolbar('simple')
                                                ->required(),
                               ])
-                              ->buttonLabel(__('Add Column', 'cw-starter'))
+                              ->buttonLabel(__('Add Column', 'wp-starter'))
                               ->layout('block')
                               ->max(4)
                               ->required(),
                       $this->optionsTab(),
-                      ColorPicker::make(__('Background Color', 'cw-starter'))
+                      ColorPicker::make(__('Background Color', 'wp-starter'))
                                  ->defaultValue('#ffffff'),
-                      RadioButton::make(__('Header Alignment', 'cw-starter'))
-                                 ->instructions(__('Alignment of Headline, Subheading and Button', 'cw-starter'))
+                      RadioButton::make(__('Header Alignment', 'wp-starter'))
+                                 ->instructions(__('Alignment of Headline, Subheading and Button', 'wp-starter'))
                                  ->choices([
                                      'left'   => 'Left',
                                      'center' => 'Center',

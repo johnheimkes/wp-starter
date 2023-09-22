@@ -3,7 +3,7 @@
 /**
  * The template for displaying all single posts.
  *
- * @package CW
+ * @package Starter
  */
 
 get_header();

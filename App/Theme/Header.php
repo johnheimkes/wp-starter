@@ -1,21 +1,21 @@
 <?php
 
-namespace CW\App\Theme;
+namespace Starter\App\Theme;
 
-use CW\App\Fields\Options;
-use CW\App\Fields\Util;
-use CW\App\Media;
+use Starter\App\Fields\Options;
+use Starter\App\Fields\Util;
+use Starter\App\Media;
 
 /**
  * Class Header
  *
- * @package CW\App
+ * @package Starter\App
  */
 class Header
 {
     /**
      * Get header logo.
-     * Returns Camping World logo if no custom logo is set.
+     * Returns logo if no custom logo is set.
      *
      * @return bool|string
      */
@@ -31,12 +31,12 @@ class Header
             );
         }
 
-        return Media::getSvg('CW-logo');
+        return Media::getSvg('main-logo');
     }
 
     /**
      * Get favicon image URL.
-     * Returns Good Sam favicon URL if no custom favicon is set.
+     * Returns favicon URL if no custom favicon is set.
      *
      * @return bool|string
      */
@@ -48,6 +48,6 @@ class Header
             return esc_url(\wp_get_attachment_url($favicon));
         }
 
-        return esc_url(CW_THEME_PATH_URL . 'assets/images/GS-Favicon.svg');
+        return esc_url(STARTER_THEME_PATH_URL . 'assets/images/favicon.svg');
     }
 }

@@ -1,8 +1,8 @@
 <?php
 
-namespace CW\App\Theme;
+namespace Starter\App\Theme;
 
-use CW\App\Interfaces\WordPressHooks;
+use Starter\App\Interfaces\WordPressHooks;
 use WP_Admin_Bar;
 use WP_Role;
 use WP_User;
@@ -10,7 +10,7 @@ use WP_User;
 /**
  * Class UserCapabilities
  *
- * @package CW\App\Theme
+ * @package Starter\App\Theme
  */
 class UserCapabilities implements WordPressHooks
 {

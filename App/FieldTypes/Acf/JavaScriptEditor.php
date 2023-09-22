@@ -8,10 +8,10 @@
  * This extends ACF Core's acf_field class,
  * so the signatures must match the parent class.
  *
- * @package CW\App\FieldTypes\Acf
+ * @package Starter\App\FieldTypes\Acf
  */
 
-namespace CW\App\FieldTypes\Acf;
+namespace Starter\App\FieldTypes\Acf;
 
 use acf_field;
 
@@ -89,7 +89,7 @@ class JavaScriptEditor extends acf_field
      */
     public function __construct()
     {
-        $this->label    = __('JavaScript Editor', 'cw-starter');
+        $this->label    = __('JavaScript Editor', 'wp-starter');
         $this->name     = 'javascript_editor';
         $this->category = 'content';
         $this->defaults = [
@@ -149,8 +149,8 @@ class JavaScriptEditor extends acf_field
         acf_render_field_setting(
             $field,
             [
-                'label'        => __('Default Value', 'cw-starter'),
-                'instructions' => __('Appears when creating a new post', 'cw-starter'),
+                'label'        => __('Default Value', 'wp-starter'),
+                'instructions' => __('Appears when creating a new post', 'wp-starter'),
                 'type'         => 'textarea',
                 'name'         => 'default_value',
             ]
@@ -159,8 +159,8 @@ class JavaScriptEditor extends acf_field
         acf_render_field_setting(
             $field,
             [
-                'label'        => __('Placeholder Text', 'cw-starter'),
-                'instructions' => __('Appears within the input', 'cw-starter'),
+                'label'        => __('Placeholder Text', 'wp-starter'),
+                'instructions' => __('Appears within the input', 'wp-starter'),
                 'type'         => 'text',
                 'name'         => 'placeholder',
             ]
@@ -169,8 +169,8 @@ class JavaScriptEditor extends acf_field
         acf_render_field_setting(
             $field,
             [
-                'label'        => __('Rows', 'cw-starter'),
-                'instructions' => __('Sets the editor height', 'cw-starter'),
+                'label'        => __('Rows', 'wp-starter'),
+                'instructions' => __('Sets the editor height', 'wp-starter'),
                 'type'         => 'number',
                 'name'         => 'rows',
                 'placeholder'  => 16,
@@ -201,12 +201,12 @@ class JavaScriptEditor extends acf_field
 
         wp_enqueue_script(
             'acf-input-code-field-input',
-            CW_THEME_PATH_URL . 'assets/js/admin/input.js',
+            STARTER_THEME_PATH_URL . 'assets/js/admin/input.js',
             [
                 'code-editor',
                 'jquery',
             ],
-            filemtime(CW_THEME_DIR . 'assets/js/admin/input.js')
+            filemtime(STARTER_THEME_DIR . 'assets/js/admin/input.js')
         );
     }
 }

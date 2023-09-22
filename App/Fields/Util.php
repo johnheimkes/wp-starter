@@ -1,13 +1,13 @@
 <?php
 
-namespace CW\App\Fields;
+namespace Starter\App\Fields;
 
-use CW\App\Media;
+use Starter\App\Media;
 
 /**
  * Class Util
  *
- * @package CW\App\Fields
+ * @package Starter\App\Fields
  */
 class Util
 {

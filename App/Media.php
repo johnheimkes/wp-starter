@@ -1,13 +1,13 @@
 <?php
 
-namespace CW\App;
+namespace Starter\App;
 
-use CW\App\Interfaces\WordPressHooks;
+use Starter\App\Interfaces\WordPressHooks;
 
 /**
  * Class Media
  *
- * @package CW\App
+ * @package Starter\App
  */
 class Media implements WordPressHooks
 {
@@ -52,7 +52,7 @@ class Media implements WordPressHooks
     }
 
     /**
-     * Get SVG file from camping-world-starter/assets/images/ directory.
+     * Get SVG file from [theme-slug]/assets/images/ directory.
      *
      * @param string $name <p>
      * Only the file name, minus .svg extension
@@ -68,7 +68,7 @@ class Media implements WordPressHooks
      */
     public static function getSvg(string $name = '', string $subdirectory = '')
     {
-        $path = CW_THEME_DIR . 'assets/images/' . $subdirectory . $name . '.svg';
+        $path = STARTER_THEME_DIR . 'assets/images/' . $subdirectory . $name . '.svg';
 
         // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Not a remote URL, but a local file.
         return file_get_contents($path);

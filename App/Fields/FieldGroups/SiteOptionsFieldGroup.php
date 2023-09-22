@@ -1,16 +1,16 @@
 <?php
 
-namespace CW\App\Fields\FieldGroups;
+namespace Starter\App\Fields\FieldGroups;
 
-use CW\App\Fields\Options\AdditionalScripts;
-use CW\App\Fields\Options\Branding;
-use CW\App\Fields\Options\Footer;
+use Starter\App\Fields\Options\AdditionalScripts;
+use Starter\App\Fields\Options\Branding;
+use Starter\App\Fields\Options\Footer;
 use Extended\ACF\Location;
 
 /**
  * Class SiteOptionsFieldGroup
  *
- * @package CW\App\Fields\SiteOptionsFieldGroup
+ * @package Starter\App\Fields\SiteOptionsFieldGroup
  */
 class SiteOptionsFieldGroup extends RegisterFieldGroups
 {
@@ -20,7 +20,7 @@ class SiteOptionsFieldGroup extends RegisterFieldGroups
     public function registerFieldGroup()
     {
         register_extended_field_group([
-            'title'    => __('Site Options', 'cw-starter'),
+            'title'    => __('Site Options', 'wp-starter'),
             'fields'   => $this->getFields(),
             'location' => [
                 Location::where('options_page', 'theme-general-options')
@@ -37,7 +37,7 @@ class SiteOptionsFieldGroup extends RegisterFieldGroups
     public function getFields()
     {
         return apply_filters(
-            'cw/field-group/site-options/fields',
+            'starter/field-group/site-options/fields',
             array_merge(
                 (new AdditionalScripts())->fields(),
                 (new Branding())->fields(),

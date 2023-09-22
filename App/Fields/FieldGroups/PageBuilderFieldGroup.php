@@ -1,18 +1,18 @@
 <?php
 
-namespace CW\App\Fields\FieldGroups;
+namespace Starter\App\Fields\FieldGroups;
 
-use CW\App\Fields\Layouts\ContentArea;
-use CW\App\Fields\Layouts\ContentColumns;
-use CW\App\Fields\Layouts\Hero;
-use CW\App\Fields\Layouts\Image;
+use Starter\App\Fields\Layouts\ContentArea;
+use Starter\App\Fields\Layouts\ContentColumns;
+use Starter\App\Fields\Layouts\Hero;
+use Starter\App\Fields\Layouts\Image;
 use Extended\ACF\Location;
 use Extended\ACF\Fields\FlexibleContent;
 
 /**
  * Class PageBuilderFieldGroup
  *
- * @package CW\App\Fields\PageBuilderFieldGroup
+ * @package Starter\App\Fields\PageBuilderFieldGroup
  */
 class PageBuilderFieldGroup extends RegisterFieldGroups
 {
@@ -22,7 +22,7 @@ class PageBuilderFieldGroup extends RegisterFieldGroups
     public function registerFieldGroup()
     {
         register_extended_field_group([
-            'title'    => __('Page Builder', 'cw-starter'),
+            'title'    => __('Page Builder', 'wp-starter'),
             'fields'   => $this->getFields(),
             'location' => [
                 Location::where('page_template', 'templates/page-builder.php')
@@ -38,9 +38,9 @@ class PageBuilderFieldGroup extends RegisterFieldGroups
      */
     public function getFields()
     {
-        return apply_filters('cw/field-group/page-builder/fields', [
-            FlexibleContent::make(__('Modules', 'cw-starter'))
-                           ->buttonLabel(__('Add Module', 'cw-starter'))
+        return apply_filters('starter/field-group/page-builder/fields', [
+            FlexibleContent::make(__('Modules', 'wp-starter'))
+                           ->buttonLabel(__('Add Module', 'wp-starter'))
                            ->layouts([
                                (new ContentArea())->fields(),
                                (new ContentColumns())->fields(),

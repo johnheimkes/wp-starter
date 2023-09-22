@@ -1,13 +1,13 @@
 <?php
 
-namespace CW\App\Theme;
+namespace Starter\App\Theme;
 
-use CW\App\Interfaces\WordPressHooks;
+use Starter\App\Interfaces\WordPressHooks;
 
 /**
  * Class GravityFormsOverrides
  *
- * @package CW\App\Theme
+ * @package Starter\App\Theme
  */
 class GravityFormsOverrides implements WordPressHooks
 {

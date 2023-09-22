@@ -1,11 +1,11 @@
 <?php
 
-namespace CW\App\Interfaces;
+namespace Starter\App\Interfaces;
 
 /**
  * Interface Hooks provides a contract for classes that add WordPress hooks
  *
- * @package CW\App\Interfaces
+ * @package Starter\App\Interfaces
  */
 interface WordPressHooks
 {

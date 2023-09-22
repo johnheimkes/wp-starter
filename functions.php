@@ -3,38 +3,38 @@
 /**
  * Functions and definitions
  *
- * @package CW
+ * @package Starter
  */
 
-use CW\App\Core\Init;
-use CW\App\Fields\ACF;
-use CW\App\Fields\Editor;
-use CW\App\Fields\FieldGroups\PageBuilderFieldGroup;
-use CW\App\Fields\FieldGroups\SiteOptionsFieldGroup;
-use CW\App\Fields\Modules;
-use CW\App\Fields\Options;
-use CW\App\FieldTypes\JavaScriptEditorHook;
-use CW\App\Media;
-use CW\App\PostTypes\Faq;
-use CW\App\PostTypes\Testimonial;
-use CW\App\Scripts;
-use CW\App\Setup;
-use CW\App\Shortcodes;
-use CW\App\Theme\I18n;
-use CW\App\Theme\Integrations;
-use CW\App\Theme\ThemeSupports;
-use CW\App\Theme\UserCapabilities;
+use Starter\App\Core\Init;
+use Starter\App\Fields\ACF;
+use Starter\App\Fields\Editor;
+use Starter\App\Fields\FieldGroups\PageBuilderFieldGroup;
+use Starter\App\Fields\FieldGroups\SiteOptionsFieldGroup;
+use Starter\App\Fields\Modules;
+use Starter\App\Fields\Options;
+use Starter\App\FieldTypes\JavaScriptEditorHook;
+use Starter\App\Media;
+use Starter\App\PostTypes\Faq;
+use Starter\App\PostTypes\Testimonial;
+use Starter\App\Scripts;
+use Starter\App\Setup;
+use Starter\App\Shortcodes;
+use Starter\App\Theme\I18n;
+use Starter\App\Theme\Integrations;
+use Starter\App\Theme\ThemeSupports;
+use Starter\App\Theme\UserCapabilities;
 
 /**
  * Define Theme Version
  * Define Theme directories
  */
-define('THEME_VERSION', '3.5.0');
-define('CW_THEME_DIR', trailingslashit(get_template_directory()));
-define('CW_THEME_PATH_URL', trailingslashit(get_template_directory_uri()));
+const THEME_VERSION = '3.5.1';
+define('STARTER_THEME_DIR', trailingslashit(get_template_directory()));
+define('STARTER_THEME_PATH_URL', trailingslashit(get_template_directory_uri()));
 
 // Require Autoloader
-require_once CW_THEME_DIR . 'vendor/autoload.php';
+require_once STARTER_THEME_DIR . 'vendor/autoload.php';
 
 (new Init())
     ->add(new ACF())

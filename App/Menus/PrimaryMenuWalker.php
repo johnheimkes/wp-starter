@@ -4,7 +4,7 @@
  * @phpcs:disable PSR1.Methods.CamelCapsMethodName.NotCamelCaps
  */
 
-namespace CW\App\Menus;
+namespace Starter\App\Menus;
 
 use Walker_Nav_Menu;
 
@@ -12,7 +12,7 @@ use Walker_Nav_Menu;
  * Class MenuWalker
  * A custom menu walker for the Foundation menu structure.
  *
- * @package CW\App
+ * @package Starter\App
  */
 class PrimaryMenuWalker extends Walker_Nav_Menu
 {

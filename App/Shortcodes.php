@@ -1,13 +1,13 @@
 <?php
 
-namespace CW\App;
+namespace Starter\App;
 
-use CW\App\Interfaces\WordPressHooks;
+use Starter\App\Interfaces\WordPressHooks;
 
 /**
  * Class Shortcodes
  *
- * @package CW\App
+ * @package Starter\App
  */
 class Shortcodes implements WordPressHooks
 {

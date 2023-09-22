@@ -3,13 +3,13 @@
 /**
  * JavaScriptEditorHook class file.
  *
- * @package CW\App\FieldTypes
+ * @package Starter\App\FieldTypes
  */
 
-namespace CW\App\FieldTypes;
+namespace Starter\App\FieldTypes;
 
-use CW\App\FieldTypes\Acf\JavaScriptEditor;
-use CW\App\Interfaces\WordPressHooks;
+use Starter\App\FieldTypes\Acf\JavaScriptEditor;
+use Starter\App\Interfaces\WordPressHooks;
 
 /**
  * Class JavaScriptEditorHook

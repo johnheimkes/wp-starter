@@ -1,14 +1,14 @@
 <?php
 
-namespace CW\App\PostTypes;
+namespace Starter\App\PostTypes;
 
-use CW\App\Interfaces\WordPressHooks;
-use CW\App\Posts\PostTypes;
+use Starter\App\Interfaces\WordPressHooks;
+use Starter\App\Posts\PostTypes;
 
 /**
  * Class Faq
  *
- * @package CW\App\PostTypes
+ * @package Starter\App\PostTypes
  */
 class Faq implements WordPressHooks
 {
@@ -24,8 +24,8 @@ class Faq implements WordPressHooks
     {
         PostTypes::registerPostType(
             'faq',
-            __('FAQ', 'cw-starter'),
-            __('FAQ', 'cw-starter'),
+            __('FAQ', 'wp-starter'),
+            __('FAQ', 'wp-starter'),
             [
                 'has_archive'        => false,
                 'public'             => false,
