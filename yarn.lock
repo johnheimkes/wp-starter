@@ -2157,7 +2157,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint@npm:^9.26.0":
+"eslint@npm:^9.27.0":
   version: 9.39.2
   resolution: "eslint@npm:9.39.2"
   dependencies:
@@ -7840,7 +7840,7 @@ __metadata:
     ajv: ^8.18.0
     bootstrap: v5.1.3
     del: ^6.1.0
-    eslint: ^9.26.0
+    eslint: ^9.27.0
     gulp: ^4.0.2
     gulp-autoprefixer: ^8.0.0
     gulp-concat: ^2.6.1
