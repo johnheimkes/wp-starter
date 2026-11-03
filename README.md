@@ -43,7 +43,20 @@ assets/images/      Default logo and favicon
 | `.btn--white`                     | Button block style **White**                                        |
 | Primary / Footer menu locations   | Navigation blocks in the header and footer parts                    |
 
-FAQ and Testimonial post types, the `[button]` / `[tooltip]` shortcodes, SVG uploads, the Gravity Forms submit button override and the editor role capabilities are all still included.
+FAQ and Testimonial post types, the `[button]` / `[tooltip]` shortcodes, SVG uploads and the editor role capabilities are all still included.
+
+## Forms (Fluent Forms)
+
+The theme integrates with the free [Fluent Forms](https://wordpress.org/plugins/fluentform/) plugin, which replaces Gravity Forms. Nothing loads unless the plugin is active. When it is:
+
+- Submit buttons use the theme's button styles from `theme.json` (Fluent Forms' own button colours are turned off), and fields pick up the theme font and colours.
+- A **Contact** pattern (Starter Theme category) places contact details beside the contact form. It uses the oldest published form, which is the "Contact Form Demo" Fluent Forms creates on activation. To use a different form:
+
+```php
+add_filter('starter/contact_form_id', fn () => 3);
+```
+
+Add a form anywhere else with the **Fluent Forms** block.
 
 ## Fonts
 

@@ -4,7 +4,7 @@ Theme URI: https://github.com/johnheimkes/wp-starter-theme
 Author: John Heimkes
 Author URI: https://johnheimkes.com
 Description: A full-site-editing block theme starter. Templates, template parts, patterns and global styles are all editable in the Site Editor; no page-builder plugin required.
-Version: 4.0.0
+Version: 4.1.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Requires at least: 6.6
@@ -112,8 +112,26 @@ video {
 	color: var(--wp--preset--color--primary);
 }
 
-/* Gravity Forms submit button (see App/Theme/GravityFormsOverrides.php) */
-.gform_wrapper .gform_button.wp-element-button {
+/* Fluent Forms (see App/Integrations/FluentForms.php) */
+.fluentform .ff-el-form-control,
+.fluentform .ff-el-input--label label,
+.fluentform .ff-btn {
+	font-family: inherit;
+}
+
+.fluentform .ff-el-form-control {
+	border-color: var(--wp--preset--color--neutral);
+	border-radius: 4px;
+	color: var(--wp--preset--color--contrast);
+}
+
+.fluentform .ff-el-form-control:focus {
+	border-color: var(--wp--preset--color--secondary);
+	box-shadow: 0 0 0 1px var(--wp--preset--color--secondary);
+	outline: none;
+}
+
+.fluentform .ff-btn-submit.wp-element-button {
 	border: 0;
 	cursor: pointer;
 }
