@@ -90,6 +90,14 @@ video {
 	opacity: 0.6;
 }
 
+/* Footer: left-align the social icons and menu once the columns stack */
+@media (max-width: 781px) {
+	.site-footer .is-content-justification-right {
+		align-items: flex-start !important;
+		justify-content: flex-start !important;
+	}
+}
+
 .site-footer a:hover,
 .site-footer a:focus {
 	opacity: 0.75;
