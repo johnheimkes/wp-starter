@@ -31,10 +31,13 @@ class Shortcodes implements WordPressHooks
     }
 
     /**
-     * Generate button markup
+     * Button shortcode, kept for content written with the classic theme.
+     * New content should use the core Buttons block.
      *
-     * @param $atts
-     * @param null $content
+     * [button link="/contact" target="_self" style="white" block="true"]Contact us[/button]
+     *
+     * @param array|string $atts    Shortcode attributes.
+     * @param string|null  $content Button label.
      *
      * @return string
      */
@@ -44,25 +47,47 @@ class Shortcodes implements WordPressHooks
             [
                 'link'    => '#',
                 'target'  => '_blank',
-                'classes' => 'btn',
-                'style'   => 'btn-default',
-                'block'   => ''
+                'classes' => '',
+                'style'   => '',
+                'block'   => '',
             ],
             $atts,
             'button'
         );
 
-        $classes = $atts['classes'] . ' ' . $atts['style'];
-        $classes .= (! empty($atts['block']) && 'true' === $atts['block']) ? ' btn-block' : '';
+        $wrapper = ['wp-block-button'];
 
-        return "<a class=\"{$classes}\" href=\"{$atts['link']}\" target=\"{$atts['target']}\">{$content}</a>";
+        // Map classic style names onto the theme's block styles.
+        if (in_array($atts['style'], ['white', 'btn--white'], true)) {
+            $wrapper[] = 'is-style-white';
+        }
+
+        if ('true' === $atts['block']) {
+            $wrapper[] = 'has-custom-width wp-block-button__width-100';
+        }
+
+        $link_classes = trim('wp-block-button__link wp-element-button ' . $atts['classes']);
+        $target       = in_array($atts['target'], ['_blank', '_self', '_parent', '_top'], true) ? $atts['target'] : '_self';
+        $rel          = '_blank' === $target ? ' rel="noopener"' : '';
+
+        return sprintf(
+            '<div class="wp-block-buttons"><div class="%1$s"><a class="%2$s" href="%3$s" target="%4$s"%5$s>%6$s</a></div></div>',
+            esc_attr(implode(' ', $wrapper)),
+            esc_attr($link_classes),
+            esc_url($atts['link']),
+            esc_attr($target),
+            $rel,
+            wp_kses_post(do_shortcode((string) $content))
+        );
     }
 
     /**
-     * Bootstrap tooltip markup
+     * Tooltip shortcode. Outputs a native title tooltip.
      *
-     * @param $atts
-     * @param null $content
+     * [tooltip text="More info"]hover me[/tooltip]
+     *
+     * @param array|string $atts    Shortcode attributes.
+     * @param string|null  $content Wrapped content.
      *
      * @return string
      */
@@ -70,13 +95,18 @@ class Shortcodes implements WordPressHooks
     {
         $atts = shortcode_atts(
             [
-                'text'      => 'NO TEXT ENTERED',
-                'placement' => 'top'
+                'text'      => '',
+                'placement' => 'top',
             ],
             $atts,
             'tooltip'
         );
 
-        return "<span data-toggle=\"tooltip\" data-placement=\"{$atts['placement']}\" title=\"{$atts['text']}\">" . do_shortcode($content) . "</span>";
+        return sprintf(
+            '<span class="starter-tooltip" title="%1$s" data-placement="%2$s">%3$s</span>',
+            esc_attr($atts['text']),
+            esc_attr($atts['placement']),
+            wp_kses_post(do_shortcode((string) $content))
+        );
     }
 }

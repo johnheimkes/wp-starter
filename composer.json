@@ -1,6 +1,6 @@
 {
   "name": "johnheimkes/wp-starter-theme",
-  "description": "A WordPress starter theme.",
+  "description": "A WordPress full-site-editing block theme starter.",
   "type": "wordpress-theme",
   "prefer-stable": true,
   "minimum-stability": "dev",
@@ -17,10 +17,6 @@
       "Starter\\": ""
     }
   },
-  "require": {
-    "mmucklo/krumo": "*",
-    "vinkla/extended-acf": "^13.0"
-  },
   "require-dev": {
     "dealerdirect/phpcodesniffer-composer-installer": "*",
     "phpcompatibility/phpcompatibility-wp": "*",
@@ -31,5 +27,8 @@
     "format": "@php ./vendor/squizlabs/php_codesniffer/bin/phpcbf --report=summary,source .",
     "lint": "@php ./vendor/squizlabs/php_codesniffer/bin/phpcs --report=summary,source .",
     "lint-errors": "@lint -n"
+  },
+  "require": {
+    "php": ">=8.0"
   }
 }

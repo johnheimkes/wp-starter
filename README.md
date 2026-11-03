@@ -1,70 +1,88 @@
 # WordPress Starter Theme
-Starter WordPress theme. Features [Bootstrap for Sass](https://github.com/twbs/bootstrap-sass), SCSS compiler, JS linting and minifying and class based functions.php
 
-Requires a minimum of WordPress 5.7.
+A full-site-editing **block theme** starter for WordPress. Everything visual (templates, header, footer, colours, typography, buttons) is editable in **Appearance → Editor**, and page layouts are built from block patterns. No page-builder plugin and no build step required.
 
-WP Starter Theme is built with **Composer** and **Gulp** usage in mind and is the recommended way to use this theme.
+Requires WordPress 6.6+ and PHP 8.0+.
 
-## What tools do I need to use the theme?
-1. [Node.js](https://github.com/ModernClimate/mc-wp-starter-theme/wiki/Install-Node.js)
-1. [Yarn](https://yarnpkg.com/getting-started/install)
-2. [Composer](https://getcomposer.org/doc/00-intro.md#globally)
+> Looking for the classic, ACF-powered version? It's tagged [`v1`](https://github.com/johnheimkes/wp-starter-theme/tree/v1).
 
-## Instructions
-1. `$ yarn install` :  Install yarn packages _(postinstall will run composer install and gulp build)_
-   exports.vendor      = buildScriptsVendor;
-   exports.theme       = buildScriptsTheme;
-   exports.styles      = buildStyles;
-   exports.scriptsLint = scriptsLint;
-   exports.sassLint    = stylesLint;
-   exports.phpcs       = phpCodeSniffer;
-   exports.js          = js;
-   exports.build       = build;
-   exports.watch       = watch;
-2. `$ gulp build` : test your install.
-## Gulp Commands
-All minified assets are created to the `/build/` directory of the theme.
+## Getting started
 
-`$ gulp build` : Runs linters and PHPCS, then compiles minified assets
+1. Copy or clone the theme into `wp-content/themes/` and activate it.
+2. Open **Appearance → Editor** to set the logo, menus, colours and fonts.
+3. Create a page, choose the **Landing page** pattern (or insert patterns from the **Starter Theme** category), and set the template to **Page Builder (full width, no title)** for edge-to-edge sections.
 
-`$ gulp watch` : Watches assets/scss, assets/js, and php files for linters and phpcs, then compiles build assets
+## Structure
 
-`$ gulp watchDev` : Similar to `watch`, does not minify /js/theme files.
-
-`$ gulp scriptsLint` : Runs linters on files in assets/js
-
-`$ gulp sassLint` : Runs linters on files in assets/scss
-
-`$ gulp phpcs` : Runs PHP Code Sniffer on all *.php files within the theme directory.
-
-`$ gulp phpcbf` : Runs PHP Code Beautifier on all *.php files within the theme directory.
-
-`$ gulp theme` : Compiles theme.min.js file from assets/js/theme directory.
-
-`$ gulp themeDev` : Compiles theme.min.js file from assets/js/theme directory, uncompressed.
-
-`$ gulp vendor` : Compiles vendors.min.js file from assets/js/vendors directory.
-
-`$ gulp styles` : Compiles theme.min.css file from assets/scss directory.
-
-## Composer notes
-If you decide to update the `psr-4` namespace prefix, you can use dump-autoload to do that without having to go through an install or update.
 ```
-composer dump-autoload
+theme.json          Global settings & styles: palette, fonts, sizes, spacing, layout, buttons
+style.css           Theme header + the few rules theme.json can't express
+functions.php       PSR-4 autoloader + hook registration
+templates/          index, home, single, page, page-builder, archive, search, 404
+parts/              header, footer
+patterns/           hero, content-area, content-columns, image, faq, footer, page-landing, posts-grid
+styles/             Block style variations (button "White", group "Dark section")
+App/                PHP classes (Starter\App namespace)
+assets/images/      Default logo and favicon
+```
+
+## Where the old ACF features went
+
+| Classic (v1, ACF)                  | Block theme (v4)                                                    |
+|-----------------------------------|---------------------------------------------------------------------|
+| Page Builder template + modules   | **Page Builder** template + patterns                                |
+| Hero module (image/MP4/S3 video)  | **Hero** pattern (Cover block; image, uploaded video or video URL)  |
+| Content Area module               | **Content area** pattern                                            |
+| Content Columns module            | **Content columns** pattern (Columns block, up to 4+ columns)       |
+| Image module                      | **Image** pattern                                                   |
+| Options → Branding: header logo   | Site Logo block (falls back to `assets/images/main-logo.svg`)       |
+| Options → Branding: favicon       | Settings → General → Site Icon (falls back to `assets/images/favicon.svg`) |
+| Options → Footer                  | Footer template part: text, Social Icons and Navigation blocks      |
+| Footer copyright option           | `wp-starter/copyright` block binding (current year, auto-updating)  |
+| Options → Additional Scripts      | **Settings → Site Scripts**                                         |
+| `.btn--white`                     | Button block style **White**                                        |
+| Primary / Footer menu locations   | Navigation blocks in the header and footer parts                    |
+
+FAQ and Testimonial post types, the `[button]` / `[tooltip]` shortcodes, SVG uploads, the Gravity Forms submit button override and the editor role capabilities are all still included.
+
+## Fonts
+
+Montserrat and Lato load from Google Fonts, as in v1. To self-host them, install the fonts through **Editor → Styles → Typography → Manage fonts**, then disable the Google request:
+
+```php
+add_filter('starter/google_fonts_url', '__return_empty_string');
+```
+
+## Copyright line
+
+The footer copyright paragraph is bound to a theme source. To change the text after the year, edit the paragraph in the Code editor:
+
+```html
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"wp-starter/copyright","args":{"text":"Acme Inc. All rights reserved."}}}}} -->
+<p></p>
+<!-- /wp:paragraph -->
+```
+
+## Coding standards (optional)
+
+PHP CodeSniffer is still configured for development:
+
+```
+composer install
+composer lint
+composer format
 ```
 
 ## Resources
-1. [vinkla - Extended ACF ^13.0](https://github.com/vinkla/extended-acf/tree/13.1.2)
-2. [PSR-4 Autoloader](https://www.php-fig.org/psr/psr-4/)
-3. [PSR-12 PHP Coding Style Guide](https://www.php-fig.org/psr/psr-12/)
-4. [BEM Introduction](http://getbem.com/introduction/)
-5. [Sass 7-1 Pattern](https://sass-guidelin.es/#the-7-1-pattern)
-6. [Stylelint](https://stylelint.io/)
-7. [PHP CodeSniffer](https://github.com/squizlabs/PHP_CodeSniffer)
-8. [Modular JS Pattern](https://toddmotto.com/mastering-the-module-pattern/)
 
+1. [Theme handbook: block themes](https://developer.wordpress.org/themes/block-themes/)
+2. [theme.json reference](https://developer.wordpress.org/themes/global-settings-and-styles/)
+3. [Block patterns](https://developer.wordpress.org/themes/features/block-patterns/)
+4. [Block Bindings API](https://developer.wordpress.org/block-editor/reference-guides/block-api/block-bindings/)
+5. [PSR-12 PHP Coding Style Guide](https://www.php-fig.org/psr/psr-12/)
 
 ## Copyright and License
+
 The following resources are included or used in part within the theme package.
 
 * [Underscores](https://underscores.me/) by Automattic, Inc. - Licensed under the [GPL, version 2 or later](http://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
