@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [4.1.0] - 2026-11-03
+### Added
+- Fluent Forms integration (`App/Integrations/FluentForms.php`), active only when the free Fluent Forms plugin is installed: submit buttons use the theme's button styles, form fields use theme fonts/colours, and a new **Contact** pattern embeds the contact form.
+
+### Removed
+- Gravity Forms submit button override (`App/Theme/GravityFormsOverrides.php`).
+
 ## [4.0.0] - 2026-11-03
 ### Changed
 - Rebuilt as a full-site-editing block theme. Templates (`/templates`), template parts (`/parts`) and patterns (`/patterns`) are editable in Appearance > Editor; colours, fonts, spacing and button styles live in `theme.json`.
