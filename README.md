@@ -8,9 +8,12 @@ Requires WordPress 6.6+ and PHP 8.0+.
 
 ## Getting started
 
-1. Copy or clone the theme into `wp-content/themes/` and activate it.
-2. Open **Appearance → Editor** to set the logo, menus, colours and fonts.
-3. Create a page, choose the **Landing page** pattern (or insert patterns from the **Starter Theme** category), and set the template to **Page Builder (full width, no title)** for edge-to-edge sections.
+1. Copy or clone the theme into `wp-content/themes/` and activate it. The homepage immediately shows a business layout (hero, services, about, testimonials, latest news, call to action).
+2. Open **Appearance → Editor** to set the logo, menus and fonts, and pick a colour palette under **Styles** (Default, Ocean or Forest).
+3. Edit the homepage in **Editor → Templates → Front Page**.
+4. For other pages, create a page and pick a starter layout when prompted (**About**, **Services**, **Contact** or **Landing**), then set the template to **Page Builder (full width, no title)** for edge-to-edge sections. Individual sections are in the inserter under the **Starter Theme** pattern category.
+
+> The homepage is a theme template, so it is edited in the Site Editor rather than as a page. WordPress uses it even if you set a static front page under Settings → Reading. To build the homepage as a regular page instead, edit the Front Page template and replace its sections with a **Content** block.
 
 ## Structure
 
@@ -18,13 +21,35 @@ Requires WordPress 6.6+ and PHP 8.0+.
 theme.json          Global settings & styles: palette, fonts, sizes, spacing, layout, buttons
 style.css           Theme header + the few rules theme.json can't express
 functions.php       PSR-4 autoloader + hook registration
-templates/          index, home, single, page, page-builder, archive, search, 404
+templates/          front-page, index, home, single, page, page-builder, archive, search, 404
 parts/              header, footer
-patterns/           hero, content-area, content-columns, image, faq, footer, page-landing, posts-grid
-styles/             Block style variations (button "White", group "Dark section")
+patterns/           Sections and starter pages (see below)
+styles/             Colour palettes (Ocean, Forest) and block styles (button "White", group "Dark section")
 App/                PHP classes (Starter\App namespace)
-assets/images/      Default logo and favicon
+assets/images/      Default logo, favicon and placeholder illustration
 ```
+
+## Patterns
+
+**Sections** (inserter → Patterns → Starter Theme):
+
+| Pattern | What it is |
+|---|---|
+| Homepage hero | Large intro with headline, text and two buttons |
+| Hero | Full-width banner with page title, headline and button (image or video background) |
+| Page header | Compact banner with the page title, for inner pages |
+| Services grid | Six service cards in a responsive grid |
+| Image and text / (image right) | About-style image beside heading, text and button |
+| Content area | Headline, description and body text |
+| Content columns | Headline and button above up to four columns |
+| Testimonials | Three customer quotes |
+| FAQ accordion | Collapsible questions and answers |
+| Latest posts | The three newest blog posts |
+| Call to action | Coloured banner with headline and two buttons |
+| Image | A single wide image |
+| Contact | Contact details beside the contact form (needs Fluent Forms) |
+
+**Starter pages** (offered when creating a page): Home, About, Services, Landing, and Contact (needs Fluent Forms).
 
 ## Where the old ACF features went
 
@@ -43,7 +68,7 @@ assets/images/      Default logo and favicon
 | `.btn--white`                     | Button block style **White**                                        |
 | Primary / Footer menu locations   | Navigation blocks in the header and footer parts                    |
 
-FAQ and Testimonial post types, the `[button]` / `[tooltip]` shortcodes, SVG uploads and the editor role capabilities are all still included.
+The `[button]` / `[tooltip]` shortcodes, SVG uploads and the editor role capabilities are all still included. The FAQ and Testimonial post types were replaced by the FAQ accordion and Testimonials patterns in 4.2.0; `App/Posts/PostTypes.php` and `App/Posts/Taxonomies.php` remain as helpers for registering your own.
 
 ## Forms (Fluent Forms)
 

@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [4.2.0] - 2026-11-03
+### Added
+- Business-ready section patterns: Homepage hero, Page header, Services grid, Image and text (both sides), Testimonials, Latest posts and Call to action.
+- Starter page patterns offered when creating a page: Home, About, Services, and Contact (when Fluent Forms is active).
+- `front-page.html` template so a fresh install shows a business homepage.
+- Colour palette style variations: Ocean and Forest.
+- Quote block styling in `theme.json`; placeholder illustration for image sections.
+
+### Removed
+- FAQ and Testimonial custom post types (they had no front-end output). Use the FAQ accordion and Testimonials patterns instead.
+
 ## [4.1.0] - 2026-11-03
 ### Added
 - Fluent Forms integration (`App/Integrations/FluentForms.php`), active only when the free Fluent Forms plugin is installed: submit buttons use the theme's button styles, form fields use theme fonts/colours, and a new **Contact** pattern embeds the contact form.

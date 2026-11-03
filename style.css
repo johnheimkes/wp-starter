@@ -4,7 +4,7 @@ Theme URI: https://github.com/johnheimkes/wp-starter-theme
 Author: John Heimkes
 Author URI: https://johnheimkes.com
 Description: A full-site-editing block theme starter. Templates, template parts, patterns and global styles are all editable in the Site Editor; no page-builder plugin required.
-Version: 4.1.0
+Version: 4.2.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Requires at least: 6.6
@@ -40,6 +40,12 @@ video {
 	height: auto;
 }
 
+/* Let full-width sections sit flush against the header and footer */
+.wp-site-blocks > main,
+.wp-site-blocks > footer {
+	margin-block-start: 0;
+}
+
 /* Buttons: smooth hover like the classic .btn */
 .wp-element-button,
 .wp-block-button__link {
@@ -71,12 +77,6 @@ video {
 	}
 }
 
-/* Mobile navigation overlay */
-.site-header .wp-block-navigation__responsive-container.is-menu-open {
-	background-color: var(--wp--preset--color--contrast-alt);
-	color: var(--wp--preset--color--base);
-}
-
 /* Navigation hover feedback */
 .wp-block-navigation-item__content:hover,
 .wp-block-navigation-item__content:focus {
@@ -88,6 +88,14 @@ video {
 	content: "|";
 	margin-left: 0.75em;
 	opacity: 0.6;
+}
+
+/* Footer: left-align the social icons and menu once the columns stack */
+@media (max-width: 781px) {
+	.site-footer .is-content-justification-right {
+		align-items: flex-start !important;
+		justify-content: flex-start !important;
+	}
 }
 
 .site-footer a:hover,

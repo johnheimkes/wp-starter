@@ -16,8 +16,6 @@ use Starter\App\Blocks\BlockStyles;
 use Starter\App\Core\Init;
 use Starter\App\Integrations\FluentForms;
 use Starter\App\Media;
-use Starter\App\PostTypes\Faq;
-use Starter\App\PostTypes\Testimonial;
 use Starter\App\Shortcodes;
 use Starter\App\Theme\Assets;
 use Starter\App\Theme\Branding;
@@ -29,7 +27,7 @@ use Starter\App\Theme\UserCapabilities;
  * Define Theme Version
  * Define Theme directories
  */
-const THEME_VERSION = '4.1.0';
+const THEME_VERSION = '4.2.0';
 define('STARTER_THEME_DIR', trailingslashit(get_template_directory()));
 define('STARTER_THEME_PATH_URL', trailingslashit(get_template_directory_uri()));
 
@@ -59,13 +57,11 @@ spl_autoload_register(function (string $class): void {
     ->add(new Bindings())
     ->add(new BlockStyles())
     ->add(new Branding())
-    ->add(new Faq())
     ->add(new FluentForms())
     ->add(new I18n())
     ->add(new Media())
     ->add(new Setup())
     ->add(new Shortcodes())
     ->add(new SiteScripts())
-    ->add(new Testimonial())
     ->add(new UserCapabilities())
     ->initialize();

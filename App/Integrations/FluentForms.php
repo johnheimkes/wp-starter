@@ -106,6 +106,21 @@ class FluentForms implements WordPressHooks
             'viewportWidth' => 1400,
             'content'       => $this->contactPattern($form_id),
         ]);
+
+        register_block_pattern('wp-starter/page-contact', [
+            'title'         => __('Contact page', 'wp-starter'),
+            'description'   => __('Page header, contact form and FAQ. Use with the Page Builder template.', 'wp-starter'),
+            'categories'    => ['wp-starter', 'page'],
+            'blockTypes'    => ['core/post-content'],
+            'postTypes'     => ['page'],
+            'templateTypes' => ['page-builder'],
+            'viewportWidth' => 1400,
+            'content'       => implode("\n\n", [
+                '<!-- wp:pattern {"slug":"wp-starter/page-header"} /-->',
+                '<!-- wp:pattern {"slug":"wp-starter/contact"} /-->',
+                '<!-- wp:pattern {"slug":"wp-starter/faq"} /-->',
+            ]),
+        ]);
     }
 
     /**
