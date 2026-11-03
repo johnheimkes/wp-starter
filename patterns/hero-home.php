@@ -1,0 +1,37 @@
+<?php
+/**
+ * Title: Homepage hero
+ * Slug: wp-starter/hero-home
+ * Categories: wp-starter, banner, featured
+ * Keywords: hero, home, banner, intro
+ * Viewport Width: 1400
+ * Description: Large homepage introduction with a headline, supporting text and two buttons. Add a background image or video from the Cover block toolbar.
+ *
+ * @package Starter
+ */
+?>
+<!-- wp:cover {"dimRatio":80,"overlayColor":"secondary-dark","minHeight":640,"minHeightUnit":"px","contentPosition":"center left","isDark":true,"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"margin":{"top":"0","bottom":"0"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-cover alignfull is-dark has-custom-content-position is-position-center-left" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);min-height:640px"><span aria-hidden="true" class="wp-block-cover__background has-secondary-dark-background-color has-background-dim-80 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"constrained","contentSize":"760px","justifyContent":"left"}} -->
+<div class="wp-block-group alignwide"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"base","fontSize":"small","style":{"typography":{"fontWeight":"700"}}} -->
+<p class="is-style-eyebrow has-base-color has-text-color has-small-font-size" style="font-weight:700"><?php esc_html_e('Welcome', 'wp-starter'); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":1,"textColor":"base","fontSize":"xx-large"} -->
+<h1 class="wp-block-heading has-base-color has-text-color has-xx-large-font-size"><?php esc_html_e('Helping local businesses grow with confidence', 'wp-starter'); ?></h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"textColor":"base","fontSize":"large"} -->
+<p class="has-base-color has-text-color has-large-font-size"><?php esc_html_e('One or two sentences about what you do, who you do it for and why customers choose you.', 'wp-starter'); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|40"}}}} -->
+<div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--40)"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button"><?php esc_html_e('Get a free quote', 'wp-starter'); ?></a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"is-style-white"} -->
+<div class="wp-block-button is-style-white"><a class="wp-block-button__link wp-element-button"><?php esc_html_e('Our services', 'wp-starter'); ?></a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group --></div></div>
+<!-- /wp:cover -->
