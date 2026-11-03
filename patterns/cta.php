@@ -10,8 +10,8 @@
  * @package Starter
  */
 ?>
-<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"margin":{"top":"0","bottom":"0"}},"elements":{"link":{"color":{"text":"var:preset|color|base"}}}},"backgroundColor":"secondary-dark","textColor":"base","layout":{"type":"constrained","contentSize":"900px"}} -->
-<div class="wp-block-group alignfull has-base-color has-secondary-dark-background-color has-text-color has-background has-link-color" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:heading {"textAlign":"center","textColor":"base"} -->
+<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"margin":{"top":"0","bottom":"0"}},"elements":{"link":{"color":{"text":"var:preset|color|base"}}}},"backgroundColor":"contrast-alt","textColor":"base","layout":{"type":"constrained","contentSize":"900px"}} -->
+<div class="wp-block-group alignfull has-base-color has-contrast-alt-background-color has-text-color has-background has-link-color" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:heading {"textAlign":"center","textColor":"base"} -->
 <h2 class="wp-block-heading has-text-align-center has-base-color has-text-color"><?php esc_html_e('Ready to get started?', 'wp-starter'); ?></h2>
 <!-- /wp:heading -->
 
