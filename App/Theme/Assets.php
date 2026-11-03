@@ -7,17 +7,27 @@ use Starter\App\Interfaces\WordPressHooks;
 /**
  * Class Assets
  *
- * Loads the theme stylesheet and web fonts on the front end and in the editor.
+ * Loads the theme stylesheet on the front end and in the editor.
  *
- * Fonts: Montserrat and Lato are loaded from Google Fonts, as in the classic
- * theme. To self-host them instead, install them through
- * Appearance > Editor > Styles > Typography > Manage fonts, then filter
- * `starter/google_fonts_url` to return an empty string.
+ * Fonts: Montserrat and Lato are self-hosted in assets/fonts and declared as
+ * fontFace entries in theme.json, so WordPress outputs the @font-face rules
+ * (front end and editor) and no request goes to a third-party font service.
+ * The main body font file is preloaded to speed up first render.
  *
  * @package Starter\App\Theme
  */
 class Assets implements WordPressHooks
 {
+    /**
+     * Font files to preload, relative to the theme directory.
+     *
+     * Only the Latin subset of the primary font is preloaded; other files load
+     * on demand via unicode-range.
+     */
+    public const PRELOAD_FONTS = [
+        'assets/fonts/montserrat-latin.woff2',
+    ];
+
     /**
      * Add class hooks.
      */
@@ -25,20 +35,7 @@ class Assets implements WordPressHooks
     {
         add_action('wp_enqueue_scripts', [$this, 'enqueueStyles']);
         add_action('after_setup_theme', [$this, 'addEditorStyles']);
-        add_filter('wp_resource_hints', [$this, 'resourceHints'], 10, 2);
-    }
-
-    /**
-     * Google Fonts stylesheet URL.
-     *
-     * @return string
-     */
-    public static function fontsUrl(): string
-    {
-        return (string) apply_filters(
-            'starter/google_fonts_url',
-            'https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@300;400;500;600;700&display=swap'
-        );
+        add_action('wp_head', [$this, 'preloadFonts'], 1);
     }
 
     /**
@@ -46,13 +43,6 @@ class Assets implements WordPressHooks
      */
     public function enqueueStyles(): void
     {
-        $fonts = self::fontsUrl();
-
-        if ($fonts) {
-            // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Remote font CSS.
-            wp_enqueue_style('wp-starter-fonts', $fonts, [], null);
-        }
-
         wp_enqueue_style(
             'wp-starter',
             get_stylesheet_uri(),
@@ -66,33 +56,21 @@ class Assets implements WordPressHooks
      */
     public function addEditorStyles(): void
     {
-        $styles = ['style.css'];
-        $fonts  = self::fontsUrl();
-
-        if ($fonts) {
-            $styles[] = $fonts;
-        }
-
-        add_editor_style($styles);
+        add_editor_style('style.css');
     }
 
     /**
-     * Preconnect to Google Fonts.
-     *
-     * @param array  $urls          URLs to print for resource hints.
-     * @param string $relation_type The relation type the URLs are printed for.
-     *
-     * @return array
+     * Preload the primary font so text renders in Montserrat sooner.
      */
-    public function resourceHints(array $urls, string $relation_type): array
+    public function preloadFonts(): void
     {
-        if ('preconnect' === $relation_type && self::fontsUrl()) {
-            $urls[] = [
-                'href' => 'https://fonts.gstatic.com',
-                'crossorigin',
-            ];
-        }
+        $fonts = (array) apply_filters('starter/preload_fonts', self::PRELOAD_FONTS);
 
-        return $urls;
+        foreach ($fonts as $font) {
+            printf(
+                '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+                esc_url(get_theme_file_uri($font))
+            );
+        }
     }
 }

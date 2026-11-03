@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [4.3.0] - 2026-11-03
+### Added
+- SEO integration (`App/Integrations/Seo.php`), designed around Yoast SEO: declares `yoast-seo-breadcrumbs` support and shows breadcrumbs on posts, pages, archives and in the Page header pattern via `[starter_breadcrumbs]`; prints a fallback meta description, front-page canonical and WebSite/Organization JSON-LD only when no SEO plugin is active.
+- Self-hosted Montserrat (variable, normal + italic) and Lato (400/700) in `assets/fonts`, declared in `theme.json` with Latin / Latin Extended subsets; the main font file is preloaded.
+- "Primary" and "Footer" accessible labels on the header and footer menus.
+
+### Changed
+- Pattern buttons now link to `/contact/`, `/services/` or `/about/` instead of rendering without an `href`.
+- Header template part no longer nests a `<header>` inside the template part's `<header>`.
+- The placeholder image reserves its aspect ratio to avoid layout shift.
+
+### Removed
+- Google Fonts request and the `starter/google_fonts_url` filter.
+
 ## [4.2.0] - 2026-11-03
 ### Added
 - Business-ready section patterns: Homepage hero, Page header, Services grid, Image and text (both sides), Testimonials, Latest posts and Call to action.

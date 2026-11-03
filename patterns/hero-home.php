@@ -26,11 +26,11 @@
 
 <!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|40"}}}} -->
 <div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--40)"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button"><?php esc_html_e('Get a free quote', 'wp-starter'); ?></a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url(home_url('/contact/')); ?>"><?php esc_html_e('Get a free quote', 'wp-starter'); ?></a></div>
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"is-style-white"} -->
-<div class="wp-block-button is-style-white"><a class="wp-block-button__link wp-element-button"><?php esc_html_e('Our services', 'wp-starter'); ?></a></div>
+<div class="wp-block-button is-style-white"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url(home_url('/services/')); ?>"><?php esc_html_e('Our services', 'wp-starter'); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></div></div>
