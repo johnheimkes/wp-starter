@@ -27,6 +27,7 @@ patterns/           Sections and starter pages (see below)
 styles/             Colour palettes (Ocean, Forest) and block styles (button "White", group "Dark section")
 App/                PHP classes (Starter\App namespace)
 assets/images/      Default logo, favicon and placeholder illustration
+assets/fonts/       Self-hosted Montserrat and Lato (WOFF2)
 ```
 
 ## Patterns
@@ -85,11 +86,25 @@ Add a form anywhere else with the **Fluent Forms** block.
 
 ## Fonts
 
-Montserrat and Lato load from Google Fonts, as in v1. To self-host them, install the fonts through **Editor → Styles → Typography → Manage fonts**, then disable the Google request:
+Montserrat (variable, normal and italic) and Lato (400, 700) are self-hosted in `assets/fonts` and declared in `theme.json`, so no request goes to Google and the theme is GDPR-friendly out of the box. Each font is split into Latin and Latin Extended files, and browsers only download what a page uses. The main Montserrat file is preloaded. See `assets/fonts/README.md` for details and licensing (SIL OFL 1.1).
 
-```php
-add_filter('starter/google_fonts_url', '__return_empty_string');
-```
+## SEO
+
+The theme is built to be used with **[Yoast SEO](https://wordpress.org/plugins/wordpress-seo/)** (the free version is enough). Yoast handles titles, meta descriptions, canonical URLs, Open Graph/Twitter cards, schema and XML sitemaps; the theme stays out of its way and never outputs any of these while an SEO plugin is active.
+
+What the theme contributes:
+
+- **Clean, crawlable markup:** one H1 per page, logical heading order, semantic `header`/`main`/`footer`/`nav` landmarks with distinct menu labels ("Primary", "Footer"), real links on every pattern button, and `<time>` elements for dates.
+- **Performance:** self-hosted, preloaded fonts; no jQuery or third-party requests; WordPress only loads CSS for blocks a page uses; the placeholder image reserves its space to avoid layout shift.
+- **Breadcrumbs:** the theme declares `yoast-seo-breadcrumbs` support, which switches on Yoast's breadcrumbs. They appear above the content on posts, pages and archives, and in the Page header pattern. Yoast also adds matching `BreadcrumbList` schema. Rank Math breadcrumbs work too. With no SEO plugin, nothing is shown.
+- **Fallback without a plugin:** if no SEO plugin is active (Yoast, Rank Math, SEOPress, AIOSEO, The SEO Framework or Slim SEO), the theme prints a basic meta description (excerpt, tagline or term description), a canonical URL for the front page, and WebSite + Organization JSON-LD on the homepage. It turns itself off as soon as a plugin is activated.
+
+Recommended Yoast setup after activating:
+
+1. Run the **First-time configuration**: choose Organization, set the name and logo (used in search results and schema), and add social profiles.
+2. Under **Settings → Site representation**, check the organization logo. A square PNG of at least 112×112 px works best.
+3. Write an SEO title and meta description for the homepage. The homepage is the theme's Front Page template, so set these under **Settings → Pages → Homepage** (when it shows latest posts) or on the page assigned under **Settings → Reading**.
+4. Give every image an alt text, and add a featured image to posts (it becomes the social share image).
 
 ## Copyright line
 

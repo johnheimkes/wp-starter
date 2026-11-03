@@ -31,7 +31,7 @@
 <!-- wp:social-link {"url":"#","service":"instagram"} /--></ul>
 <!-- /wp:social-links -->
 
-<!-- wp:navigation {"overlayMenu":"never","layout":{"type":"flex","justifyContent":"right"},"style":{"spacing":{"blockGap":"var:preset|spacing|20"},"typography":{"fontSize":"0.8125rem"}}} /--></div>
+<!-- wp:navigation {"ariaLabel":"Footer","overlayMenu":"never","layout":{"type":"flex","justifyContent":"right"},"style":{"spacing":{"blockGap":"var:preset|spacing|20"},"typography":{"fontSize":"0.8125rem"}}} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
