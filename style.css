@@ -3,16 +3,117 @@ Theme Name: WordPress Starter Theme
 Theme URI: https://github.com/johnheimkes/wp-starter-theme
 Author: John Heimkes
 Author URI: https://johnheimkes.com
-Description: A starter framework for WordPress themes.
-Version: 3.5.1
+Description: A full-site-editing block theme starter. Templates, template parts, patterns and global styles are all editable in the Site Editor; no page-builder plugin required.
+Version: 4.0.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Requires at least: 5.7
-Tested up to: 6.3
-Requires PHP: 7.4
+Requires at least: 6.6
+Tested up to: 7.1
+Requires PHP: 8.0
 Text Domain: wp-starter
-Tags:
-
-The CSS and HTML are released under the GPL:
-http://www.opensource.org/licenses/gpl-3.0.html
+Tags: full-site-editing, block-patterns, block-styles, custom-colors, custom-logo, editor-style, wide-blocks
 */
+
+/*
+ * Most styling lives in theme.json. This file only holds the few rules
+ * theme.json cannot express. It is loaded on the front end and in the editor.
+ */
+
+html {
+	scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+body {
+	text-rendering: optimizeLegibility;
+	word-wrap: break-word;
+}
+
+img,
+video {
+	max-width: 100%;
+	height: auto;
+}
+
+/* Buttons: smooth hover like the classic .btn */
+.wp-element-button,
+.wp-block-button__link {
+	transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+/* Small uppercase eyebrow text (classic .hdg--5 + uppercase) */
+.is-style-eyebrow {
+	letter-spacing: var(--wp--custom--letter-spacing--wide);
+	text-transform: uppercase;
+}
+
+/* Header: keep the logo a sensible size */
+.site-header .wp-block-site-logo img {
+	max-height: 70px;
+	width: auto;
+}
+
+.site-header .wp-block-site-logo .starter-default-logo svg {
+	display: block;
+	width: 175px;
+	height: auto;
+	max-height: 70px;
+}
+
+@media (min-width: 992px) {
+	.site-header .wp-block-site-logo .starter-default-logo svg {
+		width: 300px;
+	}
+}
+
+/* Mobile navigation overlay */
+.site-header .wp-block-navigation__responsive-container.is-menu-open {
+	background-color: var(--wp--preset--color--contrast-alt);
+	color: var(--wp--preset--color--base);
+}
+
+/* Navigation hover feedback */
+.wp-block-navigation-item__content:hover,
+.wp-block-navigation-item__content:focus {
+	opacity: 0.75;
+}
+
+/* Footer menu: pipe-separated like the classic footer */
+.site-footer .wp-block-navigation .wp-block-navigation-item:not(:last-child)::after {
+	content: "|";
+	margin-left: 0.75em;
+	opacity: 0.6;
+}
+
+.site-footer a:hover,
+.site-footer a:focus {
+	opacity: 0.75;
+}
+
+/* Hero: uppercase page title above the headline */
+.starter-hero .wp-block-post-title {
+	letter-spacing: var(--wp--custom--letter-spacing--wide);
+	text-transform: uppercase;
+}
+
+/* FAQ accordion */
+.wp-block-details summary {
+	cursor: pointer;
+	font-weight: 600;
+	list-style-position: outside;
+}
+
+.wp-block-details summary:hover {
+	color: var(--wp--preset--color--primary);
+}
+
+/* Gravity Forms submit button (see App/Theme/GravityFormsOverrides.php) */
+.gform_wrapper .gform_button.wp-element-button {
+	border: 0;
+	cursor: pointer;
+}

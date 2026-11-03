@@ -4,6 +4,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [4.0.0] - 2026-11-03
+### Changed
+- Rebuilt as a full-site-editing block theme. Templates (`/templates`), template parts (`/parts`) and patterns (`/patterns`) are editable in Appearance > Editor; colours, fonts, spacing and button styles live in `theme.json`.
+- Requires WordPress 6.6+ and PHP 8.0+.
+- Theme no longer needs `composer install` or a build step to run; a small PSR-4 autoloader in `functions.php` replaces Composer's.
+- `[button]` and `[tooltip]` shortcodes now output core button markup / native tooltips and escape their attributes.
+- Gravity Forms submit button uses core button styling and the form's own button text.
+- Testimonial post type now supports the editor and featured image; all theme post types are available in the block editor (`show_in_rest`).
+
+### Added
+- Patterns replacing the ACF page-builder modules: Hero, Content area, Content columns, Image, plus FAQ accordion and a Landing page starter.
+- "Page Builder (full width, no title)" page template, replacing `templates/page-builder.php`.
+- Settings > Site Scripts page, replacing the ACF "Additional Scripts" options.
+- `wp-starter/copyright` block binding for an always-current footer copyright year.
+- Block styles: "White" button, "Dark section" group, "Eyebrow" text.
+- Theme logo and favicon are used as fallbacks until a Site Logo / Site Icon is set.
+
+### Removed
+- Advanced Custom Fields / `vinkla/extended-acf` dependency, all field groups and the options page.
+- Classic PHP templates, nav walker, sidebar, Bootstrap, Slick, Bootstrap Icons, SCSS sources and the Gulp/Yarn build.
+
 ## [3.5.1] - 2023-09-22
 ### Changed
 - Removed all Camping World references

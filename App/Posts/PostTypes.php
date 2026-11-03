@@ -63,6 +63,7 @@ class PostTypes
             'publicly_queryable' => true,
             'show_ui'            => true,
             'show_in_menu'       => true,
+            'show_in_rest'       => true,
             'query_var'          => true,
             'capability_type'    => 'post',
             'has_archive'        => true,

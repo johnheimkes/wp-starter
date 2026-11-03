@@ -14,24 +14,24 @@ class Testimonial implements WordPressHooks
 {
     public function addHooks()
     {
-        add_action('init', [$this, 'registerFaq']);
+        add_action('init', [$this, 'registerTestimonial']);
     }
 
     /**
-     * Register FAQ Post Type.
+     * Register Testimonial Post Type.
      */
-    public function registerFaq()
+    public function registerTestimonial()
     {
         PostTypes::registerPostType(
             'testimonial',
-            __('Testimonials', 'wp-starter'),
             __('Testimonial', 'wp-starter'),
+            __('Testimonials', 'wp-starter'),
             [
                 'has_archive'        => false,
                 'public'             => false,
                 'publicly_queryable' => false,
                 'menu_icon'          => 'dashicons-format-quote',
-                'supports'           => ['title']
+                'supports'           => ['title', 'editor', 'thumbnail']
             ]
         );
     }

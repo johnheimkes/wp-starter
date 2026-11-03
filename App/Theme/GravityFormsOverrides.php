@@ -17,7 +17,8 @@ class GravityFormsOverrides implements WordPressHooks
     }
 
     /**
-     * Change Gravity Forms submit button from <input> to <button>
+     * Change Gravity Forms submit button from <input> to <button>,
+     * styled like the theme's core buttons.
      *
      * @param $button
      * @param $form
@@ -26,6 +27,10 @@ class GravityFormsOverrides implements WordPressHooks
      */
     public function changeSubmitButtonElement($button, $form): string
     {
-        return "<button class='btn btn--default gform_button' id='gform_submit_button_{$form['id']}'>Submit <i class='bi bi-arrow-right'></i></button>";
+        return sprintf(
+            '<button type="submit" class="gform_button button wp-element-button" id="gform_submit_button_%1$s">%2$s</button>',
+            esc_attr($form['id']),
+            esc_html($form['button']['text'] ?? __('Submit', 'wp-starter'))
+        );
     }
 }

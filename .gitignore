@@ -12,8 +12,7 @@ reports/
 
 # Package Manager
 node_modules
-.yarn/*
-!.yarn/plugins*
+composer.lock
 
 # Mac
 *.DS_Store
