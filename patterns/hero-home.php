@@ -5,13 +5,13 @@
  * Categories: wp-starter, banner, featured
  * Keywords: hero, home, banner, intro
  * Viewport Width: 1400
- * Description: Large homepage introduction with a headline, supporting text and two buttons. Add a background image or video from the Cover block toolbar.
+ * Description: Large homepage introduction with a headline, supporting text and two buttons. Add a background image or video from the Cover block toolbar, then lower the overlay opacity so it shows through.
  *
  * @package Starter
  */
 ?>
-<!-- wp:cover {"dimRatio":80,"overlayColor":"secondary-dark","minHeight":640,"minHeightUnit":"px","contentPosition":"center left","isDark":true,"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"margin":{"top":"0","bottom":"0"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-cover alignfull is-dark has-custom-content-position is-position-center-left" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);min-height:640px"><span aria-hidden="true" class="wp-block-cover__background has-secondary-dark-background-color has-background-dim-80 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"constrained","contentSize":"760px","justifyContent":"left"}} -->
+<!-- wp:cover {"dimRatio":100,"overlayColor":"secondary-dark","minHeight":640,"minHeightUnit":"px","isDark":true,"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"margin":{"top":"0","bottom":"0"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-cover alignfull is-dark" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);min-height:640px"><span aria-hidden="true" class="wp-block-cover__background has-secondary-dark-background-color has-background-dim-100 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"constrained","contentSize":"760px","justifyContent":"left"}} -->
 <div class="wp-block-group alignwide"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"base","fontSize":"small","style":{"typography":{"fontWeight":"700"}}} -->
 <p class="is-style-eyebrow has-base-color has-text-color has-small-font-size" style="font-weight:700"><?php esc_html_e('Welcome', 'wp-starter'); ?></p>
 <!-- /wp:paragraph -->
