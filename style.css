@@ -77,12 +77,6 @@ video {
 	}
 }
 
-/* Mobile navigation overlay */
-.site-header .wp-block-navigation__responsive-container.is-menu-open {
-	background-color: var(--wp--preset--color--contrast-alt);
-	color: var(--wp--preset--color--base);
-}
-
 /* Navigation hover feedback */
 .wp-block-navigation-item__content:hover,
 .wp-block-navigation-item__content:focus {
