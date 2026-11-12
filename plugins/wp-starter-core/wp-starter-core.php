@@ -3,8 +3,8 @@
 /**
  * Plugin Name:       WordPress Starter Core
  * Plugin URI:        https://github.com/johnheimkes/wp-starter-theme
- * Description:       Companion plugin for the WordPress Starter theme: site features that must survive a theme change (post type helpers, shortcodes, SVG uploads, SEO fallbacks, site scripts, editor permissions).
- * Version:           1.0.0
+ * Description:       Companion plugin for the WordPress Starter theme: site features that must survive a theme change (post type helpers, shortcodes, SVG uploads, SEO fallbacks, contact details, site scripts, editor permissions).
+ * Version:           1.1.0
  * Requires at least: 7.0
  * Requires PHP:      8.0
  * Author:            John Heimkes
@@ -18,6 +18,7 @@
 
 use StarterCore\Admin\SiteScripts;
 use StarterCore\Admin\UserCapabilities;
+use StarterCore\Content\ContactDetails;
 use StarterCore\Content\Shortcodes;
 use StarterCore\Content\Uploads;
 use StarterCore\Core\Plugin;
@@ -27,7 +28,7 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-const STARTER_CORE_VERSION = '1.0.0';
+const STARTER_CORE_VERSION = '1.1.0';
 define('STARTER_CORE_DIR', plugin_dir_path(__FILE__));
 define('STARTER_CORE_URL', plugin_dir_url(__FILE__));
 
@@ -50,6 +51,7 @@ spl_autoload_register(function (string $class): void {
 });
 
 (new Plugin())
+    ->add(new ContactDetails())
     ->add(new Seo())
     ->add(new Shortcodes())
     ->add(new SiteScripts())

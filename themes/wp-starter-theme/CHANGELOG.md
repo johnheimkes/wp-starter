@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [5.2.0] - 2026-11-12
+### Added
+- **Muted section** and **Accent section** block styles (`styles/section-*.json`). Accent turns text, links and buttons to contrast with the primary colour.
+- The footer's phone number and email are connected to **Settings → General → Contact details** (companion plugin 1.1.0) through the `wp-starter/contact` block binding. The placeholder shows until they're filled in.
+
 ## [5.1.0] - 2026-11-12
 ### Changed
 - The Carousel and Slider group styles run on the **Interactivity API**:

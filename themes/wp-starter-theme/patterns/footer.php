@@ -14,7 +14,7 @@
 <div class="wp-block-columns alignwide"><!-- wp:column {"width":"40%"} -->
 <div class="wp-block-column" style="flex-basis:40%"><!-- wp:site-title {"level":0,"fontSize":"large"} /-->
 
-<!-- wp:paragraph {"fontSize":"small"} -->
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"wp-starter/contact","args":{"fields":"phone,email"}}},"name":"Contact details"},"fontSize":"small"} -->
 <p class="has-small-font-size"><a href="tel:5555555555">(555) 555-5555</a><br><a href="mailto:hello@example.com">hello@example.com</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
