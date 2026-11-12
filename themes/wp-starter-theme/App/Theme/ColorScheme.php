@@ -44,6 +44,7 @@ class ColorScheme implements WordPressHooks
         add_action('init', [$this, 'registerBlock']);
         add_action('wp_head', [$this, 'printEarlyScript'], 0);
         add_action('wp_enqueue_scripts', [$this, 'addStyles'], 20);
+        add_action('enqueue_block_editor_assets', [$this, 'enqueueEditorPreview']);
     }
 
     /**
@@ -133,12 +134,7 @@ class ColorScheme implements WordPressHooks
             return;
         }
 
-        $vars = '';
-
-        foreach (self::lightPalette() as $slug => $color) {
-            $vars .= sprintf('--wp--preset--color--%s:%s;', sanitize_key($slug), self::cssColor($color));
-        }
-
+        $vars = self::lightVariables();
         $attr = self::ATTRIBUTE;
         $css  = ":root{color-scheme:dark}"
             . "@media (prefers-color-scheme: light){:root:not([{$attr}=\"dark\"]){color-scheme:light;{$vars}}}"
@@ -146,6 +142,50 @@ class ColorScheme implements WordPressHooks
             . ":root[{$attr}=\"dark\"]{color-scheme:dark}";
 
         wp_add_inline_style('wp-starter', $css);
+    }
+
+    /**
+     * The light palette as CSS custom properties.
+     */
+    public static function lightVariables(): string
+    {
+        $vars = '';
+
+        foreach (self::lightPalette() as $slug => $color) {
+            $vars .= sprintf('--wp--preset--color--%s:%s;', sanitize_key((string) $slug), self::cssColor((string) $color));
+        }
+
+        return $vars;
+    }
+
+    /**
+     * Editor: a "Preview light colour scheme" item in the Options (⋮) menu, so
+     * the default Dark scheme's light variant can be checked while editing.
+     * Only while the site switches automatically (no preset chosen).
+     */
+    public function enqueueEditorPreview(): void
+    {
+        if (! self::isAuto()) {
+            return;
+        }
+
+        wp_enqueue_script(
+            'starter-color-scheme-preview',
+            get_theme_file_uri('assets/js/editor-color-scheme.js'),
+            ['wp-plugins', 'wp-editor', 'wp-element', 'wp-i18n', 'wp-data'],
+            Assets::version('assets/js/editor-color-scheme.js'),
+            ['in_footer' => true]
+        );
+
+        wp_set_script_translations('starter-color-scheme-preview', 'wp-starter-theme');
+
+        wp_add_inline_script(
+            'starter-color-scheme-preview',
+            'window.starterColorSchemePreview = ' . wp_json_encode([
+                'css' => ':root,.editor-styles-wrapper{color-scheme:light;' . self::lightVariables() . '}',
+            ]) . ';',
+            'before'
+        );
     }
 
     /**
