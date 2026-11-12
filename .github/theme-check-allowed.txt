@@ -1,2 +1,1 @@
 plugin-territory functionality
-Could not find the file readme.txt

@@ -156,7 +156,7 @@ Every pull request runs **Checks** on GitHub (`.github/workflows/checks.yml` at 
 - **PHP coding standards:** PSR-12, WordPress i18n and PHP 8.2+ compatibility, for the theme and the plugin (`phpcs.xml.dist`).
 - **JSON:** `theme.json`, the style variations and `block.json` must parse.
 - **Theme Check:** the official plugin.
-  - The theme deliberately does two things WordPress.org's directory doesn't allow: it registers its own block (the colour scheme toggle) and has no `readme.txt`. Those results are listed in `.github/theme-check-allowed.txt`.
+  - The theme deliberately registers its own block (the colour scheme toggle), which WordPress.org's directory doesn't allow. That result is listed in `.github/theme-check-allowed.txt`.
   - Anything else marked REQUIRED fails the check. The full report is in each run's summary.
 - **Plugin Check:** the official action, on `plugins/wp-starter-core`.
 - **PHP tests:** PHPUnit tests (`tests/php`) for the theme's and plugin's logic, run inside a fresh WordPress with both active.

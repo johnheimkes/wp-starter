@@ -55,7 +55,10 @@
   <config name="testVersion" value="8.2-"/>
 
   <!-- Sniffs for deprecated WordPress code. -->
-  <rule ref="WordPress.WP.AlternativeFunctions"/>
+  <rule ref="WordPress.WP.AlternativeFunctions">
+    <!-- Command-line scripts run outside WordPress, with plain PHP file functions. -->
+    <exclude-pattern>*/scripts/*</exclude-pattern>
+  </rule>
   <rule ref="WordPress.WP.DeprecatedFunctions"/>
   <rule ref="WordPress.WP.DeprecatedClasses"/>
   <rule ref="WordPress.WP.DeprecatedParameters"/>

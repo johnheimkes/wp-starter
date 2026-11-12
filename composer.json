@@ -23,7 +23,8 @@
         "format": "@php ./vendor/squizlabs/php_codesniffer/bin/phpcbf --report=summary,source .",
         "lint": "@php ./vendor/squizlabs/php_codesniffer/bin/phpcs --report=summary,source .",
         "lint-errors": "@lint -n",
-        "test:php": "wp eval-file tests/php/run.php"
+        "test:php": "wp eval-file tests/php/run.php",
+        "new-site": "@php scripts/new-site.php"
     },
     "require": {
         "php": ">=8.2"

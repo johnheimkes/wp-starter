@@ -1,0 +1,158 @@
+<?php
+
+/**
+ * Start a client site from the starter: copies the theme and the plugin and
+ * renames them for the client.
+ *
+ *   composer new-site -- "Acme Dental"
+ *   composer new-site -- "Acme Dental" --slug=acme --out=/path/to/site/wp-content
+ *
+ * Creates <out>/themes/<slug> and <out>/plugins/<slug>-core (default out:
+ * build/<slug>), with:
+ * - names: "WP Starter Theme" → "Acme Dental", "WP Starter Core" → "Acme Dental Core"
+ * - slugs and text domains: wp-starter-theme → acme-dental,
+ *   wp-starter-core → acme-dental-core, and the wp-starter/… block, pattern and
+ *   binding names → acme-dental/…
+ * - PHP namespaces: Starter\ → AcmeDental\, StarterCore\ → AcmeDentalCore\
+ * - versions reset to 1.0.0 and fresh changelogs
+ *
+ * Hook names (starter/…), CSS classes (starter-…) and option names stay as
+ * they are, so the documentation still applies.
+ *
+ * @package Starter
+ */
+
+declare(strict_types=1);
+
+if (PHP_SAPI !== 'cli') {
+    exit(1);
+}
+
+$root = dirname(__DIR__);
+$args = array_slice($argv, 1);
+$name = '';
+$slug = '';
+$out  = '';
+
+foreach ($args as $arg) {
+    if (str_starts_with($arg, '--slug=')) {
+        $slug = substr($arg, 7);
+    } elseif (str_starts_with($arg, '--out=')) {
+        $out = substr($arg, 6);
+    } elseif ('' === $name && ! str_starts_with($arg, '--')) {
+        $name = trim($arg);
+    }
+}
+
+$fail = static function (string $message): never {
+    fwrite(STDERR, $message . "\n");
+    exit(1);
+};
+
+if ('' === $name) {
+    $fail('Usage: composer new-site -- "Client Name" [--slug=client-name] [--out=path]');
+}
+
+$slug = $slug ?: trim((string) preg_replace('/[^a-z0-9]+/', '-', strtolower($name)), '-');
+
+if (! preg_match('/^[a-z][a-z0-9-]*[a-z0-9]$/', $slug)) {
+    $fail("\"{$slug}\" can't be used as a slug: use lowercase letters, numbers and dashes, starting with a letter.");
+}
+
+$studly = str_replace(' ', '', ucwords(str_replace('-', ' ', $slug)));
+$out    = rtrim($out ?: $root . '/build/' . $slug, '/');
+$theme  = $out . '/themes/' . $slug;
+$plugin = $out . '/plugins/' . $slug . '-core';
+
+foreach ([$theme, $plugin] as $target) {
+    if (file_exists($target)) {
+        $fail("{$target} already exists. Choose another --out or remove it first.");
+    }
+}
+
+/**
+ * Copy a folder, skipping files that only matter inside the starter repo.
+ */
+$copy = static function (string $from, string $to) use (&$copy): void {
+    mkdir($to, 0755, true);
+
+    foreach (scandir($from) as $item) {
+        if (in_array($item, ['.', '..', '.DS_Store', 'node_modules', 'vendor'], true)) {
+            continue;
+        }
+
+        $source = $from . '/' . $item;
+        $target = $to . '/' . $item;
+
+        is_dir($source) ? $copy($source, $target) : copy($source, $target);
+    }
+};
+
+$copy($root . '/themes/wp-starter-theme', $theme);
+$copy($root . '/plugins/wp-starter-core', $plugin);
+rename($plugin . '/wp-starter-core.php', $plugin . '/' . $slug . '-core.php');
+
+$starterTheme = preg_match('/^Version:\s*(\S+)/m', (string) file_get_contents($root . '/themes/wp-starter-theme/style.css'), $m) ? $m[1] : '';
+$starterCore  = preg_match('/Version:\s*(\S+)/', (string) file_get_contents($root . '/plugins/wp-starter-core/wp-starter-core.php'), $m) ? $m[1] : '';
+
+// Order matters: longer names first.
+$replace = [
+    'WP Starter Theme' => $name,
+    'WP Starter Core'  => $name . ' Core',
+    'WP Starter'       => $name,
+    'wp-starter-theme' => $slug,
+    'wp-starter-core'  => $slug . '-core',
+    'wp-starter'       => $slug,
+];
+
+$patterns = [
+    '/\bStarterCore\\\\/'      => $studly . 'Core\\',
+    '/\bStarterCore\b/'        => $studly . 'Core',
+    '/\bStarter\\\\/'          => $studly . '\\',
+    '/@package Starter\b/'     => '@package ' . $studly,
+];
+
+$files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($out, FilesystemIterator::SKIP_DOTS));
+$count = 0;
+
+foreach ($files as $file) {
+    if (! preg_match('/\.(php|js|json|css|html|md|txt|xml)$/', $file->getFilename())) {
+        continue;
+    }
+
+    $path     = $file->getPathname();
+    $contents = (string) file_get_contents($path);
+    $updated  = (string) preg_replace(array_keys($patterns), array_values($patterns), strtr($contents, $replace));
+
+    if ($updated !== $contents) {
+        file_put_contents($path, $updated);
+        ++$count;
+    }
+}
+
+// Versions start at 1.0.0.
+$edit = static function (string $path, array $map): void {
+    file_put_contents($path, (string) preg_replace(array_keys($map), array_values($map), (string) file_get_contents($path)));
+};
+
+$edit($theme . '/style.css', ['/^(Version:\s*)\S+/m' => '${1}1.0.0']);
+$edit($theme . '/functions.php', ["/const THEME_VERSION = '[^']*';/" => "const THEME_VERSION = '1.0.0';"]);
+$edit($theme . '/blocks/color-scheme-toggle/editor.asset.php', ["/'version' => '[^']*'/" => "'version' => '1.0.0'"]);
+$edit($plugin . '/' . $slug . '-core.php', [
+    '/(\* Version:\s*)\S+/'                    => '${1}1.0.0',
+    "/const STARTER_CORE_VERSION = '[^']*';/" => "const STARTER_CORE_VERSION = '1.0.0';",
+]);
+$edit($plugin . '/readme.txt', [
+    '/^Stable tag: \S+/m'         => 'Stable tag: 1.0.0',
+    '/== Changelog ==.*/s'        => "== Changelog ==\n\n= 1.0.0 =\n* Started from WP Starter Core {$starterCore}.\n",
+]);
+
+$date = gmdate('Y-m-d');
+$log  = "# Change Log\n\nThe format is based on [Keep a Changelog](http://keepachangelog.com/)\nand this project adheres to [Semantic Versioning](http://semver.org/).\n\n## [1.0.0] - {$date}\n### Added\n- Started from %s %s.\n";
+file_put_contents($theme . '/CHANGELOG.md', sprintf($log, 'WP Starter Theme', $starterTheme));
+file_put_contents($plugin . '/CHANGELOG.md', sprintf($log, 'WP Starter Core', $starterCore));
+
+echo "Created \"{$name}\" ({$count} files renamed):\n";
+echo "  theme:  {$theme}\n";
+echo "  plugin: {$plugin}\n";
+echo "Copy them into the site's wp-content/themes and wp-content/plugins, then activate the plugin and the theme.\n";

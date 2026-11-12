@@ -114,6 +114,22 @@ jobs:
             exit 1
           fi
 
+      # The new-site script (scripts/new-site.php) must produce a theme and
+      # plugin that pass the same checks and run.
+      - name: Try the new-site script
+        run: |
+          php repo/scripts/new-site.php "Acme Dental" --out="$RUNNER_TEMP/acme"
+          find "$RUNNER_TEMP/acme" -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+          ln -s "$RUNNER_TEMP/acme/themes/acme-dental" "$WP_PATH/wp-content/themes/acme-dental"
+          ln -s "$RUNNER_TEMP/acme/plugins/acme-dental-core" "$WP_PATH/wp-content/plugins/acme-dental-core"
+          wp plugin activate acme-dental-core --path="$WP_PATH"
+          wp theme activate acme-dental --path="$WP_PATH"
+          wp theme-check run acme-dental --path="$WP_PATH" > acme-check.txt || true
+          cat acme-check.txt
+          new=$(grep '^REQUIRED' acme-check.txt | grep -v -F -f repo/.github/theme-check-allowed.txt || true)
+          if [ -n "$new" ]; then echo "::error::$new"; exit 1; fi
+          wp eval 'echo strlen( do_blocks( (string) file_get_contents( get_theme_file_path( "templates/front-page.html" ) ) ) ), " bytes rendered\n";' --path="$WP_PATH"
+
   plugin-check:
     name: Plugin Check
     runs-on: ubuntu-latest
