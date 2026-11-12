@@ -17,7 +17,7 @@
 
 <!-- wp:post-title {"isLink":true,"level":2,"fontSize":"large"} /-->
 
-<!-- wp:post-excerpt {"moreText":"<?php echo esc_attr__('Read more', 'wp-starter'); ?>","excerptLength":25} /--></div>
+<!-- wp:post-excerpt {"moreText":"<?php echo esc_attr__('Read more', 'wp-starter-theme'); ?>","excerptLength":25} /--></div>
 <!-- /wp:group -->
 <!-- /wp:post-template -->
 
@@ -31,7 +31,7 @@
 
 <!-- wp:query-no-results -->
 <!-- wp:paragraph -->
-<p><?php esc_html_e('Nothing was found. Try a different search.', 'wp-starter'); ?></p>
+<p><?php esc_html_e('Nothing was found. Try a different search.', 'wp-starter-theme'); ?></p>
 <!-- /wp:paragraph -->
 <!-- /wp:query-no-results --></div>
 <!-- /wp:query -->

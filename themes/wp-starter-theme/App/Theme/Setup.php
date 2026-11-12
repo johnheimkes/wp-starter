@@ -47,8 +47,8 @@ class Setup implements WordPressHooks
     public function registerPatternCategories(): void
     {
         register_block_pattern_category('wp-starter', [
-            'label'       => __('Starter Theme', 'wp-starter'),
-            'description' => __('Sections from the WordPress Starter Theme.', 'wp-starter'),
+            'label'       => __('Starter Theme', 'wp-starter-theme'),
+            'description' => __('Sections from the WP Starter Theme.', 'wp-starter-theme'),
         ]);
     }
 }

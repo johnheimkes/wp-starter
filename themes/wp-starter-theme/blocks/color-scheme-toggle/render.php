@@ -15,8 +15,8 @@ if (! ColorScheme::isAuto()) {
     return;
 }
 
-$starter_to_light = __('Switch to light mode', 'wp-starter');
-$starter_to_dark  = __('Switch to dark mode', 'wp-starter');
+$starter_to_light = __('Switch to light mode', 'wp-starter-theme');
+$starter_to_dark  = __('Switch to dark mode', 'wp-starter-theme');
 ?>
 <div <?php echo get_block_wrapper_attributes(); ?>>
     <button type="button" class="starter-color-scheme-toggle" aria-label="<?php echo esc_attr($starter_to_light); ?>" aria-pressed="true" data-label-light="<?php echo esc_attr($starter_to_light); ?>" data-label-dark="<?php echo esc_attr($starter_to_dark); ?>">

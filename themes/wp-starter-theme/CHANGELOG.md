@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [5.2.1] - 2026-11-12
+### Changed
+- Theme name is now **WP Starter Theme**. It matches the theme's folder (`wp-starter-theme`), which clears Theme Check's warning, and it avoids the restricted "WordPress" trademark.
+- The text domain is now `wp-starter-theme`, matching the theme's slug (Theme Check requires this). `Domain Path: /languages`. Release zips include a fresh `languages/wp-starter-theme.pot`.
+
+### Removed
+- Unused styling for the old Details-block FAQ. The FAQ pattern uses the Accordion block.
+
 ## [5.2.0] - 2026-11-12
 ### Fixed
 - Carousel dots are 24px tap targets (WCAG 2.2 target size). They still look like 8px dots.

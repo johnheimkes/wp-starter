@@ -99,8 +99,8 @@ class FluentForms implements WordPressHooks
         }
 
         register_block_pattern('wp-starter/contact', [
-            'title'         => __('Contact', 'wp-starter'),
-            'description'   => __('Contact details beside a Fluent Forms contact form.', 'wp-starter'),
+            'title'         => __('Contact', 'wp-starter-theme'),
+            'description'   => __('Contact details beside a Fluent Forms contact form.', 'wp-starter-theme'),
             'categories'    => ['wp-starter', 'call-to-action'],
             'keywords'      => ['contact', 'form', 'fluent forms'],
             'viewportWidth' => 1400,
@@ -108,8 +108,8 @@ class FluentForms implements WordPressHooks
         ]);
 
         register_block_pattern('wp-starter/page-contact', [
-            'title'         => __('Contact page', 'wp-starter'),
-            'description'   => __('Page header, contact form and FAQ. Use with the Page Builder template.', 'wp-starter'),
+            'title'         => __('Contact page', 'wp-starter-theme'),
+            'description'   => __('Page header, contact form and FAQ. Use with the Page Builder template.', 'wp-starter-theme'),
             'categories'    => ['wp-starter', 'page'],
             'blockTypes'    => ['core/post-content'],
             'postTypes'     => ['page'],
@@ -138,19 +138,19 @@ class FluentForms implements WordPressHooks
 <div class="wp-block-group alignfull has-base-alt-background-color has-background" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|60","top":"var:preset|spacing|50"}}}} -->
 <div class="wp-block-columns alignwide"><!-- wp:column {"width":"40%"} -->
 <div class="wp-block-column" style="flex-basis:40%"><!-- wp:heading -->
-<h2 class="wp-block-heading"><?php esc_html_e('Get in touch', 'wp-starter'); ?></h2>
+<h2 class="wp-block-heading"><?php esc_html_e('Get in touch', 'wp-starter-theme'); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e('Questions, project ideas or just want to say hello? Send us a message and we will get back to you shortly.', 'wp-starter'); ?></p>
+<p><?php esc_html_e('Questions, project ideas or just want to say hello? Send us a message and we will get back to you shortly.', 'wp-starter-theme'); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong><?php esc_html_e('Phone', 'wp-starter'); ?></strong><br><a href="tel:5555555555">(555) 555-5555</a></p>
+<p><strong><?php esc_html_e('Phone', 'wp-starter-theme'); ?></strong><br><a href="tel:5555555555">(555) 555-5555</a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong><?php esc_html_e('Email', 'wp-starter'); ?></strong><br><a href="mailto:hello@example.com">hello@example.com</a></p>
+<p><strong><?php esc_html_e('Email', 'wp-starter-theme'); ?></strong><br><a href="mailto:hello@example.com">hello@example.com</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 

@@ -1,4 +1,4 @@
-# WordPress Starter Theme
+# WP Starter Theme
 
 A full-site-editing **block theme** starter for WordPress. Everything visual (templates, header, footer, colours, typography, buttons) is editable in **Appearance → Editor**, and page layouts are built from block patterns. No page-builder plugin and no build step required.
 
@@ -90,7 +90,7 @@ The carousel is built on the WordPress Interactivity API: the server renders its
 | `.btn--white`                     | Button block style **White**                                        |
 | Primary / Footer menu locations   | Navigation blocks in the header and footer parts                    |
 
-The `[button]` / `[tooltip]` shortcodes, SVG uploads, editor role capabilities and the post type / taxonomy helpers live in the companion plugin, **WordPress Starter Core** (`plugins/wp-starter-core` in this repo), so they keep working if the theme changes. Activate it alongside the theme. The FAQ and Testimonial post types were replaced by the FAQ accordion and Testimonials patterns in 4.2.0.
+The `[button]` / `[tooltip]` shortcodes, SVG uploads, editor role capabilities and the post type / taxonomy helpers live in the companion plugin, **WP Starter Core** (`plugins/wp-starter-core` in this repo), so they keep working if the theme changes. Activate it alongside the theme. The FAQ and Testimonial post types were replaced by the FAQ accordion and Testimonials patterns in 4.2.0.
 
 ## Forms (Fluent Forms)
 

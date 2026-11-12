@@ -4,6 +4,15 @@ All notable changes to the WordPress Starter Core plugin are documented here.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [1.2.0] - 2026-11-12
+### Changed
+- Renamed to **WP Starter Core**. WordPress.org restricts "WordPress" in plugin names.
+- `[button]` opens in the same tab by default. Set `target="_blank"` for a new tab.
+
+### Added
+- Blocks connected to **Contact details** show the saved phone, email and address in the editor, not just on the front end (`assets/contact-binding.js`).
+- `Domain Path: /languages`, loaded on `init`. Release zips include `languages/wp-starter-core.pot`.
+
 ## [1.1.0] - 2026-11-12
 ### Added
 - **Settings → General → Contact details** (phone, email, address) and the `wp-starter/contact` block binding source. Phone and email render as links. A connected block keeps its own text until a field is filled in.

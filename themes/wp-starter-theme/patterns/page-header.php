@@ -16,6 +16,6 @@
 <!-- wp:post-title {"level":1,"textColor":"white","style":{"typography":{"textAlign":"center"}}} /-->
 
 <!-- wp:paragraph {"textColor":"white","fontSize":"large","style":{"typography":{"textAlign":"center"}}} -->
-<p class="has-text-align-center has-white-color has-text-color has-large-font-size"><?php esc_html_e('A short introduction to this page.', 'wp-starter'); ?></p>
+<p class="has-text-align-center has-white-color has-text-color has-large-font-size"><?php esc_html_e('A short introduction to this page.', 'wp-starter-theme'); ?></p>
 <!-- /wp:paragraph --></div></div>
 <!-- /wp:cover -->

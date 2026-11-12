@@ -41,7 +41,7 @@ class Bindings implements WordPressHooks
         }
 
         register_block_bindings_source('wp-starter/copyright', [
-            'label'              => __('Copyright notice', 'wp-starter'),
+            'label'              => __('Copyright notice', 'wp-starter-theme'),
             'get_value_callback' => [$this, 'copyright'],
         ]);
     }
@@ -67,7 +67,7 @@ class Bindings implements WordPressHooks
 
         return sprintf(
             /* translators: 1: current year, 2: site name. */
-            esc_html__('© %1$s %2$s. All Rights Reserved.', 'wp-starter'),
+            esc_html__('© %1$s %2$s. All Rights Reserved.', 'wp-starter-theme'),
             esc_html($year),
             esc_html(get_bloginfo('name'))
         );
