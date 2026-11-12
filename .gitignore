@@ -22,3 +22,8 @@ thumbs.db
 
 # Github Actions + WP-Engine deploy
 .github/workflows/wpengine.yml
+
+# Browser tests
+test-results/
+playwright-report/
+package-lock.json

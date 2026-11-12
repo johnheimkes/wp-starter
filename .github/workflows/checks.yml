@@ -4,6 +4,8 @@
 # - WordPress Theme Check on themes/wp-starter-theme, run with WP-CLI against a
 #   throwaway WordPress install
 # - WordPress Plugin Check on plugins/wp-starter-core (official action)
+# - Browser tests (tests/e2e): smoke tests and an axe accessibility scan with
+#   Playwright, against a throwaway WordPress with the theme and plugin active
 name: Checks
 
 on:
@@ -117,3 +119,65 @@ jobs:
         with:
           build-dir: plugins/wp-starter-core
           slug: wp-starter-core
+
+  browser-tests:
+    name: Browser tests and accessibility
+    runs-on: ubuntu-latest
+    env:
+      WP_PATH: ${{ github.workspace }}/wordpress
+      WP_BASE_URL: http://127.0.0.1:8889
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          extensions: mysqli
+          tools: wp-cli
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Start MySQL
+        run: sudo systemctl start mysql.service
+
+      - name: Install WordPress with the theme and plugin
+        run: |
+          wp core download --path="$WP_PATH"
+          wp config create --path="$WP_PATH" --dbname=wordpress --dbuser=root --dbpass=root --dbhost=127.0.0.1
+          wp db create --path="$WP_PATH"
+          wp core install --path="$WP_PATH" --url="$WP_BASE_URL" --title="Starter" \
+            --admin_user=admin --admin_password=password --admin_email=admin@example.com --skip-email
+          ln -s "$GITHUB_WORKSPACE/repo/themes/wp-starter-theme" "$WP_PATH/wp-content/themes/wp-starter-theme"
+          ln -s "$GITHUB_WORKSPACE/repo/plugins/wp-starter-core" "$WP_PATH/wp-content/plugins/wp-starter-core"
+          wp theme activate wp-starter-theme --path="$WP_PATH"
+          wp plugin activate wp-starter-core --path="$WP_PATH"
+          wp eval-file repo/tests/e2e/setup.php --path="$WP_PATH"
+
+      - name: Start the web server
+        run: |
+          wp server --host=127.0.0.1 --port=8889 --path="$WP_PATH" > server.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf "$WP_BASE_URL/" > /dev/null && exit 0; sleep 1; done
+          cat server.log; exit 1
+
+      - name: Install Playwright and axe
+        working-directory: repo
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Run browser tests
+        working-directory: repo
+        run: npm run test:e2e
+
+      - name: Keep the test traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: repo/test-results
+          retention-days: 7

@@ -33,6 +33,24 @@ composer format    # fix what can be fixed automatically
 Every pull request runs **Checks** on GitHub. See
 [Checks and coding standards](themes/wp-starter-theme/README.md#checks-and-coding-standards).
 
+### Browser tests
+
+`tests/e2e` holds Playwright tests. They cover:
+
+- Pages load cleanly, and the mobile menu, colour scheme toggle and slider work.
+- An axe accessibility scan of the home page, a page with every pattern, and a
+  regular page. Serious or critical WCAG 2.2 AA problems fail the check.
+
+They run on GitHub against a fresh WordPress install. To run them locally
+against a site with the theme and plugin active:
+
+```
+npm install
+npx playwright install chromium
+wp eval-file tests/e2e/setup.php                         # creates /patterns/
+WP_BASE_URL=https://your-site.local npm run test:e2e
+```
+
 ## Versions
 
 The theme and the plugin are versioned separately. Each has its own `CHANGELOG.md`.
