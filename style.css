@@ -91,6 +91,11 @@ img[src$="/assets/images/placeholder-team.svg"] {
 	max-height: 70px;
 }
 
+/* Placeholder logo: the accent follows the palette so it reads on light and dark */
+.starter-default-logo svg [fill="#00749A"] {
+	fill: var(--wp--preset--color--secondary);
+}
+
 @media (min-width: 992px) {
 	.site-header .wp-block-site-logo .starter-default-logo svg {
 		width: 300px;
