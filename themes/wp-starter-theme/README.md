@@ -63,9 +63,13 @@ assets/fonts/       Self-hosted Montserrat and Lato (WOFF2)
 | Paragraph | Chip | Small pill label, e.g. "New" above a heading |
 | Group | Carousel | Children become a scrolling row (3 per view; 2 or 1 when the carousel is narrower) with arrows and dots |
 | Group | Slider | Children shown one at a time (e.g. quotes); add the class `has-autoplay` to auto-advance |
-| Group | Dark section | Dark background, light text |
+| Group / Columns / Column | Dark section | Dark background, light text |
+| Group / Columns / Column / Cover | Muted section | Slightly tinted background (the palette's "Base alt") |
+| Group / Columns / Column | Accent section | Primary-colour background; text, links and buttons switch to contrast with it |
 | Accordion | Bordered | Bordered rows |
 | Button | White | White button for dark backgrounds |
+
+The section and button styles are JSON files in `styles/` (block style variations), so their colours can be changed under **Appearance → Editor → Styles → Blocks**, and they follow the active colour scheme.
 
 The carousel is built on the WordPress Interactivity API: the server renders its final markup (`App/Blocks/Carousel.php`) and a small script module (`assets/js/carousel.js`) adds the arrows, dots, arrow keys and autoplay. Without JavaScript it still scrolls, with the controls hidden. It respects reduced motion.
 
@@ -122,6 +126,18 @@ Recommended Yoast setup after activating:
 2. Under **Settings → Site representation**, check the organization logo. A square PNG of at least 112×112 px works best.
 3. Write an SEO title and meta description for the homepage. The homepage is the theme's Front Page template, so set these under **Settings → Pages → Homepage** (when it shows latest posts) or on the page assigned under **Settings → Reading**.
 4. Give every image an alt text, and add a featured image to posts (it becomes the social share image).
+
+## Contact details
+
+The footer's phone number and email come from **Settings → General → Contact details**, added by the companion plugin. The footer paragraph is connected to them with the `wp-starter/contact` block binding, so you edit them once and they update everywhere. Until they're filled in, or without the plugin, the placeholder text shows.
+
+To show them elsewhere, connect a paragraph to **Contact details**:
+
+```
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"wp-starter/contact","args":{"fields":"phone,email,address"}}}}} -->
+<p>(555) 555-5555</p>
+<!-- /wp:paragraph -->
+```
 
 ## Copyright line
 

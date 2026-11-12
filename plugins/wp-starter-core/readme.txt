@@ -4,7 +4,7 @@ Tags: starter, block theme, companion
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,12 +20,18 @@ working if the theme changes:
 * SVG uploads for users who can post unfiltered HTML.
 * SEO: Yoast SEO / Rank Math breadcrumbs in the core Breadcrumbs block, and a
   meta description, canonical and JSON-LD fallback when no SEO plugin is active.
+* Settings → General → Contact details: phone, email and address, shown in
+  the theme footer (and any block connected to "Contact details") through the
+  `wp-starter/contact` block binding.
 * Settings → Site scripts: tracking or verification code for the head, body
   and footer.
 * Editors (and Yoast SEO managers) can edit menus and site appearance; the
   front-end admin bar is shown to administrators only.
 
 == Changelog ==
+
+= 1.1.0 =
+* Contact details setting and `wp-starter/contact` block binding.
 
 = 1.0.0 =
 * First release: features moved out of the WordPress Starter theme 4.7.0.
