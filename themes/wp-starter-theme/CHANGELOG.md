@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [5.4.1] - 2026-11-12
+### Added
+- `readme.txt` with requirements, a description and third-party credits (Montserrat and Lato, SIL OFL 1.1). This clears Theme Check's missing-readme error.
+
 ## [5.4.0] - 2026-11-12
 ### Added
 - **Preview light colour scheme** in the editor's Options (⋮) menu, for the post, page and site editors. It shows the default scheme's light variant while editing and remembers the choice in that browser. Content and site colours aren't changed. It only appears while the site switches automatically, with no preset chosen.

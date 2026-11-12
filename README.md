@@ -7,9 +7,29 @@ A starting point for WordPress sites, in two parts that are used together:
 | [`themes/wp-starter-theme`](themes/wp-starter-theme) | A full-site-editing **block theme**: templates, patterns, colour schemes, fonts and styles. See its [README](themes/wp-starter-theme/README.md). |
 | [`plugins/wp-starter-core`](plugins/wp-starter-core) | The **companion plugin**: site features that must survive a theme change, such as post types, shortcodes and SEO fallbacks. See its [readme](plugins/wp-starter-core/readme.txt). |
 
-The layout mirrors `wp-content`, so starting a new site means copying the two
-folders into the new site's `wp-content/themes` and `wp-content/plugins`. Then
-activate the plugin and the theme.
+The layout mirrors `wp-content`.
+
+## Starting a new site
+
+```
+composer new-site -- "Acme Dental"
+composer new-site -- "Acme Dental" --slug=acme --out="/path/to/site/wp-content"
+```
+
+This copies the theme and plugin to `<out>/themes/<slug>` and
+`<out>/plugins/<slug>-core` (default `build/<slug>`) and renames them for the
+client:
+
+| From | To |
+| --- | --- |
+| Names | "Acme Dental" theme and "Acme Dental Core" plugin |
+| Text domains | `acme-dental` and `acme-dental-core` |
+| Block, pattern and binding names | `acme-dental/…` |
+| PHP namespaces | `AcmeDental\` and `AcmeDentalCore\` |
+| Versions | 1.0.0, with fresh changelogs |
+
+Hook names (`starter/…`), CSS classes and option names stay the same, so this
+documentation still applies. Activate the plugin, then the theme.
 
 ## Development
 
@@ -78,7 +98,7 @@ The theme and the plugin are versioned separately. Each has its own `CHANGELOG.m
 To release one, bump its version (and add its changelog entry), merge, then push a tag:
 
 ```
-git tag theme-v5.4.0 && git push origin theme-v5.4.0   # WP Starter Theme
+git tag theme-v5.4.1 && git push origin theme-v5.4.1   # WP Starter Theme
 git tag core-v1.3.0  && git push origin core-v1.3.0    # WP Starter Core
 ```
 
