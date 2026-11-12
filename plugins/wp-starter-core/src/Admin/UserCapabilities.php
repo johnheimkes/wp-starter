@@ -1,8 +1,8 @@
 <?php
 
-namespace Starter\App\Theme;
+namespace StarterCore\Admin;
 
-use Starter\App\Interfaces\WordPressHooks;
+use StarterCore\Core\WordPressHooks;
 use WP_Admin_Bar;
 use WP_Role;
 use WP_User;
@@ -10,7 +10,7 @@ use WP_User;
 /**
  * Class UserCapabilities
  *
- * @package Starter\App\Theme
+ * @package StarterCore\Admin
  */
 class UserCapabilities implements WordPressHooks
 {
@@ -39,6 +39,7 @@ class UserCapabilities implements WordPressHooks
         add_action('admin_init', [$this, 'giveRolesThemeOptions']);
         add_action('admin_menu', [$this, 'removeSubMenuPages']);
         add_action('wp_before_admin_bar_render', [$this, 'removeCustomizeFromAdminBar']);
+        add_action('after_setup_theme', [$this, 'hideAdminBar']);
     }
 
     /**
@@ -163,5 +164,21 @@ class UserCapabilities implements WordPressHooks
         $user = wp_get_current_user();
 
         return (bool)count(array_intersect($this->roles, $user->roles));
+    }
+
+    /**
+     * Hide the front-end admin bar for everyone but administrators.
+     *
+     * Filter `starter/show_admin_bar` (bool) to change who sees it.
+     */
+    public function hideAdminBar(): void
+    {
+        if (is_admin()) {
+            return;
+        }
+
+        if (! apply_filters('starter/show_admin_bar', current_user_can('manage_options'))) {
+            show_admin_bar(false);
+        }
     }
 }

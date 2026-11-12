@@ -5,7 +5,7 @@ A starting point for WordPress sites, in two parts that are used together:
 | Folder | What it is |
 | --- | --- |
 | [`themes/wp-starter-theme`](themes/wp-starter-theme) | A full-site-editing **block theme**: templates, patterns, colour schemes, fonts and styles. See its [README](themes/wp-starter-theme/README.md). |
-| `plugins/wp-starter-core` | The **companion plugin**: site features that must survive a theme change, such as post types, shortcodes and SEO fallbacks. |
+| [`plugins/wp-starter-core`](plugins/wp-starter-core) | The **companion plugin**: site features that must survive a theme change, such as post types, shortcodes and SEO fallbacks. See its [readme](plugins/wp-starter-core/readme.txt). |
 
 The layout mirrors `wp-content`, so starting a new site means copying the two
 folders into the new site's `wp-content/themes` and `wp-content/plugins`. Then

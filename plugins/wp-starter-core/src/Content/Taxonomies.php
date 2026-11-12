@@ -3,15 +3,15 @@
 /**
  * Taxonomies class file.
  *
- * @package Starter\App\Posts
+ * @package StarterCore\Content
  */
 
-namespace Starter\App\Posts;
+namespace StarterCore\Content;
 
 /**
  * Class Taxonomies
  *
- * @package Starter\App\Posts
+ * @package StarterCore\Content
  */
 class Taxonomies
 {
@@ -22,8 +22,8 @@ class Taxonomies
      *
      * Taxonomies::registerTaxonomy(
      *     'location',
-     *     __( 'Location', 'wp-starter' ),
-     *     __( 'Locations', 'wp-starter' ),
+     *     __( 'Location', 'wp-starter-core' ),
+     *     __( 'Locations', 'wp-starter-core' ),
      *     [ 'project' ]
      * );
      *
@@ -49,21 +49,21 @@ class Taxonomies
             'singular_name'     => $singular,
             'menu_name'         => $plural,
             // Translators: 1: taxonomy plural name.
-            'search_items'      => sprintf(__('Search %1$s', 'wp-starter'), $plural),
+            'search_items'      => sprintf(__('Search %1$s', 'wp-starter-core'), $plural),
             // Translators: 1: taxonomy plural name.
-            'all_items'         => sprintf(__('All %1$s', 'wp-starter'), $plural),
+            'all_items'         => sprintf(__('All %1$s', 'wp-starter-core'), $plural),
             // Translators: 1: taxonomy singular name.
-            'parent_item'       => sprintf(__('Parent %1$s', 'wp-starter'), $singular),
+            'parent_item'       => sprintf(__('Parent %1$s', 'wp-starter-core'), $singular),
             // Translators: 1: taxonomy singular name.
-            'parent_item_colon' => sprintf(__('Parent %1$s:', 'wp-starter'), $singular),
+            'parent_item_colon' => sprintf(__('Parent %1$s:', 'wp-starter-core'), $singular),
             // Translators: 1: taxonomy singular name.
-            'edit_item'         => sprintf(__('Edit %1$s', 'wp-starter'), $singular),
+            'edit_item'         => sprintf(__('Edit %1$s', 'wp-starter-core'), $singular),
             // Translators: 1: taxonomy singular name.
-            'update_item'       => sprintf(__('Update %1$s', 'wp-starter'), $singular),
+            'update_item'       => sprintf(__('Update %1$s', 'wp-starter-core'), $singular),
             // Translators: 1: taxonomy singular name.
-            'add_new_item'      => sprintf(__('Add New %1$s', 'wp-starter'), $singular),
+            'add_new_item'      => sprintf(__('Add New %1$s', 'wp-starter-core'), $singular),
             // Translators: 1: taxonomy singular name.
-            'new_item_name'     => sprintf(__('New %1$s Name', 'wp-starter'), $singular),
+            'new_item_name'     => sprintf(__('New %1$s Name', 'wp-starter-core'), $singular),
         ];
 
         $defaults = [

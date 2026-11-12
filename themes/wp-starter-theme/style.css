@@ -4,10 +4,10 @@ Theme URI: https://github.com/johnheimkes/wp-starter-theme
 Author: John Heimkes
 Author URI: https://johnheimkes.com
 Description: A full-site-editing block theme starter. Templates, template parts, patterns and global styles are all editable in the Site Editor; no page-builder plugin required.
-Version: 4.7.0
+Version: 5.0.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Requires at least: 6.6
+Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.0
 Text Domain: wp-starter
@@ -81,17 +81,22 @@ img[src$="/assets/images/placeholder-team.svg"] {
 	width: 100%;
 }
 
-/* Breadcrumbs (App/Integrations/Seo.php) */
-.starter-breadcrumbs {
+/* Breadcrumbs (core Breadcrumbs block; the companion plugin swaps in Yoast's
+   or Rank Math's trail when one is active) */
+.wp-block-breadcrumbs {
 	font-size: var(--wp--preset--font-size--small);
 	margin-block-end: var(--wp--preset--spacing--30);
 }
 
-.wp-block-cover .starter-breadcrumbs {
+.wp-block-cover .wp-block-breadcrumbs {
 	text-align: center;
 }
 
-.wp-block-cover .starter-breadcrumbs a {
+.wp-block-cover .wp-block-breadcrumbs ol {
+	justify-content: center;
+}
+
+.wp-block-cover .wp-block-breadcrumbs a {
 	color: inherit;
 }
 

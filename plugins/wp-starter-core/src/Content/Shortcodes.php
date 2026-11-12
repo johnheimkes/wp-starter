@@ -1,13 +1,13 @@
 <?php
 
-namespace Starter\App;
+namespace StarterCore\Content;
 
-use Starter\App\Interfaces\WordPressHooks;
+use StarterCore\Core\WordPressHooks;
 
 /**
  * Class Shortcodes
  *
- * @package Starter\App
+ * @package StarterCore\Content
  */
 class Shortcodes implements WordPressHooks
 {

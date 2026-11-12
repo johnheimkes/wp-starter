@@ -82,11 +82,11 @@ The carousel works without JavaScript (it scrolls), respects reduced motion and 
 | Options → Branding: favicon       | Settings → General → Site Icon (falls back to `assets/images/favicon.svg`) |
 | Options → Footer                  | Footer template part: text, Social Icons and Navigation blocks      |
 | Footer copyright option           | `wp-starter/copyright` block binding (current year, auto-updating)  |
-| Options → Additional Scripts      | **Settings → Site Scripts**                                         |
+| Options → Additional Scripts      | **Settings → Site Scripts** (companion plugin)                      |
 | `.btn--white`                     | Button block style **White**                                        |
 | Primary / Footer menu locations   | Navigation blocks in the header and footer parts                    |
 
-The `[button]` / `[tooltip]` shortcodes, SVG uploads and the editor role capabilities are all still included. The FAQ and Testimonial post types were replaced by the FAQ accordion and Testimonials patterns in 4.2.0; `App/Posts/PostTypes.php` and `App/Posts/Taxonomies.php` remain as helpers for registering your own.
+The `[button]` / `[tooltip]` shortcodes, SVG uploads, editor role capabilities and the post type / taxonomy helpers live in the companion plugin, **WordPress Starter Core** (`plugins/wp-starter-core` in this repo), so they keep working if the theme changes. Activate it alongside the theme. The FAQ and Testimonial post types were replaced by the FAQ accordion and Testimonials patterns in 4.2.0.
 
 ## Forms (Fluent Forms)
 
@@ -107,14 +107,14 @@ Montserrat (variable, normal and italic) and Lato (400, 700) are self-hosted in 
 
 ## SEO
 
-The theme is built to be used with **[Yoast SEO](https://wordpress.org/plugins/wordpress-seo/)** (the free version is enough). Yoast handles titles, meta descriptions, canonical URLs, Open Graph/Twitter cards, schema and XML sitemaps; the theme stays out of its way and never outputs any of these while an SEO plugin is active.
+The theme is built to be used with **[Yoast SEO](https://wordpress.org/plugins/wordpress-seo/)** (the free version is enough). Yoast handles titles, meta descriptions, canonical URLs, Open Graph/Twitter cards, schema and XML sitemaps; the theme and the companion plugin stay out of its way and never output any of these while an SEO plugin is active.
 
-What the theme contributes:
+What the theme and the companion plugin contribute:
 
 - **Clean, crawlable markup:** one H1 per page, logical heading order, semantic `header`/`main`/`footer`/`nav` landmarks with distinct menu labels ("Primary", "Footer"), real links on every pattern button, and `<time>` elements for dates.
 - **Performance:** self-hosted, preloaded fonts; no jQuery or third-party requests; WordPress only loads CSS for blocks a page uses; the placeholder image reserves its space to avoid layout shift.
-- **Breadcrumbs:** the theme declares `yoast-seo-breadcrumbs` support, which switches on Yoast's breadcrumbs. They appear above the content on posts, pages and archives, and in the Page header pattern. Yoast also adds matching `BreadcrumbList` schema. Rank Math breadcrumbs work too. With no SEO plugin, nothing is shown.
-- **Fallback without a plugin:** if no SEO plugin is active (Yoast, Rank Math, SEOPress, AIOSEO, The SEO Framework or Slim SEO), the theme prints a basic meta description (excerpt, tagline or term description), a canonical URL for the front page, and WebSite + Organization JSON-LD on the homepage. It turns itself off as soon as a plugin is activated.
+- **Breadcrumbs:** the core **Breadcrumbs** block appears above the content on posts, pages and archives, and in the Page header pattern. With Yoast SEO active, the companion plugin swaps in Yoast's trail, so it matches Yoast's settings and `BreadcrumbList` schema. Rank Math's trail works too. Without an SEO plugin, the core block's own trail is shown.
+- **Fallback without a plugin (companion plugin):** if no SEO plugin is active (Yoast, Rank Math, SEOPress, AIOSEO, The SEO Framework or Slim SEO), it prints a basic meta description (excerpt, tagline or term description), a canonical URL for the front page, and WebSite + Organization JSON-LD on the homepage. It turns itself off as soon as a plugin is activated.
 
 Recommended Yoast setup after activating:
 
@@ -135,13 +135,14 @@ The footer copyright paragraph is bound to a theme source. To change the text af
 
 ## Checks and coding standards
 
-Every pull request runs **Checks** on GitHub (`.github/workflows/checks.yml`):
+Every pull request runs **Checks** on GitHub (`.github/workflows/checks.yml` at the repo root):
 
-- **PHP coding standards:** PSR-12, WordPress i18n and PHP 8.0+ compatibility (`phpcs.xml.dist`).
+- **PHP coding standards:** PSR-12, WordPress i18n and PHP 8.0+ compatibility, for the theme and the plugin (`phpcs.xml.dist`).
 - **JSON:** `theme.json`, the style variations and `block.json` must parse.
 - **Theme Check:** the official plugin.
-  - The theme deliberately does a few things WordPress.org's directory doesn't allow, such as post types, shortcodes and its own block. Those results are listed in `.github/theme-check-allowed.txt`.
+  - The theme deliberately does two things WordPress.org's directory doesn't allow: it registers its own block (the colour scheme toggle) and has no `readme.txt`. Those results are listed in `.github/theme-check-allowed.txt`.
   - Anything else marked REQUIRED fails the check. The full report is in each run's summary.
+- **Plugin Check:** the official action, on `plugins/wp-starter-core`.
 
 Dependabot keeps the Actions and Composer tools up to date (`.github/dependabot.yml`).
 

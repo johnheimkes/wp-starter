@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [5.0.0] - 2026-11-12
+### Changed
+- **Breaking:** the theme now lives in `themes/wp-starter-theme` of the `wp-starter` repo, and site features moved to the companion plugin **WordPress Starter Core** (`plugins/wp-starter-core`). Activate the plugin alongside the theme. Moved:
+  - Post type and taxonomy helpers.
+  - `[button]` / `[tooltip]` shortcodes.
+  - SVG uploads.
+  - SEO fallbacks.
+  - **Settings → Site scripts.**
+  - Editor permissions and the front-end admin bar setting.
+- **Breaking:** requires WordPress 7.0. Breadcrumbs use the core **Breadcrumbs** block instead of the `[starter_breadcrumbs]` shortcode, in the page, single and archive templates and the Page header pattern. With Yoast SEO or Rank Math active, the plugin shows their trail in it.
+
 ## [4.7.0] - 2026-11-12
 ### Added
 - GitHub **Checks** on every pull request:

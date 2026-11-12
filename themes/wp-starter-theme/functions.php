@@ -10,26 +10,22 @@
  * @package Starter
  */
 
-use Starter\App\Admin\SiteScripts;
 use Starter\App\Blocks\Bindings;
 use Starter\App\Blocks\BlockStyles;
 use Starter\App\Core\Init;
 use Starter\App\Integrations\FluentForms;
-use Starter\App\Integrations\Seo;
 use Starter\App\Media;
-use Starter\App\Shortcodes;
 use Starter\App\Theme\Assets;
 use Starter\App\Theme\Branding;
 use Starter\App\Theme\ColorScheme;
 use Starter\App\Theme\I18n;
 use Starter\App\Theme\Setup;
-use Starter\App\Theme\UserCapabilities;
 
 /**
  * Define Theme Version
  * Define Theme directories
  */
-const THEME_VERSION = '4.7.0';
+const THEME_VERSION = '5.0.0';
 define('STARTER_THEME_DIR', trailingslashit(get_template_directory()));
 define('STARTER_THEME_PATH_URL', trailingslashit(get_template_directory_uri()));
 
@@ -63,9 +59,5 @@ spl_autoload_register(function (string $class): void {
     ->add(new FluentForms())
     ->add(new I18n())
     ->add(new Media())
-    ->add(new Seo())
     ->add(new Setup())
-    ->add(new Shortcodes())
-    ->add(new SiteScripts())
-    ->add(new UserCapabilities())
     ->initialize();
