@@ -4,6 +4,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [4.7.0] - 2026-11-12
+### Added
+- GitHub **Checks** on every pull request:
+  - PHP coding standards.
+  - Valid JSON.
+  - WordPress Theme Check. It fails only on new REQUIRED results; the deliberate ones are listed in `.github/theme-check-allowed.txt`.
+- Dependabot for the GitHub Actions and Composer dev tools.
+- A visible keyboard focus ring on links, buttons and form fields. Buttons draw it inside, in their own text colour.
+- Page-to-page cross-fade (cross-document view transitions) in supporting browsers, with the header held in place. Off for reduced motion.
+- The first full-width Cover image on a page (the hero) loads with `fetchpriority="high"` and is never lazy-loaded.
+
+### Changed
+- Placeholder logo and favicon:
+  - The WordPress logo is replaced by a neutral mark, coloured by the palette.
+  - The logo now shows the mark beside the site title.
+  - Updated `screenshot.png`.
+- Carousel slides per view now follow the carousel's own width (container queries) instead of the window's, so a carousel in a narrow column shows fewer slides.
+- Fluid font sizes scale between 360px and 1200px wide, matching the wide layout width.
+- `phpcs.xml.dist` targets PHP 8.0+ and WordPress 6.6+. Composer dev tools are pinned to current majors.
+
 ## [4.6.0] - 2026-11-12
 ### Added
 - Automatic dark / light mode: while the default (Dark) colour scheme is active, the site follows the visitor's system setting and uses the Light preset's colours for visitors who prefer light (`App/Theme/ColorScheme.php`). Choosing another preset or customising the palette turns this off.

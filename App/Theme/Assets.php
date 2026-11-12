@@ -37,6 +37,7 @@ class Assets implements WordPressHooks
         add_action('after_setup_theme', [$this, 'addEditorStyles']);
         add_action('wp_head', [$this, 'preloadFonts'], 1);
         add_filter('render_block_core/group', [$this, 'enqueueCarouselScript'], 10, 2);
+        add_filter('render_block_core/cover', [$this, 'prioritiseHeroImage'], 10, 2);
     }
 
     /**
@@ -58,6 +59,40 @@ class Assets implements WordPressHooks
                 self::version('assets/js/theme.js'),
                 ['in_footer' => true, 'strategy' => 'defer']
             );
+        }
+
+        return $content;
+    }
+
+    /**
+     * Load the hero image first.
+     *
+     * The first full-width Cover block with a background image on a page is
+     * almost always the hero, and its image is usually what the browser paints
+     * last (the Largest Contentful Paint). WordPress can't tell a template's
+     * cover is above the fold, so it may leave it unprioritised or even lazy.
+     * Mark that one image `fetchpriority="high"` and never lazy.
+     *
+     * @param string $content Rendered block.
+     * @param array  $block   Parsed block.
+     */
+    public function prioritiseHeroImage(string $content, array $block): string
+    {
+        static $done = false;
+
+        if ($done || is_admin() || ($block['attrs']['align'] ?? '') !== 'full') {
+            return $content;
+        }
+
+        $tags = new \WP_HTML_Tag_Processor($content);
+
+        if ($tags->next_tag(['tag_name' => 'IMG', 'class_name' => 'wp-block-cover__image-background'])) {
+            $tags->set_attribute('fetchpriority', 'high');
+            $tags->remove_attribute('loading');
+            $tags->set_attribute('decoding', 'async');
+            $done = true;
+
+            return $tags->get_updated_html();
         }
 
         return $content;

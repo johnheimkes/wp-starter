@@ -115,7 +115,7 @@ img[src$="/assets/images/placeholder-team.svg"] {
 
 /* Placeholder logo (no Site Logo set): the mark beside the site title.
    The mark is coloured by the palette, so it suits every colour scheme. */
-.starter-default-logo {
+.wp-block-site-logo .starter-default-logo {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.75rem;
