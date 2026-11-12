@@ -46,7 +46,7 @@ class Shortcodes implements WordPressHooks
         $atts = shortcode_atts(
             [
                 'link'    => '#',
-                'target'  => '_blank',
+                'target'  => '_self',
                 'classes' => '',
                 'style'   => '',
                 'block'   => '',
@@ -68,14 +68,15 @@ class Shortcodes implements WordPressHooks
 
         $link_classes = trim('wp-block-button__link wp-element-button ' . $atts['classes']);
         $target       = in_array($atts['target'], ['_blank', '_self', '_parent', '_top'], true) ? $atts['target'] : '_self';
+        $target_attr  = '_self' === $target ? '' : sprintf(' target="%s"', esc_attr($target));
         $rel          = '_blank' === $target ? ' rel="noopener"' : '';
 
         return sprintf(
-            '<div class="wp-block-buttons"><div class="%1$s"><a class="%2$s" href="%3$s" target="%4$s"%5$s>%6$s</a></div></div>',
+            '<div class="wp-block-buttons"><div class="%1$s"><a class="%2$s" href="%3$s"%4$s%5$s>%6$s</a></div></div>',
             esc_attr(implode(' ', $wrapper)),
             esc_attr($link_classes),
             esc_url($atts['link']),
-            esc_attr($target),
+            $target_attr,
             $rel,
             wp_kses_post(do_shortcode((string) $content))
         );

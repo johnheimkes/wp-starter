@@ -1,4 +1,4 @@
-# WordPress Starter
+# WP Starter
 
 A starting point for WordPress sites, in two parts that are used together:
 
@@ -45,7 +45,7 @@ They run on GitHub against a fresh WordPress install. To run them locally
 against a site with the theme and plugin active:
 
 ```
-npm install
+npm ci
 npx playwright install chromium
 wp eval-file tests/e2e/setup.php                         # creates /patterns/
 WP_BASE_URL=https://your-site.local npm run test:e2e

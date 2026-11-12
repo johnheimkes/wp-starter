@@ -167,7 +167,7 @@ jobs:
       - name: Install Playwright and axe
         working-directory: repo
         run: |
-          npm install --no-audit --no-fund
+          npm ci --no-audit --no-fund
           npx playwright install --with-deps chromium
 
       - name: Run browser tests

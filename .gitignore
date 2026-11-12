@@ -26,4 +26,3 @@ thumbs.db
 # Browser tests
 test-results/
 playwright-report/
-package-lock.json

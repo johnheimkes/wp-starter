@@ -18,10 +18,14 @@ trim_trailing_whitespace = true
 indent_style = space
 indent_size = 4
 
-# Composer writes 4 spaces.
+# Composer writes 4 spaces; npm writes the lock file with 2.
 [composer.json]
 indent_style = space
 indent_size = 4
+
+[package-lock.json]
+indent_style = space
+indent_size = 2
 
 # Markdown and YAML: spaces; Markdown keeps trailing spaces (line breaks).
 [*.md]

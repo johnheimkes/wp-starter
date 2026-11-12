@@ -34,6 +34,7 @@ class ContactDetails implements WordPressHooks
     {
         add_action('init', [$this, 'registerSource']);
         add_action('admin_init', [$this, 'registerSettings']);
+        add_action('enqueue_block_editor_assets', [$this, 'enqueueEditorScript']);
     }
 
     /**
@@ -107,6 +108,32 @@ class ContactDetails implements WordPressHooks
         }
 
         return $lines ? implode('<br>', $lines) : null;
+    }
+
+    /**
+     * Show the saved values in connected blocks in the editor too.
+     */
+    public function enqueueEditorScript(): void
+    {
+        $fields = [];
+
+        foreach (array_keys(self::fields()) as $key) {
+            $fields[$key] = (string) $this->value(['fields' => $key]);
+        }
+
+        wp_enqueue_script(
+            'starter-contact-binding',
+            STARTER_CORE_URL . 'assets/contact-binding.js',
+            ['wp-blocks', 'wp-data'],
+            STARTER_CORE_VERSION,
+            ['in_footer' => true]
+        );
+
+        wp_add_inline_script(
+            'starter-contact-binding',
+            'window.starterContactBinding = ' . wp_json_encode(['fields' => $fields]) . ';',
+            'before'
+        );
     }
 
     /**

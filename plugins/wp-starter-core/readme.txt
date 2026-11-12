@@ -1,14 +1,14 @@
-=== WordPress Starter Core ===
+=== WP Starter Core ===
 Contributors: johnheimkes
 Tags: starter, block theme, companion
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Companion plugin for the WordPress Starter theme.
+Companion plugin for the WP Starter Theme.
 
 == Description ==
 
@@ -30,8 +30,14 @@ working if the theme changes:
 
 == Changelog ==
 
+= 1.2.0 =
+* Renamed to WP Starter Core.
+* Blocks connected to Contact details show the saved values in the editor too.
+* `[button]` opens in the same tab unless `target="_blank"` is set.
+* Translations load from the plugin's languages folder; release zips include `languages/wp-starter-core.pot`.
+
 = 1.1.0 =
 * Contact details setting and `wp-starter/contact` block binding.
 
 = 1.0.0 =
-* First release: features moved out of the WordPress Starter theme 4.7.0.
+* First release: features moved out of the WP Starter Theme 4.7.0.
