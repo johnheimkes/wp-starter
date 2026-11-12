@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [5.2.0] - 2026-11-12
+### Fixed
+- Carousel dots are 24px tap targets (WCAG 2.2 target size). They still look like 8px dots.
+
 ### Added
 - **Muted section** and **Accent section** block styles (`styles/section-*.json`). Accent turns text, links and buttons to contrast with the primary colour.
 - The footer's phone number and email are connected to **Settings → General → Contact details** (companion plugin 1.1.0) through the `wp-starter/contact` block binding. The placeholder shows until they're filled in.
