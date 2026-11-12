@@ -36,6 +36,31 @@ class Assets implements WordPressHooks
         add_action('wp_enqueue_scripts', [$this, 'enqueueStyles']);
         add_action('after_setup_theme', [$this, 'addEditorStyles']);
         add_action('wp_head', [$this, 'preloadFonts'], 1);
+        add_filter('render_block_core/group', [$this, 'enqueueCarouselScript'], 10, 2);
+    }
+
+    /**
+     * Load the carousel script only on pages that use the Carousel or Slider
+     * group style (see App/Blocks/BlockStyles.php and assets/js/theme.js).
+     *
+     * @param string $content Rendered block.
+     * @param array  $block   Parsed block.
+     */
+    public function enqueueCarouselScript(string $content, array $block): string
+    {
+        $class = (string) ($block['attrs']['className'] ?? '');
+
+        if (preg_match('/\bis-style-(carousel|slider)\b/', $class)) {
+            wp_enqueue_script(
+                'wp-starter-theme',
+                get_theme_file_uri('assets/js/theme.js'),
+                [],
+                self::version('assets/js/theme.js'),
+                ['in_footer' => true, 'strategy' => 'defer']
+            );
+        }
+
+        return $content;
     }
 
     /**
@@ -47,8 +72,21 @@ class Assets implements WordPressHooks
             'wp-starter',
             get_stylesheet_uri(),
             [],
-            wp_get_theme()->get('Version')
+            self::version('style.css')
         );
+    }
+
+    /**
+     * Cache-busting version for a theme file: its modification time, so
+     * browsers fetch it again whenever it changes (falls back to the theme version).
+     *
+     * @param string $file Path relative to the theme directory.
+     */
+    public static function version(string $file): string
+    {
+        $path = get_theme_file_path($file);
+
+        return file_exists($path) ? (string) filemtime($path) : (string) wp_get_theme()->get('Version');
     }
 
     /**

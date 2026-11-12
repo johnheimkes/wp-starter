@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [4.4.0] - 2026-11-12
+### Added
+- **Carousel** and **Slider** block styles for the Group block (`assets/js/theme.js`, loaded only on pages that use them): a scrolling, snap-aligned row with previous/next arrows, dots and arrow-key support; it still scrolls without JavaScript. Add the class `has-autoplay` to auto-advance (paused on hover/focus and for reduced motion).
+- **Testimonials slider** pattern (quotes one at a time).
+- **Chip** paragraph style: a small pill label above a heading.
+- **Bordered** Accordion block style.
+- Fluent Forms: consistent field height and padding, left-aligned labels, and an optional full-width submit button (add the class `is-full-width-submit` to the form block).
+
+### Changed
+- Patterns and templates use the WordPress 7 block supports: heading, paragraph and post-title alignment is saved as `style.typography.textAlign` (the old `textAlign` / paragraph `align` attributes are ignored or now mean block alignment), and button width as `style.dimensions.width`.
+- The FAQ pattern uses the core Accordion block (Bordered style) instead of Details blocks.
+- Column padding no longer adds to a column's width (`box-sizing: border-box`).
+- A grid holding a single item no longer grows far taller than its content (WP 7 grids' `container-type: inline-size`).
+
 ## [4.3.0] - 2026-11-03
 ### Added
 - SEO integration (`App/Integrations/Seo.php`), designed around Yoast SEO: declares `yoast-seo-breadcrumbs` support and shows breadcrumbs on posts, pages, archives and in the Page header pattern via `[starter_breadcrumbs]`; prints a fallback meta description, front-page canonical and WebSite/Organization JSON-LD only when no SEO plugin is active.
