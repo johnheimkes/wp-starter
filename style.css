@@ -4,7 +4,7 @@ Theme URI: https://github.com/johnheimkes/wp-starter-theme
 Author: John Heimkes
 Author URI: https://johnheimkes.com
 Description: A full-site-editing block theme starter. Templates, template parts, patterns and global styles are all editable in the Site Editor; no page-builder plugin required.
-Version: 4.4.0
+Version: 4.5.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Requires at least: 6.6
@@ -91,6 +91,11 @@ img[src$="/assets/images/placeholder-team.svg"] {
 	max-height: 70px;
 }
 
+/* Placeholder logo: the accent follows the palette so it reads on light and dark */
+.starter-default-logo svg [fill="#00749A"] {
+	fill: var(--wp--preset--color--secondary);
+}
+
 @media (min-width: 992px) {
 	.site-header .wp-block-site-logo .starter-default-logo svg {
 		width: 300px;
@@ -152,6 +157,7 @@ img[src$="/assets/images/placeholder-team.svg"] {
 }
 
 .fluentform .ff-el-form-control {
+	background-color: var(--wp--preset--color--base);
 	border: 1px solid var(--wp--preset--color--neutral);
 	border-radius: 4px;
 	color: var(--wp--preset--color--contrast);

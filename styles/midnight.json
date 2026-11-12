@@ -1,0 +1,72 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Midnight",
+	"slug": "midnight",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Base",
+					"color": "#0b1220"
+				},
+				{
+					"slug": "base-alt",
+					"name": "Base alt",
+					"color": "#111a2e"
+				},
+				{
+					"slug": "neutral",
+					"name": "Neutral",
+					"color": "#22304d"
+				},
+				{
+					"slug": "contrast-alt",
+					"name": "Contrast alt",
+					"color": "#a9b6cf"
+				},
+				{
+					"slug": "contrast",
+					"name": "Contrast",
+					"color": "#e8eefc"
+				},
+				{
+					"slug": "black",
+					"name": "Black",
+					"color": "#000000"
+				},
+				{
+					"slug": "white",
+					"name": "White",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "primary",
+					"name": "Primary",
+					"color": "#5ea8ff"
+				},
+				{
+					"slug": "primary-dark",
+					"name": "Primary (hover)",
+					"color": "#90c3ff"
+				},
+				{
+					"slug": "secondary",
+					"name": "Secondary",
+					"color": "#67e1d0"
+				},
+				{
+					"slug": "secondary-medium",
+					"name": "Secondary medium",
+					"color": "#a3efe4"
+				},
+				{
+					"slug": "secondary-dark",
+					"name": "Secondary dark",
+					"color": "#050912"
+				}
+			]
+		}
+	}
+}

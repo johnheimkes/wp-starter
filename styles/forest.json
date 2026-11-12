@@ -2,32 +2,33 @@
 	"$schema": "https://schemas.wp.org/trunk/theme.json",
 	"version": 3,
 	"title": "Forest",
+	"slug": "forest",
 	"settings": {
 		"color": {
 			"palette": [
 				{
 					"slug": "base",
-					"name": "White",
+					"name": "Base",
 					"color": "#ffffff"
 				},
 				{
 					"slug": "base-alt",
-					"name": "Gray Lighter",
+					"name": "Base alt",
 					"color": "#f6f8f4"
 				},
 				{
 					"slug": "neutral",
-					"name": "Gray Light",
+					"name": "Neutral",
 					"color": "#e6ebe3"
 				},
 				{
 					"slug": "contrast-alt",
-					"name": "Gray Medium",
+					"name": "Contrast alt",
 					"color": "#474342"
 				},
 				{
 					"slug": "contrast",
-					"name": "Gray Dark",
+					"name": "Contrast",
 					"color": "#2d2a29"
 				},
 				{
@@ -36,28 +37,33 @@
 					"color": "#000000"
 				},
 				{
+					"slug": "white",
+					"name": "White",
+					"color": "#ffffff"
+				},
+				{
 					"slug": "primary",
-					"name": "Brand Red",
+					"name": "Primary",
 					"color": "#2e7d32"
 				},
 				{
 					"slug": "primary-dark",
-					"name": "Brand Red Dark",
+					"name": "Primary (hover)",
 					"color": "#1b5e20"
 				},
 				{
 					"slug": "secondary",
-					"name": "Brand Blue",
+					"name": "Secondary",
 					"color": "#33691e"
 				},
 				{
 					"slug": "secondary-medium",
-					"name": "Brand Blue Medium",
+					"name": "Secondary medium",
 					"color": "#254d15"
 				},
 				{
 					"slug": "secondary-dark",
-					"name": "Brand Blue Dark",
+					"name": "Secondary dark",
 					"color": "#1c2b22"
 				}
 			]

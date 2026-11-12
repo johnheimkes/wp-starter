@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [4.5.0] - 2026-11-12
+### Added
+- Colour presets under **Styles**: **Light** (the previous default), **Midnight**, **Sand** and **Mono**, alongside the updated Ocean and Forest.
+- A fixed `white` palette colour for text and buttons on dark bands, so patterns stay readable whichever preset is active.
+- `screenshot.png` (1200 × 900) showing the home page in the default Dark scheme.
+
+### Changed
+- The default palette is now **Dark**. Every preset was checked for WCAG AA contrast on body text, links and buttons.
+- Hero, page header, CTA, footer, the single-post header and the Dark section / White button styles use `white` and `secondary-dark` instead of `base`, which is now the page background in any scheme.
+- The mobile navigation overlay uses `base-alt` / `contrast`, and Fluent Forms fields use the page background.
+- The placeholder logo follows the text colour, with its accent taken from the palette's `secondary` colour.
+
 ## [4.4.0] - 2026-11-12
 ### Added
 - **Carousel** and **Slider** block styles for the Group block (`assets/js/theme.js`, loaded only on pages that use them): a scrolling, snap-aligned row with previous/next arrows, dots and arrow-key support; it still scrolls without JavaScript. Add the class `has-autoplay` to auto-advance (paused on hover/focus and for reduced motion).

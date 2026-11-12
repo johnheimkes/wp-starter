@@ -15,9 +15,9 @@
 [starter_breadcrumbs]
 <!-- /wp:shortcode -->
 
-<!-- wp:post-title {"level":1,"textColor":"base","style":{"typography":{"textAlign":"center"}}} /-->
+<!-- wp:post-title {"level":1,"textColor":"white","style":{"typography":{"textAlign":"center"}}} /-->
 
-<!-- wp:paragraph {"textColor":"base","fontSize":"large","style":{"typography":{"textAlign":"center"}}} -->
-<p class="has-text-align-center has-base-color has-text-color has-large-font-size"><?php esc_html_e('A short introduction to this page.', 'wp-starter'); ?></p>
+<!-- wp:paragraph {"textColor":"white","fontSize":"large","style":{"typography":{"textAlign":"center"}}} -->
+<p class="has-text-align-center has-white-color has-text-color has-large-font-size"><?php esc_html_e('A short introduction to this page.', 'wp-starter'); ?></p>
 <!-- /wp:paragraph --></div></div>
 <!-- /wp:cover -->

@@ -1,0 +1,72 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Mono",
+	"slug": "mono",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Base",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "base-alt",
+					"name": "Base alt",
+					"color": "#f4f4f4"
+				},
+				{
+					"slug": "neutral",
+					"name": "Neutral",
+					"color": "#e2e2e2"
+				},
+				{
+					"slug": "contrast-alt",
+					"name": "Contrast alt",
+					"color": "#4a4a4a"
+				},
+				{
+					"slug": "contrast",
+					"name": "Contrast",
+					"color": "#111111"
+				},
+				{
+					"slug": "black",
+					"name": "Black",
+					"color": "#000000"
+				},
+				{
+					"slug": "white",
+					"name": "White",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "primary",
+					"name": "Primary",
+					"color": "#111111"
+				},
+				{
+					"slug": "primary-dark",
+					"name": "Primary (hover)",
+					"color": "#3a3a3a"
+				},
+				{
+					"slug": "secondary",
+					"name": "Secondary",
+					"color": "#111111"
+				},
+				{
+					"slug": "secondary-medium",
+					"name": "Secondary medium",
+					"color": "#555555"
+				},
+				{
+					"slug": "secondary-dark",
+					"name": "Secondary dark",
+					"color": "#111111"
+				}
+			]
+		}
+	}
+}

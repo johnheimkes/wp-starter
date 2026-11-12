@@ -11,28 +11,28 @@
 			"palette": [
 				{
 					"slug": "base",
-					"name": "White",
-					"color": "#ffffff"
+					"name": "Base",
+					"color": "#121417"
 				},
 				{
 					"slug": "base-alt",
-					"name": "Gray Lighter",
-					"color": "#f8f9fa"
+					"name": "Base alt",
+					"color": "#1b1e24"
 				},
 				{
 					"slug": "neutral",
-					"name": "Gray Light",
-					"color": "#eaecef"
+					"name": "Neutral",
+					"color": "#2c313a"
 				},
 				{
 					"slug": "contrast-alt",
-					"name": "Gray Medium",
-					"color": "#474342"
+					"name": "Contrast alt",
+					"color": "#aeb5c1"
 				},
 				{
 					"slug": "contrast",
-					"name": "Gray Dark",
-					"color": "#2d2a29"
+					"name": "Contrast",
+					"color": "#eef0f4"
 				},
 				{
 					"slug": "black",
@@ -40,29 +40,34 @@
 					"color": "#000000"
 				},
 				{
+					"slug": "white",
+					"name": "White",
+					"color": "#ffffff"
+				},
+				{
 					"slug": "primary",
-					"name": "Brand Red",
-					"color": "#c30b24"
+					"name": "Primary",
+					"color": "#ff7a6b"
 				},
 				{
 					"slug": "primary-dark",
-					"name": "Brand Red Dark",
-					"color": "#9a0820"
+					"name": "Primary (hover)",
+					"color": "#ffa094"
 				},
 				{
 					"slug": "secondary",
-					"name": "Brand Blue",
-					"color": "#00669e"
+					"name": "Secondary",
+					"color": "#7cc7ff"
 				},
 				{
 					"slug": "secondary-medium",
-					"name": "Brand Blue Medium",
-					"color": "#00456b"
+					"name": "Secondary medium",
+					"color": "#b0dcff"
 				},
 				{
 					"slug": "secondary-dark",
-					"name": "Brand Blue Dark",
-					"color": "#212b36"
+					"name": "Secondary dark",
+					"color": "#0a0b0d"
 				}
 			]
 		},
