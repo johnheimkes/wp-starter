@@ -12,7 +12,7 @@
 				blockEditor.useBlockProps(),
 				el(
 					'span',
-					{ className: 'starter-color-scheme-toggle', title: i18n.__( 'Switch to light mode', 'wp-starter' ) },
+					{ className: 'starter-color-scheme-toggle', title: i18n.__( 'Switch to light mode', 'wp-starter-theme' ) },
 					el(
 						'svg',
 						{ className: 'starter-color-scheme-toggle__sun', width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', 'aria-hidden': true },

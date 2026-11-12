@@ -35,7 +35,7 @@ class I18n implements WordPressHooks
     public function loadThemeTextdomain(): void
     {
         load_theme_textdomain(
-            'wp-starter',
+            'wp-starter-theme',
             STARTER_THEME_DIR . '/languages'
         );
     }

@@ -80,7 +80,7 @@ class Carousel implements WordPressHooks
 
         wp_enqueue_script_module(self::MODULE);
 
-        $label = __('Carousel', 'wp-starter');
+        $label = __('Carousel', 'wp-starter-theme');
         $root  = new WP_HTML_Tag_Processor($open);
 
         if ($root->next_tag()) {
@@ -94,7 +94,7 @@ class Carousel implements WordPressHooks
                 'paused'   => false,
                 'autoplay' => (bool) preg_match('/\bhas-autoplay\b/', $class),
                 /* translators: %d: slide number. */
-                'dotLabel' => __('Go to slide %d', 'wp-starter'),
+                'dotLabel' => __('Go to slide %d', 'wp-starter-theme'),
             ]));
             $root->set_attribute('data-wp-init', 'callbacks.init');
             $root->set_attribute('data-wp-class--is-hydrated', 'context.hydrated');
@@ -121,7 +121,7 @@ class Carousel implements WordPressHooks
 
         $track = sprintf(
             '<div class="starter-carousel__track" tabindex="0" role="region" aria-roledescription="%1$s" aria-label="%2$s" data-wp-on-async--scroll="actions.onScroll" data-wp-on--keydown="actions.onKey">%3$s</div>',
-            esc_attr__('carousel', 'wp-starter'),
+            esc_attr__('carousel', 'wp-starter-theme'),
             esc_attr($label),
             $slides['html']
         );
@@ -133,8 +133,8 @@ class Carousel implements WordPressHooks
 
         return $open
             . $track
-            . $arrow('prev', __('Previous slide', 'wp-starter'))
-            . $arrow('next', __('Next slide', 'wp-starter'))
+            . $arrow('prev', __('Previous slide', 'wp-starter-theme'))
+            . $arrow('next', __('Next slide', 'wp-starter-theme'))
             . $dots
             . $close;
     }
@@ -173,9 +173,9 @@ class Carousel implements WordPressHooks
             ++$index;
             $tags->add_class('starter-carousel__slide');
             $tags->set_attribute('role', 'group');
-            $tags->set_attribute('aria-roledescription', __('slide', 'wp-starter'));
+            $tags->set_attribute('aria-roledescription', __('slide', 'wp-starter-theme'));
             /* translators: 1: slide number, 2: number of slides. */
-            $tags->set_attribute('aria-label', sprintf(__('%1$d of %2$d', 'wp-starter'), $index, $count));
+            $tags->set_attribute('aria-label', sprintf(__('%1$d of %2$d', 'wp-starter-theme'), $index, $count));
         }
 
         return ['html' => $tags->get_updated_html(), 'count' => $count];
