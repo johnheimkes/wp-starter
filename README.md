@@ -51,9 +51,22 @@ wp eval-file tests/e2e/setup.php                         # creates /patterns/
 WP_BASE_URL=https://your-site.local npm run test:e2e
 ```
 
-## Versions
+## Versions and releases
 
 The theme and the plugin are versioned separately. Each has its own `CHANGELOG.md`.
+
+To release one, bump its version (and add its changelog entry), merge, then push a tag:
+
+```
+git tag theme-v5.2.1 && git push origin theme-v5.2.1   # WP Starter Theme
+git tag core-v1.2.0  && git push origin core-v1.2.0    # WP Starter Core
+```
+
+The **Release** workflow checks that the tag matches the version in `style.css` or
+the plugin header. It builds an installable zip with a fresh translation template
+(`languages/*.pot`) and publishes a GitHub release with that version's changelog as
+its notes. Install the zip in any site under **Appearance → Themes → Add New** or
+**Plugins → Add New → Upload**.
 
 ## License
 
