@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [4.6.0] - 2026-11-12
+### Added
+- Automatic dark / light mode: while the default (Dark) colour scheme is active, the site follows the visitor's system setting and uses the Light preset's colours for visitors who prefer light (`App/Theme/ColorScheme.php`). Choosing another preset or customising the palette turns this off.
+- **Colour scheme toggle** block (`blocks/color-scheme-toggle`, no build step) in the header next to the menu: a sun / moon button that switches by hand and remembers the choice. It renders nothing while a preset is active.
+- `color-scheme` is set to match the active colours, so form controls and scrollbars follow light or dark.
+- Filters `starter/auto_color_scheme` and `starter/light_palette`.
+- `.vscode/extensions.json` recommending the EditorConfig extension.
+
+### Changed
+- `.editorconfig` matches the code: tabs by default, spaces for PHP (PSR-12), Markdown, YAML and `composer.json`.
+
 ## [4.5.0] - 2026-11-12
 ### Added
 - Colour presets under **Styles**: **Light** (the previous default), **Midnight**, **Sand** and **Mono**, alongside the updated Ocean and Forest.

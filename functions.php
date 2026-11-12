@@ -20,6 +20,7 @@ use Starter\App\Media;
 use Starter\App\Shortcodes;
 use Starter\App\Theme\Assets;
 use Starter\App\Theme\Branding;
+use Starter\App\Theme\ColorScheme;
 use Starter\App\Theme\I18n;
 use Starter\App\Theme\Setup;
 use Starter\App\Theme\UserCapabilities;
@@ -28,7 +29,7 @@ use Starter\App\Theme\UserCapabilities;
  * Define Theme Version
  * Define Theme directories
  */
-const THEME_VERSION = '4.5.0';
+const THEME_VERSION = '4.6.0';
 define('STARTER_THEME_DIR', trailingslashit(get_template_directory()));
 define('STARTER_THEME_PATH_URL', trailingslashit(get_template_directory_uri()));
 
@@ -58,6 +59,7 @@ spl_autoload_register(function (string $class): void {
     ->add(new Bindings())
     ->add(new BlockStyles())
     ->add(new Branding())
+    ->add(new ColorScheme())
     ->add(new FluentForms())
     ->add(new I18n())
     ->add(new Media())

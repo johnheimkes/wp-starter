@@ -4,7 +4,7 @@ Theme URI: https://github.com/johnheimkes/wp-starter-theme
 Author: John Heimkes
 Author URI: https://johnheimkes.com
 Description: A full-site-editing block theme starter. Templates, template parts, patterns and global styles are all editable in the Site Editor; no page-builder plugin required.
-Version: 4.5.0
+Version: 4.6.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Requires at least: 6.6
@@ -384,4 +384,51 @@ img[src$="/assets/images/placeholder-team.svg"] {
 	padding-inline: 0;
 	max-width: 52rem;
 	text-align: center;
+}
+
+/* Colour scheme toggle (blocks/color-scheme-toggle): shows the icon of the
+   scheme it switches to, a sun while dark and a moon while light. */
+.starter-color-scheme-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+}
+
+.starter-color-scheme-toggle:hover {
+	background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.starter-color-scheme-toggle:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.starter-color-scheme-toggle__moon {
+	display: none;
+}
+
+:root[data-color-scheme="light"] .starter-color-scheme-toggle__sun {
+	display: none;
+}
+
+:root[data-color-scheme="light"] .starter-color-scheme-toggle__moon {
+	display: block;
+}
+
+@media (prefers-color-scheme: light) {
+	:root:not([data-color-scheme="dark"]) .starter-color-scheme-toggle__sun {
+		display: none;
+	}
+
+	:root:not([data-color-scheme="dark"]) .starter-color-scheme-toggle__moon {
+		display: block;
+	}
 }
