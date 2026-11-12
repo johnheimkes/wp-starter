@@ -3,6 +3,7 @@
 # - JSON files parse (theme.json, style variations, block.json)
 # - WordPress Theme Check on themes/wp-starter-theme, run with WP-CLI against a
 #   throwaway WordPress install
+# - WordPress Plugin Check on plugins/wp-starter-core (official action)
 name: Checks
 
 on:
@@ -105,3 +106,14 @@ jobs:
             echo "$new" | while IFS= read -r line; do echo "::error::$line"; done
             exit 1
           fi
+
+  plugin-check:
+    name: Plugin Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: WordPress/plugin-check-action@v1
+        with:
+          build-dir: plugins/wp-starter-core
+          slug: wp-starter-core

@@ -1,11 +1,11 @@
 <?php
 
-namespace Starter\App\Posts;
+namespace StarterCore\Content;
 
 /**
  * Class PostTypes
  *
- * @package Starter\App\Posts
+ * @package StarterCore\Content
  */
 class PostTypes
 {
@@ -16,8 +16,8 @@ class PostTypes
      *
      * PostTypes::registerPostType(
      * 'project',
-     * __( 'Project', 'wp-starter' ),
-     * __( 'Projects', 'wp-starter' ),
+     * __( 'Project', 'wp-starter-core' ),
+     * __( 'Projects', 'wp-starter-core' ),
      * [
      * 'menu_icon'   => 'dashicons-portfolio'
      * ]
@@ -36,25 +36,25 @@ class PostTypes
             'menu_name'          => $plural,
             'name_admin_bar'     => $singular,
             // Translators: 1: post type singular name.
-            'add_new'            => sprintf(__('Add %1$s', 'wp-starter'), $singular),
+            'add_new'            => sprintf(__('Add %1$s', 'wp-starter-core'), $singular),
             // Translators: 1: post type singular name.
-            'add_new_item'       => sprintf(__('Add New %1$s', 'wp-starter'), $singular),
+            'add_new_item'       => sprintf(__('Add New %1$s', 'wp-starter-core'), $singular),
             // Translators: 1: post type singular name.
-            'new_item'           => sprintf(__('New %1$s', 'wp-starter'), $singular),
+            'new_item'           => sprintf(__('New %1$s', 'wp-starter-core'), $singular),
             // Translators: 1: post type singular name.
-            'edit_item'          => sprintf(__('Edit %1$s', 'wp-starter'), $singular),
+            'edit_item'          => sprintf(__('Edit %1$s', 'wp-starter-core'), $singular),
             // Translators: 1: post type plural name.
-            'view_item'          => sprintf(__('View %1$s', 'wp-starter'), $plural),
+            'view_item'          => sprintf(__('View %1$s', 'wp-starter-core'), $plural),
             // Translators: 1: post type plural name.
-            'all_items'          => sprintf(__('All %1$s', 'wp-starter'), $plural),
+            'all_items'          => sprintf(__('All %1$s', 'wp-starter-core'), $plural),
             // Translators: 1: post type plural name.
-            'search_items'       => sprintf(__('search %1$s', 'wp-starter'), $plural),
+            'search_items'       => sprintf(__('search %1$s', 'wp-starter-core'), $plural),
             // Translators: 1: post type plural name.
-            'parent_item_colon'  => sprintf(__('Parent %1$s:', 'wp-starter'), $plural),
+            'parent_item_colon'  => sprintf(__('Parent %1$s:', 'wp-starter-core'), $plural),
             // Translators: 1: post type plural name.
-            'not_found'          => sprintf(__('No %1$s found.', 'wp-starter'), $plural),
+            'not_found'          => sprintf(__('No %1$s found.', 'wp-starter-core'), $plural),
             // Translators: 1: post type plural name.
-            'not_found_in_trash' => sprintf(__('No %1$s found in Trash.', 'wp-starter'), $plural),
+            'not_found_in_trash' => sprintf(__('No %1$s found in Trash.', 'wp-starter-core'), $plural),
         ];
 
         $defaults = [

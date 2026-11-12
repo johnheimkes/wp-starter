@@ -1,31 +1,30 @@
 <?php
 
-namespace Starter\App\Integrations;
+namespace StarterCore\Integrations;
 
-use Starter\App\Interfaces\WordPressHooks;
+use StarterCore\Core\WordPressHooks;
 
 /**
  * Class Seo
  *
- * The theme is built to be used with an SEO plugin (Yoast SEO, free or
+ * Sites are built to be used with an SEO plugin (Yoast SEO, free or
  * premium, is the reference). Titles, meta descriptions, canonical URLs,
- * Open Graph/Twitter tags, schema and XML sitemaps belong to the plugin, so
- * the theme never outputs any of them while one is active.
+ * Open Graph/Twitter tags, schema and XML sitemaps belong to that plugin, so
+ * nothing here outputs any of them while one is active.
  *
- * What the theme adds:
+ * What this adds:
  *
- * - Breadcrumbs: declares `yoast-seo-breadcrumbs` support (which turns on
- *   Yoast's breadcrumbs) and provides a `[starter_breadcrumbs]` shortcode used
- *   in the single, page, archive templates and the Page header pattern. It
- *   prints Yoast's (or Rank Math's) breadcrumb trail and nothing when no
- *   plugin is active.
+ * - Breadcrumbs: the theme uses the core Breadcrumbs block. When Yoast SEO or
+ *   Rank Math is active, the block shows that plugin's trail instead, so the
+ *   breadcrumbs match the plugin's schema and settings. `yoast-seo-breadcrumbs`
+ *   support is declared, which turns Yoast's breadcrumbs on.
  *
  * - A minimal fallback for sites without an SEO plugin: a meta description,
  *   a canonical URL for the blog front page, and WebSite + Organization
  *   JSON-LD. It switches off automatically when any supported SEO plugin is
  *   active, so there is never duplicate output.
  *
- * @package Starter\App\Integrations
+ * @package StarterCore\Integrations
  */
 class Seo implements WordPressHooks
 {
@@ -35,7 +34,7 @@ class Seo implements WordPressHooks
     public function addHooks()
     {
         add_action('after_setup_theme', [$this, 'addSupports']);
-        add_action('init', [$this, 'registerShortcode']);
+        add_filter('render_block_core/breadcrumbs', [$this, 'breadcrumbs'], 10, 2);
         add_action('wp', [$this, 'maybeAddFallback']);
     }
 
@@ -66,24 +65,17 @@ class Seo implements WordPressHooks
     }
 
     /**
-     * Register the breadcrumbs shortcode.
-     */
-    public function registerShortcode(): void
-    {
-        add_shortcode('starter_breadcrumbs', [$this, 'breadcrumbs']);
-    }
-
-    /**
-     * Breadcrumb trail from the active SEO plugin.
+     * Show the SEO plugin's breadcrumb trail in the core Breadcrumbs block.
+     *
+     * Without Yoast SEO or Rank Math the core block renders as it is.
+     *
+     * @param string $content Rendered core/breadcrumbs block.
+     * @param array  $block   Parsed block.
      *
      * @return string
      */
-    public function breadcrumbs(): string
+    public function breadcrumbs(string $content, array $block): string
     {
-        if (is_front_page()) {
-            return '';
-        }
-
         $trail = '';
 
         if (function_exists('yoast_breadcrumb')) {
@@ -92,15 +84,27 @@ class Seo implements WordPressHooks
             $trail = (string) rank_math_get_breadcrumbs();
         }
 
-        $trail = (string) apply_filters('starter/breadcrumbs', $trail);
+        $trail = (string) apply_filters('starter/breadcrumbs', $trail, $block);
 
         if ('' === trim(wp_strip_all_tags($trail))) {
-            return '';
+            return $content;
+        }
+
+        // Keep the block's wrapper (classes, colours, spacing) around the trail.
+        $class = 'wp-block-breadcrumbs';
+        $style = '';
+        $tags  = new \WP_HTML_Tag_Processor($content);
+
+        if ($tags->next_tag()) {
+            $class = (string) $tags->get_attribute('class') ?: $class;
+            $style = (string) $tags->get_attribute('style');
         }
 
         return sprintf(
-            '<nav class="starter-breadcrumbs" aria-label="%1$s">%2$s</nav>',
-            esc_attr__('Breadcrumb', 'wp-starter'),
+            '<nav class="%1$s"%2$s aria-label="%3$s">%4$s</nav>',
+            esc_attr($class . ' starter-breadcrumbs'),
+            $style ? ' style="' . esc_attr($style) . '"' : '',
+            esc_attr__('Breadcrumbs', 'wp-starter-core'),
             $trail
         );
     }

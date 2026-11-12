@@ -18,11 +18,11 @@ class Media implements WordPressHooks
 
     /**
      * Add class hooks.
+     *
+     * SVG uploads moved to the companion plugin (wp-starter-core).
      */
     public function addHooks()
     {
-        add_filter('upload_mimes', [$this, 'mimeTypes']);
-        add_filter('wp_check_filetype_and_ext', [$this, 'checkFiletype'], 10, 4);
     }
 
     /**
@@ -58,40 +58,5 @@ class Media implements WordPressHooks
 
         // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Not a remote URL, but a local file.
         return file_get_contents($path);
-    }
-
-    /**
-     * Allow uploading of SVG file types within the WP Media Uploader.
-     *
-     * @param $data
-     * @param $file
-     * @param $filename
-     * @param $mimes
-     *
-     * @return array
-     */
-    public function checkFiletype($data, $file, $filename, $mimes)
-    {
-        $filetype = wp_check_filetype($filename, $mimes);
-
-        return [
-            'ext'             => $filetype['ext'],
-            'type'            => $filetype['type'],
-            'proper_filename' => $data['proper_filename']
-        ];
-    }
-
-    /**
-     * Adds SVGs to array of allowed mime types and file extensions
-     *
-     * @param $mimes
-     *
-     * @return mixed
-     */
-    public function mimeTypes($mimes)
-    {
-        $mimes['svg'] = 'image/svg+xml';
-
-        return $mimes;
     }
 }

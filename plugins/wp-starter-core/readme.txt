@@ -1,0 +1,31 @@
+=== WordPress Starter Core ===
+Contributors: johnheimkes
+Tags: starter, block theme, companion
+Requires at least: 7.0
+Tested up to: 7.1
+Requires PHP: 8.0
+Stable tag: 1.0.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Companion plugin for the WordPress Starter theme.
+
+== Description ==
+
+Site features that belong to the site rather than its design, so they keep
+working if the theme changes:
+
+* Post type and taxonomy helpers (`StarterCore\Content\PostTypes`, `StarterCore\Content\Taxonomies`).
+* `[button]` and `[tooltip]` shortcodes.
+* SVG uploads for users who can post unfiltered HTML.
+* SEO: Yoast SEO / Rank Math breadcrumbs in the core Breadcrumbs block, and a
+  meta description, canonical and JSON-LD fallback when no SEO plugin is active.
+* Settings → Site scripts: tracking or verification code for the head, body
+  and footer.
+* Editors (and Yoast SEO managers) can edit menus and site appearance; the
+  front-end admin bar is shown to administrators only.
+
+== Changelog ==
+
+= 1.0.0 =
+* First release: features moved out of the WordPress Starter theme 4.7.0.

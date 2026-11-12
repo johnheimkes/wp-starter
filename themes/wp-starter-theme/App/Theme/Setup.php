@@ -19,7 +19,6 @@ class Setup implements WordPressHooks
     public function addHooks()
     {
         add_action('after_setup_theme', [$this, 'addSupports']);
-        add_action('after_setup_theme', [$this, 'adminBarCheck']);
         add_action('init', [$this, 'registerPatternCategories']);
     }
 
@@ -40,15 +39,6 @@ class Setup implements WordPressHooks
         ]);
     }
 
-    /**
-     * Hide admin bar from all non-admins.
-     */
-    public function adminBarCheck(): void
-    {
-        if (! current_user_can('administrator') && ! is_admin()) {
-            show_admin_bar(false);
-        }
-    }
 
     /**
      * Register a pattern category so the theme's patterns are grouped

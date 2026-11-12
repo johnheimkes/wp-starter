@@ -1,8 +1,8 @@
 <?php
 
-namespace Starter\App\Admin;
+namespace StarterCore\Admin;
 
-use Starter\App\Interfaces\WordPressHooks;
+use StarterCore\Core\WordPressHooks;
 
 /**
  * Class SiteScripts
@@ -13,7 +13,7 @@ use Starter\App\Interfaces\WordPressHooks;
  *
  * Only users with the `unfiltered_html` capability can save raw markup.
  *
- * @package Starter\App\Admin
+ * @package StarterCore\Admin
  */
 class SiteScripts implements WordPressHooks
 {
@@ -47,9 +47,9 @@ class SiteScripts implements WordPressHooks
     protected function locations(): array
     {
         return [
-            'head_scripts'   => __('Head', 'wp-starter'),
-            'body_scripts'   => __('After opening <body>', 'wp-starter'),
-            'footer_scripts' => __('Before closing </body>', 'wp-starter'),
+            'head_scripts'   => __('Head', 'wp-starter-core'),
+            'body_scripts'   => __('After opening <body>', 'wp-starter-core'),
+            'footer_scripts' => __('Before closing </body>', 'wp-starter-core'),
         ];
     }
 
@@ -59,8 +59,8 @@ class SiteScripts implements WordPressHooks
     public function addPage(): void
     {
         add_options_page(
-            __('Site Scripts', 'wp-starter'),
-            __('Site Scripts', 'wp-starter'),
+            __('Site Scripts', 'wp-starter-core'),
+            __('Site Scripts', 'wp-starter-core'),
             'manage_options',
             self::PAGE,
             [$this, 'renderPage']
@@ -83,7 +83,7 @@ class SiteScripts implements WordPressHooks
             'starter_site_scripts_section',
             '',
             function () {
-                echo '<p>' . esc_html__('Code entered here is output on every page of the site exactly as written. Include the surrounding <script> tags.', 'wp-starter') . '</p>';
+                echo '<p>' . esc_html__('Code entered here is output on every page of the site exactly as written. Include the surrounding <script> tags.', 'wp-starter-core') . '</p>';
             },
             self::PAGE
         );

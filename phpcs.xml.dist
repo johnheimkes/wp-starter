@@ -62,11 +62,12 @@
   <rule ref="WordPress.WP.DeprecatedParameterValues"/>
 
   <!-- Config for the "deprecated" sniffs. The minimum supported WordPress version. This should match what's listed in style.css. Ref: https://github.com/WordPress/WordPress-Coding-Standards/wiki/Customizable-sniff-properties#minimum-wp-version-to-check-for-usage-of-deprecated-functions-classes-and-function-parameters -->
-  <config name="minimum_supported_wp_version" value="6.6"/>
+  <config name="minimum_supported_wp_version" value="7.0"/>
 
-  <!-- Ignore side effects in functions.php -->
+  <!-- Ignore side effects in the theme's functions.php and the plugin's main file -->
   <rule ref="PSR1.Files.SideEffects.FoundWithSymbols">
     <exclude-pattern>*/functions.php</exclude-pattern>
+    <exclude-pattern>*/plugins/wp-starter-core/wp-starter-core.php</exclude-pattern>
   </rule>
 
   <!-- Patterns and block templates are PHP-wrapped HTML: a header docblock,
