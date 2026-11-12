@@ -10,10 +10,11 @@
  * The tests create a few users and change options, restoring the options
  * afterwards. Use a test or development site, never a live one.
  *
+ * No strict_types declaration here: WP-CLI evaluates this file as code, where
+ * one isn't allowed. The test files themselves declare it.
+ *
  * @package Starter
  */
-
-declare(strict_types=1);
 
 $root = dirname(__DIR__, 2);
 
