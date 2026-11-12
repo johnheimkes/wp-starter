@@ -211,9 +211,13 @@ img[src$="/assets/images/placeholder-team.svg"] {
 	width: fit-content;
 }
 
-.is-style-chip.has-text-align-center,
-.has-text-align-center > .is-style-chip {
-	margin-inline: auto;
+/* Constrained layouts centre narrow children; keep the chip on the text edge. */
+.is-layout-constrained > .is-style-chip:not(.has-text-align-center):not(.has-text-align-right) {
+	margin-left: max(0px, calc((100% - var(--wp--style--global--content-size)) / 2)) !important;
+}
+
+.is-layout-constrained > .is-style-chip.has-text-align-right {
+	margin-right: max(0px, calc((100% - var(--wp--style--global--content-size)) / 2)) !important;
 }
 
 /* Accordion: "Bordered" block style ----------------------------------------- */
