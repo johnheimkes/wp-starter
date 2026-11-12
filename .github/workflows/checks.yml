@@ -1,7 +1,8 @@
 # Runs on every pull request and on pushes to main:
-# - PHP coding standards (phpcs.xml.dist: PSR-12, WordPress i18n, PHP 8.0+ compatibility)
+# - PHP coding standards for the theme and plugin (phpcs.xml.dist)
 # - JSON files parse (theme.json, style variations, block.json)
-# - WordPress Theme Check plugin, run with WP-CLI against a throwaway WordPress install
+# - WordPress Theme Check on themes/wp-starter-theme, run with WP-CLI against a
+#   throwaway WordPress install
 name: Checks
 
 on:
@@ -57,7 +58,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          path: wp-starter-theme
+          path: repo
 
       - uses: shivammathur/setup-php@v2
         with:
@@ -79,7 +80,7 @@ jobs:
 
       - name: Install the theme and Theme Check
         run: |
-          ln -s "$GITHUB_WORKSPACE/wp-starter-theme" "$WP_PATH/wp-content/themes/wp-starter-theme"
+          ln -s "$GITHUB_WORKSPACE/repo/themes/wp-starter-theme" "$WP_PATH/wp-content/themes/wp-starter-theme"
           wp theme activate wp-starter-theme --path="$WP_PATH"
           wp plugin install theme-check --activate --path="$WP_PATH"
 
@@ -99,7 +100,7 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           cat theme-check.txt
-          new=$(grep '^REQUIRED' theme-check.txt | grep -v -F -f wp-starter-theme/.github/theme-check-allowed.txt || true)
+          new=$(grep '^REQUIRED' theme-check.txt | grep -v -F -f repo/.github/theme-check-allowed.txt || true)
           if [ -n "$new" ]; then
             echo "$new" | while IFS= read -r line; do echo "::error::$line"; done
             exit 1

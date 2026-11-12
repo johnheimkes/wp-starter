@@ -1,3 +1,2 @@
 plugin-territory functionality
 Could not find the file readme.txt
-phpcs.xml.dist XML file found

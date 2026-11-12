@@ -1,0 +1,170 @@
+# WordPress Starter Theme
+
+A full-site-editing **block theme** starter for WordPress. Everything visual (templates, header, footer, colours, typography, buttons) is editable in **Appearance → Editor**, and page layouts are built from block patterns. No page-builder plugin and no build step required.
+
+Requires WordPress 6.6+ and PHP 8.0+.
+
+> Looking for the classic, ACF-powered version? It's tagged [`v1`](https://github.com/johnheimkes/wp-starter-theme/tree/v1).
+
+## Getting started
+
+1. Copy or clone the theme into `wp-content/themes/` and activate it. The homepage immediately shows a business layout (hero, services, about, testimonials, latest news, call to action).
+2. Open **Appearance → Editor** to set the logo, menus and fonts, and pick a colour palette under **Styles**. The default is **Dark**, and it switches to light automatically for visitors whose device prefers light (a sun / moon button in the header lets them switch by hand). Picking one of the presets (Light, Midnight, Sand, Mono, Ocean, Forest) fixes the site to that scheme.
+3. Edit the homepage in **Editor → Templates → Front Page**.
+4. For other pages, create a page and pick a starter layout when prompted (**About**, **Services**, **Contact** or **Landing**), then set the template to **Page Builder (full width, no title)** for edge-to-edge sections. Individual sections are in the inserter under the **Starter Theme** pattern category.
+
+> The homepage is a theme template, so it is edited in the Site Editor rather than as a page. WordPress uses it even if you set a static front page under Settings → Reading. To build the homepage as a regular page instead, edit the Front Page template and replace its sections with a **Content** block.
+
+## Structure
+
+```
+theme.json          Global settings & styles: palette, fonts, sizes, spacing, layout, buttons
+style.css           Theme header + the few rules theme.json can't express
+functions.php       PSR-4 autoloader + hook registration
+templates/          front-page, index, home, single, page, page-builder, archive, search, 404
+parts/              header, footer
+patterns/           Sections and starter pages (see below)
+styles/             Colour presets (Light, Midnight, Sand, Mono, Ocean, Forest) and block styles (button "White", group "Dark section")
+blocks/             Colour scheme toggle block (plain JS, no build step)
+assets/js/          Carousel / slider script (loaded only where those styles are used)
+App/                PHP classes (Starter\App namespace)
+assets/images/      Default logo, favicon and placeholder illustration
+assets/fonts/       Self-hosted Montserrat and Lato (WOFF2)
+```
+
+## Patterns
+
+**Sections** (inserter → Patterns → Starter Theme):
+
+| Pattern | What it is |
+|---|---|
+| Homepage hero | Large intro with headline, text and two buttons |
+| Hero | Full-width banner with page title, headline and button (image or video background) |
+| Page header | Compact banner with the page title, for inner pages |
+| Services grid | Six service cards in a responsive grid |
+| Image and text / (image right) | About-style image beside heading, text and button |
+| Content area | Headline, description and body text |
+| Content columns | Headline and button above up to four columns |
+| Testimonials | Three customer quotes |
+| Testimonials slider | Customer quotes one at a time, with arrows and dots |
+| FAQ accordion | Collapsible questions and answers (core Accordion, Bordered style) |
+| Latest posts | The three newest blog posts |
+| Call to action | Coloured banner with headline and two buttons |
+| Image | A single wide image |
+| Contact | Contact details beside the contact form (needs Fluent Forms) |
+
+**Starter pages** (offered when creating a page): Home, About, Services, Landing, and Contact (needs Fluent Forms).
+
+## Block styles
+
+| Block | Style | What it does |
+|---|---|---|
+| Paragraph / Heading / Post Title | Eyebrow | Small uppercase label |
+| Paragraph | Chip | Small pill label, e.g. "New" above a heading |
+| Group | Carousel | Children become a scrolling row (3 per view, 2 on tablets, 1 on phones) with arrows and dots |
+| Group | Slider | Children shown one at a time (e.g. quotes); add the class `has-autoplay` to auto-advance |
+| Group | Dark section | Dark background, light text |
+| Accordion | Bordered | Bordered rows |
+| Button | White | White button for dark backgrounds |
+
+The carousel works without JavaScript (it scrolls), respects reduced motion and supports the arrow keys.
+
+## Where the old ACF features went
+
+| Classic (v1, ACF)                  | Block theme (v4)                                                    |
+|-----------------------------------|---------------------------------------------------------------------|
+| Page Builder template + modules   | **Page Builder** template + patterns                                |
+| Hero module (image/MP4/S3 video)  | **Hero** pattern (Cover block; image, uploaded video or video URL)  |
+| Content Area module               | **Content area** pattern                                            |
+| Content Columns module            | **Content columns** pattern (Columns block, up to 4+ columns)       |
+| Image module                      | **Image** pattern                                                   |
+| Options → Branding: header logo   | Site Logo block (until one is set: the mark in `assets/images/main-logo.svg` beside the site title) |
+| Options → Branding: favicon       | Settings → General → Site Icon (falls back to `assets/images/favicon.svg`) |
+| Options → Footer                  | Footer template part: text, Social Icons and Navigation blocks      |
+| Footer copyright option           | `wp-starter/copyright` block binding (current year, auto-updating)  |
+| Options → Additional Scripts      | **Settings → Site Scripts**                                         |
+| `.btn--white`                     | Button block style **White**                                        |
+| Primary / Footer menu locations   | Navigation blocks in the header and footer parts                    |
+
+The `[button]` / `[tooltip]` shortcodes, SVG uploads and the editor role capabilities are all still included. The FAQ and Testimonial post types were replaced by the FAQ accordion and Testimonials patterns in 4.2.0; `App/Posts/PostTypes.php` and `App/Posts/Taxonomies.php` remain as helpers for registering your own.
+
+## Forms (Fluent Forms)
+
+The theme integrates with the free [Fluent Forms](https://wordpress.org/plugins/fluentform/) plugin, which replaces Gravity Forms. Nothing loads unless the plugin is active. When it is:
+
+- Submit buttons use the theme's button styles from `theme.json` (Fluent Forms' own button colours are turned off), and fields pick up the theme font and colours.
+- A **Contact** pattern (Starter Theme category) places contact details beside the contact form. It uses the oldest published form, which is the "Contact Form Demo" Fluent Forms creates on activation. To use a different form:
+
+```php
+add_filter('starter/contact_form_id', fn () => 3);
+```
+
+Add a form anywhere else with the **Fluent Forms** block. For a full-width submit button, add the class `is-full-width-submit` to the block (Advanced → Additional CSS class).
+
+## Fonts
+
+Montserrat (variable, normal and italic) and Lato (400, 700) are self-hosted in `assets/fonts` and declared in `theme.json`, so no request goes to Google and the theme is GDPR-friendly out of the box. Each font is split into Latin and Latin Extended files, and browsers only download what a page uses. The main Montserrat file is preloaded. See `assets/fonts/README.md` for details and licensing (SIL OFL 1.1).
+
+## SEO
+
+The theme is built to be used with **[Yoast SEO](https://wordpress.org/plugins/wordpress-seo/)** (the free version is enough). Yoast handles titles, meta descriptions, canonical URLs, Open Graph/Twitter cards, schema and XML sitemaps; the theme stays out of its way and never outputs any of these while an SEO plugin is active.
+
+What the theme contributes:
+
+- **Clean, crawlable markup:** one H1 per page, logical heading order, semantic `header`/`main`/`footer`/`nav` landmarks with distinct menu labels ("Primary", "Footer"), real links on every pattern button, and `<time>` elements for dates.
+- **Performance:** self-hosted, preloaded fonts; no jQuery or third-party requests; WordPress only loads CSS for blocks a page uses; the placeholder image reserves its space to avoid layout shift.
+- **Breadcrumbs:** the theme declares `yoast-seo-breadcrumbs` support, which switches on Yoast's breadcrumbs. They appear above the content on posts, pages and archives, and in the Page header pattern. Yoast also adds matching `BreadcrumbList` schema. Rank Math breadcrumbs work too. With no SEO plugin, nothing is shown.
+- **Fallback without a plugin:** if no SEO plugin is active (Yoast, Rank Math, SEOPress, AIOSEO, The SEO Framework or Slim SEO), the theme prints a basic meta description (excerpt, tagline or term description), a canonical URL for the front page, and WebSite + Organization JSON-LD on the homepage. It turns itself off as soon as a plugin is activated.
+
+Recommended Yoast setup after activating:
+
+1. Run the **First-time configuration**: choose Organization, set the name and logo (used in search results and schema), and add social profiles.
+2. Under **Settings → Site representation**, check the organization logo. A square PNG of at least 112×112 px works best.
+3. Write an SEO title and meta description for the homepage. The homepage is the theme's Front Page template, so set these under **Settings → Pages → Homepage** (when it shows latest posts) or on the page assigned under **Settings → Reading**.
+4. Give every image an alt text, and add a featured image to posts (it becomes the social share image).
+
+## Copyright line
+
+The footer copyright paragraph is bound to a theme source. To change the text after the year, edit the paragraph in the Code editor:
+
+```html
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"wp-starter/copyright","args":{"text":"Acme Inc. All rights reserved."}}}}} -->
+<p></p>
+<!-- /wp:paragraph -->
+```
+
+## Checks and coding standards
+
+Every pull request runs **Checks** on GitHub (`.github/workflows/checks.yml`):
+
+- **PHP coding standards:** PSR-12, WordPress i18n and PHP 8.0+ compatibility (`phpcs.xml.dist`).
+- **JSON:** `theme.json`, the style variations and `block.json` must parse.
+- **Theme Check:** the official plugin.
+  - The theme deliberately does a few things WordPress.org's directory doesn't allow, such as post types, shortcodes and its own block. Those results are listed in `.github/theme-check-allowed.txt`.
+  - Anything else marked REQUIRED fails the check. The full report is in each run's summary.
+
+Dependabot keeps the Actions and Composer tools up to date (`.github/dependabot.yml`).
+
+To run the PHP checks locally:
+
+```
+composer install
+composer lint      # report
+composer format    # fix what can be fixed automatically
+```
+
+## Resources
+
+1. [Theme handbook: block themes](https://developer.wordpress.org/themes/block-themes/)
+2. [theme.json reference](https://developer.wordpress.org/themes/global-settings-and-styles/)
+3. [Block patterns](https://developer.wordpress.org/themes/features/block-patterns/)
+4. [Block Bindings API](https://developer.wordpress.org/block-editor/reference-guides/block-api/block-bindings/)
+5. [PSR-12 PHP Coding Style Guide](https://www.php-fig.org/psr/psr-12/)
+
+## Copyright and License
+
+The following resources are included or used in part within the theme package.
+
+* [Underscores](https://underscores.me/) by Automattic, Inc. - Licensed under the [GPL, version 2 or later](http://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
+
+All other resources and theme elements are licensed under the [GNU GPL](http://www.gnu.org/licenses/old-licenses/gpl-2.0.html), version 2 or later.
