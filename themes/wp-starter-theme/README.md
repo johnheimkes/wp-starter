@@ -159,6 +159,7 @@ Every pull request runs **Checks** on GitHub (`.github/workflows/checks.yml` at 
   - The theme deliberately does two things WordPress.org's directory doesn't allow: it registers its own block (the colour scheme toggle) and has no `readme.txt`. Those results are listed in `.github/theme-check-allowed.txt`.
   - Anything else marked REQUIRED fails the check. The full report is in each run's summary.
 - **Plugin Check:** the official action, on `plugins/wp-starter-core`.
+- **Browser tests and accessibility:** Playwright tests (`tests/e2e`) against a fresh WordPress with the theme and plugin active. They check that pages load cleanly, the mobile menu, colour scheme toggle and slider work, and that an axe scan finds no serious WCAG 2.2 AA problems.
 
 Dependabot keeps the Actions and Composer tools up to date (`.github/dependabot.yml`).
 

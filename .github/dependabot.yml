@@ -1,5 +1,6 @@
-# Keeps the GitHub Actions in .github/workflows and the Composer dev tools
-# (PHP_CodeSniffer and coding standards) up to date, one grouped PR a month each.
+# Keeps the GitHub Actions in .github/workflows, the Composer dev tools
+# (PHP_CodeSniffer and coding standards) and the npm test tools (Playwright,
+# axe) up to date, one grouped PR a month each.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -16,4 +17,12 @@ updates:
       interval: monthly
     groups:
       dev-tools:
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      test-tools:
         patterns: ["*"]

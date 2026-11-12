@@ -1,0 +1,12 @@
+{
+	"name": "wp-starter",
+	"private": true,
+	"description": "Browser tests for the WordPress starter theme and plugin.",
+	"scripts": {
+		"test:e2e": "playwright test --config tests/e2e/playwright.config.js"
+	},
+	"devDependencies": {
+		"@axe-core/playwright": "^4.10.0",
+		"@playwright/test": "^1.56.0"
+	}
+}

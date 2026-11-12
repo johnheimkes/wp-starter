@@ -1,0 +1,100 @@
+/**
+ * Smoke tests and an accessibility scan of the theme's front end.
+ * Pages: the home page, /patterns/ (every section pattern, made by setup.php)
+ * and WordPress's sample page.
+ */
+const { test, expect } = require( '@playwright/test' );
+const AxeBuilder = require( '@axe-core/playwright' ).default;
+
+const PAGES = [ '/', '/patterns/', '/sample-page/' ];
+
+/** Fail the test on any uncaught error or console error. */
+function watchErrors( page ) {
+	const errors = [];
+	page.on( 'pageerror', ( error ) => errors.push( error.message ) );
+	page.on( 'console', ( message ) => {
+		if ( message.type() === 'error' ) {
+			errors.push( message.text() );
+		}
+	} );
+	return errors;
+}
+
+for ( const path of PAGES ) {
+	test( `${ path } loads with a skip link and no errors`, async ( { page } ) => {
+		const errors = watchErrors( page );
+		const response = await page.goto( path );
+
+		expect( response.status() ).toBe( 200 );
+		await expect( page.locator( '.skip-link' ) ).toHaveAttribute( 'href', /#/ );
+		await expect( page.locator( 'main' ) ).toHaveCount( 1 );
+		await expect( page.locator( '.site-header' ) ).toBeVisible();
+		expect( errors ).toEqual( [] );
+	} );
+
+	test( `${ path } has no serious accessibility problems`, async ( { page } ) => {
+		await page.goto( path );
+		// Let carousels hydrate so their controls are scanned too.
+		await page.waitForLoadState( 'networkidle' );
+
+		const results = await new AxeBuilder( { page } )
+			.withTags( [ 'wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa' ] )
+			.analyze();
+
+		const problems = results.violations
+			.filter( ( violation ) => [ 'serious', 'critical' ].includes( violation.impact ) )
+			.map( ( violation ) => `${ violation.id }: ${ violation.help } — ${ violation.nodes.map( ( node ) => node.target.join( ' ' ) ).slice( 0, 5 ).join( ', ' ) }` );
+
+		expect( problems ).toEqual( [] );
+	} );
+}
+
+test( 'mobile menu opens and closes', async ( { page } ) => {
+	await page.setViewportSize( { width: 390, height: 800 } );
+	await page.goto( '/' );
+
+	await page.getByRole( 'button', { name: 'Open menu' } ).click();
+	const menu = page.locator( '.site-header .wp-block-navigation__responsive-container' );
+	await expect( menu ).toHaveClass( /is-menu-open/ );
+
+	await page.getByRole( 'button', { name: 'Close menu' } ).click();
+	await expect( menu ).not.toHaveClass( /is-menu-open/ );
+} );
+
+test( 'colour scheme toggle switches and remembers the choice', async ( { page } ) => {
+	await page.goto( '/' );
+
+	const html = page.locator( 'html' );
+	const toggle = page.locator( '.starter-color-scheme-toggle' );
+	const base = () => page.evaluate( () => getComputedStyle( document.documentElement ).getPropertyValue( '--wp--preset--color--base' ).trim() );
+
+	const before = await base();
+	await toggle.click();
+	await expect( html ).toHaveAttribute( 'data-color-scheme', /light|dark/ );
+	const scheme = await html.getAttribute( 'data-color-scheme' );
+	expect( await base() ).not.toBe( before );
+
+	await page.reload();
+	await expect( html ).toHaveAttribute( 'data-color-scheme', scheme );
+} );
+
+test( 'slider: arrows and dots move between slides', async ( { page } ) => {
+	await page.goto( '/patterns/' );
+
+	const carousel = page.locator( '[data-wp-interactive="wp-starter/carousel"]' ).first();
+	await expect( carousel ).toHaveClass( /is-hydrated/ );
+
+	const dots = carousel.locator( '.starter-carousel__dot' );
+	const current = carousel.locator( '.starter-carousel__dot[aria-current="true"]' );
+	expect( await dots.count() ).toBeGreaterThan( 1 );
+	await expect( current ).toHaveAttribute( 'aria-label', 'Go to slide 1' );
+
+	await carousel.locator( '.starter-carousel__arrow--next' ).click();
+	await expect( current ).toHaveAttribute( 'aria-label', 'Go to slide 2' );
+
+	await dots.last().click();
+	await expect( dots.last() ).toHaveAttribute( 'aria-current', 'true' );
+
+	await carousel.locator( '.starter-carousel__arrow--next' ).click();
+	await expect( current ).toHaveAttribute( 'aria-label', 'Go to slide 1' );
+} );
