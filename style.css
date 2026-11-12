@@ -141,6 +141,10 @@ img[src$="/assets/images/placeholder-team.svg"] {
 }
 
 /* Fluent Forms (see App/Integrations/FluentForms.php) */
+.fluentform {
+	text-align: left;
+}
+
 .fluentform .ff-el-form-control,
 .fluentform .ff-el-input--label label,
 .fluentform .ff-btn {
@@ -148,9 +152,12 @@ img[src$="/assets/images/placeholder-team.svg"] {
 }
 
 .fluentform .ff-el-form-control {
-	border-color: var(--wp--preset--color--neutral);
+	border: 1px solid var(--wp--preset--color--neutral);
 	border-radius: 4px;
 	color: var(--wp--preset--color--contrast);
+	font-size: 1rem;
+	min-height: 2.75rem;
+	padding: 0.5rem 1rem;
 }
 
 .fluentform .ff-el-form-control:focus {
@@ -159,7 +166,209 @@ img[src$="/assets/images/placeholder-team.svg"] {
 	outline: none;
 }
 
+.fluentform .ff-el-input--label label {
+	font-weight: 400;
+}
+
+.fluentform .ff-el-is-required.asterisk-right label::after {
+	color: var(--wp--preset--color--primary);
+}
+
 .fluentform .ff-btn-submit.wp-element-button {
 	border: 0;
 	cursor: pointer;
+}
+
+/* Full-width submit button: add the class "is-full-width-submit" to the form block. */
+.is-full-width-submit .fluentform .ff-btn-submit.wp-element-button {
+	width: 100%;
+}
+
+/* Layout fixes --------------------------------------------------------------- */
+
+/* Padding sits inside a column's width (so 50% + padding is still 50%). */
+.wp-block-columns > .wp-block-column {
+	box-sizing: border-box;
+}
+
+/* WP 7 grids set `container-type: inline-size`, which can make a grid holding
+   a single item (e.g. one card in a query loop) far taller than its content. */
+.is-layout-grid:has(> :only-child) {
+	container-type: normal;
+}
+
+/* Chip: a small pill label (paragraph block style) ------------------------- */
+.is-style-chip {
+	background-color: var(--wp--preset--color--base);
+	border-radius: 999px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+	color: var(--wp--preset--color--primary);
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 600;
+	line-height: 1.6;
+	padding: 0.25rem 0.75rem;
+	width: fit-content;
+}
+
+.is-style-chip.has-text-align-center,
+.has-text-align-center > .is-style-chip {
+	margin-inline: auto;
+}
+
+/* Accordion: "Bordered" block style ----------------------------------------- */
+.wp-block-accordion.is-style-bordered .wp-block-accordion-item {
+	border: 1px solid var(--wp--preset--color--neutral);
+}
+
+.wp-block-accordion.is-style-bordered .wp-block-accordion-item + .wp-block-accordion-item {
+	border-top: 0;
+}
+
+.wp-block-accordion.is-style-bordered .wp-block-accordion-heading {
+	margin: 0;
+}
+
+.wp-block-accordion.is-style-bordered .wp-block-accordion-heading__toggle {
+	padding: 1rem 1.25rem;
+}
+
+.wp-block-accordion.is-style-bordered .wp-block-accordion-heading__toggle:hover,
+.wp-block-accordion.is-style-bordered .wp-block-accordion-heading__toggle:focus-visible {
+	color: var(--wp--preset--color--primary);
+}
+
+.wp-block-accordion.is-style-bordered .wp-block-accordion-panel {
+	border-top: 1px solid var(--wp--preset--color--neutral);
+	padding: 1rem 1.25rem;
+}
+
+/* Carousel / slider group styles (assets/js/theme.js) ----------------------- */
+.is-style-carousel,
+.is-style-slider {
+	--starter-per-view: 3;
+	--starter-gap: var(--wp--preset--spacing--40, 1.5rem);
+	position: relative;
+}
+
+.is-style-slider {
+	--starter-per-view: 1;
+}
+
+@media (max-width: 1024px) {
+	.is-style-carousel {
+		--starter-per-view: 2;
+	}
+}
+
+@media (max-width: 600px) {
+	.is-style-carousel {
+		--starter-per-view: 1;
+	}
+}
+
+/* Before the script runs (and without JS): a horizontally scrolling row. */
+.is-style-carousel:not(.is-ready),
+.is-style-slider:not(.is-ready),
+.starter-carousel__track {
+	display: flex !important;
+	flex-wrap: nowrap !important;
+	gap: var(--starter-gap);
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+.starter-carousel__track::-webkit-scrollbar {
+	display: none;
+}
+
+.is-style-carousel:not(.is-ready) > *,
+.is-style-slider:not(.is-ready) > *,
+.starter-carousel__slide {
+	flex: 0 0 calc((100% - (var(--starter-per-view) - 1) * var(--starter-gap)) / var(--starter-per-view));
+	margin: 0 !important;
+	min-width: 0;
+	scroll-snap-align: start;
+}
+
+.is-style-carousel.is-ready,
+.is-style-slider.is-ready {
+	display: block !important;
+	padding-inline: 2.5rem;
+}
+
+.starter-carousel__slide {
+	display: flex;
+	flex-direction: column;
+}
+
+.starter-carousel__slide > .wp-block-buttons:last-child {
+	margin-top: auto;
+}
+
+.starter-carousel__arrow {
+	align-items: center;
+	background: none;
+	border: 0;
+	color: currentColor;
+	cursor: pointer;
+	display: flex;
+	height: 2.5rem;
+	justify-content: center;
+	padding: 0;
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 2rem;
+}
+
+.starter-carousel__arrow svg {
+	height: 1.5rem;
+	width: 1.5rem;
+}
+
+.starter-carousel__arrow--prev {
+	left: 0;
+}
+
+.starter-carousel__arrow--next {
+	right: 0;
+}
+
+.starter-carousel__dots {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	justify-content: center;
+	margin-top: 1.5rem;
+}
+
+.starter-carousel__dot {
+	background: currentColor;
+	border: 0;
+	border-radius: 50%;
+	cursor: pointer;
+	height: 8px;
+	opacity: 0.25;
+	padding: 0;
+	width: 8px;
+}
+
+.starter-carousel__dot[aria-current="true"] {
+	opacity: 1;
+}
+
+.starter-carousel__arrow:focus-visible,
+.starter-carousel__dot:focus-visible,
+.starter-carousel__track:focus-visible {
+	outline: 2px solid var(--wp--preset--color--primary);
+	outline-offset: 2px;
+}
+
+/* Slider of quotes (testimonials): one centred quote per view. */
+.is-style-slider .wp-block-quote {
+	margin-inline: auto;
+	max-width: 52rem;
+	text-align: center;
 }

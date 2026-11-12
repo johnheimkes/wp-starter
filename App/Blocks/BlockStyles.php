@@ -33,5 +33,28 @@ class BlockStyles implements WordPressHooks
                 'label' => __('Eyebrow', 'wp-starter'),
             ]);
         }
+
+        // Small pill label, e.g. "New" or "Benefits" above a heading.
+        register_block_style('core/paragraph', [
+            'name'  => 'chip',
+            'label' => __('Chip', 'wp-starter'),
+        ]);
+
+        // Groups that become a scrolling carousel / one-at-a-time slider
+        // (assets/js/theme.js). Add the class "has-autoplay" to auto-advance.
+        register_block_style('core/group', [
+            'name'  => 'carousel',
+            'label' => __('Carousel', 'wp-starter'),
+        ]);
+        register_block_style('core/group', [
+            'name'  => 'slider',
+            'label' => __('Slider', 'wp-starter'),
+        ]);
+
+        // Accordion with bordered rows.
+        register_block_style('core/accordion', [
+            'name'  => 'bordered',
+            'label' => __('Bordered', 'wp-starter'),
+        ]);
     }
 }
