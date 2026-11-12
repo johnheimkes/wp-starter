@@ -4,7 +4,7 @@ Theme URI: https://github.com/johnheimkes/wp-starter-theme
 Author: John Heimkes
 Author URI: https://johnheimkes.com
 Description: A full-site-editing block theme starter. Templates, template parts, patterns and global styles are all editable in the Site Editor; no page-builder plugin required.
-Version: 4.6.0
+Version: 4.7.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Requires at least: 6.6
@@ -32,6 +32,35 @@ html {
 body {
 	text-rendering: optimizeLegibility;
 	word-wrap: break-word;
+}
+
+/* Keyboard focus: one visible ring everywhere. Links and fields use their
+   text colour; buttons draw the ring inside, in their own text colour, so it
+   shows on any background. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+:where(.wp-element-button, .wp-block-button__link):focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: -5px;
+}
+
+/* Cross-fade between pages in browsers that support cross-document view
+   transitions; the header stays put. Off for reduced motion. */
+@view-transition {
+	navigation: auto;
+}
+
+.site-header {
+	view-transition-name: site-header;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	@view-transition {
+		navigation: none;
+	}
 }
 
 img,
@@ -84,22 +113,28 @@ img[src$="/assets/images/placeholder-team.svg"] {
 	width: auto;
 }
 
-.site-header .wp-block-site-logo .starter-default-logo svg {
+/* Placeholder logo (no Site Logo set): the mark beside the site title.
+   The mark is coloured by the palette, so it suits every colour scheme. */
+.starter-default-logo {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
+	color: var(--wp--preset--color--contrast);
+	text-decoration: none;
+}
+
+.starter-default-logo svg {
 	display: block;
-	width: 175px;
+	flex: none;
+	width: clamp(2rem, 1.6rem + 1vw, 2.5rem);
 	height: auto;
-	max-height: 70px;
 }
 
-/* Placeholder logo: the accent follows the palette so it reads on light and dark */
-.starter-default-logo svg [fill="#00749A"] {
-	fill: var(--wp--preset--color--secondary);
-}
-
-@media (min-width: 992px) {
-	.site-header .wp-block-site-logo .starter-default-logo svg {
-		width: 300px;
-	}
+.starter-default-logo__name {
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 700;
+	line-height: 1.1;
+	letter-spacing: -0.01em;
 }
 
 /* Navigation hover feedback */
@@ -259,20 +294,23 @@ img[src$="/assets/images/placeholder-team.svg"] {
 	--starter-per-view: 3;
 	--starter-gap: var(--wp--preset--spacing--40, 1.5rem);
 	position: relative;
+	container: starter-carousel / inline-size;
 }
 
 .is-style-slider {
 	--starter-per-view: 1;
 }
 
-@media (max-width: 1024px) {
-	.is-style-carousel {
+/* Slides per view follow the carousel's own width (not the window's), so a
+   carousel in a narrow column shows fewer slides. */
+@container starter-carousel (max-width: 900px) {
+	.is-style-carousel > * {
 		--starter-per-view: 2;
 	}
 }
 
-@media (max-width: 600px) {
-	.is-style-carousel {
+@container starter-carousel (max-width: 540px) {
+	.is-style-carousel > * {
 		--starter-per-view: 1;
 	}
 }
