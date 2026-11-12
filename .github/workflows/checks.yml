@@ -1,0 +1,106 @@
+# Runs on every pull request and on pushes to main:
+# - PHP coding standards (phpcs.xml.dist: PSR-12, WordPress i18n, PHP 8.0+ compatibility)
+# - JSON files parse (theme.json, style variations, block.json)
+# - WordPress Theme Check plugin, run with WP-CLI against a throwaway WordPress install
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  phpcs:
+    name: PHP coding standards
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer
+
+      - name: Install PHP_CodeSniffer and standards
+        run: composer install --no-interaction --no-progress
+
+      - name: Run phpcs
+        run: composer lint
+
+  json:
+    name: JSON files are valid
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Parse every JSON file
+        run: |
+          status=0
+          for file in $(git ls-files '*.json'); do
+            jq empty "$file" || { echo "::error file=$file::Invalid JSON"; status=1; }
+          done
+          exit $status
+
+  theme-check:
+    name: Theme Check
+    runs-on: ubuntu-latest
+    env:
+      WP_PATH: ${{ github.workspace }}/wordpress
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: wp-starter-theme
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          extensions: mysqli
+          tools: wp-cli
+
+      - name: Start MySQL
+        run: sudo systemctl start mysql.service
+
+      - name: Install WordPress
+        run: |
+          wp core download --path="$WP_PATH"
+          wp config create --path="$WP_PATH" --dbname=wordpress --dbuser=root --dbpass=root --dbhost=127.0.0.1
+          wp db create --path="$WP_PATH"
+          wp core install --path="$WP_PATH" --url=http://localhost --title="Theme Check" \
+            --admin_user=admin --admin_password=password --admin_email=admin@example.com --skip-email
+
+      - name: Install the theme and Theme Check
+        run: |
+          ln -s "$GITHUB_WORKSPACE/wp-starter-theme" "$WP_PATH/wp-content/themes/wp-starter-theme"
+          wp theme activate wp-starter-theme --path="$WP_PATH"
+          wp plugin install theme-check --activate --path="$WP_PATH"
+
+      # Theme Check applies the WordPress.org directory rules. This starter
+      # deliberately does some things the directory forbids (post types,
+      # shortcodes, its own block, no readme.txt), listed in
+      # .github/theme-check-allowed.txt. Any other REQUIRED result fails the job;
+      # the full report is posted to the run's summary either way.
+      - name: Run Theme Check
+        run: |
+          wp theme-check run wp-starter-theme --path="$WP_PATH" > theme-check.txt || true
+          {
+            echo '## Theme Check'
+            echo
+            echo '```'
+            cat theme-check.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          cat theme-check.txt
+          new=$(grep '^REQUIRED' theme-check.txt | grep -v -F -f wp-starter-theme/.github/theme-check-allowed.txt || true)
+          if [ -n "$new" ]; then
+            echo "$new" | while IFS= read -r line; do echo "::error::$line"; done
+            exit 1
+          fi

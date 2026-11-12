@@ -1,0 +1,19 @@
+# Keeps the GitHub Actions in .github/workflows and the Composer dev tools
+# (PHP_CodeSniffer and coding standards) up to date, one grouped PR a month each.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      dev-tools:
+        patterns: ["*"]
