@@ -29,6 +29,7 @@
 
   <!-- Don't sniff the following directories or file types. -->
   <exclude-pattern>/.idea/*</exclude-pattern>
+  <exclude-pattern>/.vscode/*</exclude-pattern>
   <exclude-pattern>/bin/*</exclude-pattern>
   <exclude-pattern>/build/*</exclude-pattern>
   <exclude-pattern>/node_modules/*</exclude-pattern>
@@ -50,7 +51,7 @@
   <rule ref="PHPCompatibilityWP"/>
 
   <!-- Set to the supported PHP version(s). -->
-  <config name="testVersion" value="7.4-8.0"/>
+  <config name="testVersion" value="8.0-"/>
 
   <!-- Sniffs for deprecated WordPress code. -->
   <rule ref="WordPress.WP.AlternativeFunctions"/>
@@ -60,11 +61,21 @@
   <rule ref="WordPress.WP.DeprecatedParameterValues"/>
 
   <!-- Config for the "deprecated" sniffs. The minimum supported WordPress version. This should match what's listed in style.css. Ref: https://github.com/WordPress/WordPress-Coding-Standards/wiki/Customizable-sniff-properties#minimum-wp-version-to-check-for-usage-of-deprecated-functions-classes-and-function-parameters -->
-  <config name="minimum_supported_wp_version" value="5.7"/>
+  <config name="minimum_supported_wp_version" value="6.6"/>
 
   <!-- Ignore side effects in functions.php -->
   <rule ref="PSR1.Files.SideEffects.FoundWithSymbols">
     <exclude-pattern>./functions.php</exclude-pattern>
+  </rule>
+
+  <!-- Patterns and block templates are PHP-wrapped HTML: a header docblock,
+       then markup. PSR-12's file-header layout rules don't apply to them. -->
+  <rule ref="PSR12.Files.FileHeader.SpacingAfterBlock">
+    <exclude-pattern>/patterns/*</exclude-pattern>
+    <exclude-pattern>/blocks/*</exclude-pattern>
+  </rule>
+  <rule ref="PSR12.Files.OpenTag.NotAlone">
+    <exclude-pattern>/blocks/*</exclude-pattern>
   </rule>
 
   <!-- This warning appears to be ignored already, so we might as well disable it. -->
