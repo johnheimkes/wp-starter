@@ -117,7 +117,7 @@
 			if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current() + 1); }
 		});
 		window.addEventListener('resize', renderDots);
-		renderDots();
+		window.addEventListener('load', renderDots);
 
 		// Optional autoplay for sliders: add the class "has-autoplay".
 		if (root.classList.contains('has-autoplay') && !reduceMotion) {
@@ -131,7 +131,9 @@
 			start();
 		}
 
+		// Count pages once the final (is-ready) layout applies.
 		root.classList.add('is-ready');
+		renderDots();
 	}
 
 	function init() {
