@@ -35,20 +35,27 @@ Every pull request runs **Checks** on GitHub. See
 
 ### Browser tests
 
-`tests/e2e` holds Playwright tests. They cover:
+`tests/e2e` holds Playwright tests:
 
-- Pages load cleanly, and the mobile menu, colour scheme toggle and slider work.
-- An axe accessibility scan of the home page, a page with every pattern, and a
-  regular page. Serious or critical WCAG 2.2 AA problems fail the check.
+- `site.spec.js`: pages load cleanly, and the mobile menu, colour scheme
+  toggle and slider work. Also an axe accessibility scan of the home page, a
+  page with every pattern, and a regular page, in the default scheme and every
+  colour preset. Serious or critical WCAG 2.2 AA problems fail the check.
+- `editor.spec.js`: every template, template part and pattern parses as valid
+  blocks, and the patterns page opens in the editor without being changed.
+- `performance.spec.js`: page weight, request count and layout shift stay
+  within a budget.
 
-They run on GitHub against a fresh WordPress install. To run them locally
-against a site with the theme and plugin active:
+They run on GitHub against a fresh WordPress install, on the current release
+and on the next one (nightly). A nightly failure is a warning, not a failed
+check. To run them locally against a site with the theme and plugin active:
 
 ```
 npm ci
 npx playwright install chromium
-wp eval-file tests/e2e/setup.php                         # creates /patterns/
-WP_BASE_URL=https://your-site.local npm run test:e2e
+wp eval-file tests/e2e/setup.php                         # creates /patterns/ and a menu
+# Copy tests/e2e/preset-switcher.php into wp-content/mu-plugins for the preset scans.
+WP_BASE_URL=https://your-site.local WP_USER=admin WP_PASSWORD=… npm run test:e2e
 ```
 
 ## Versions and releases

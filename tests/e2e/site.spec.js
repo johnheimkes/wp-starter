@@ -8,6 +8,10 @@ const AxeBuilder = require( '@axe-core/playwright' ).default;
 
 const PAGES = [ '/', '/patterns/', '/sample-page/' ];
 
+// The default (Dark) scheme plus every colour preset in styles/. Presets are
+// applied per request by the test helper plugin tests/e2e/preset-switcher.php.
+const PRESETS = [ '', 'light', 'midnight', 'sand', 'mono', 'ocean', 'forest' ];
+
 /** Fail the test on any uncaught error or console error. */
 function watchErrors( page ) {
 	const errors = [];
@@ -31,22 +35,30 @@ for ( const path of PAGES ) {
 		await expect( page.locator( '.site-header' ) ).toBeVisible();
 		expect( errors ).toEqual( [] );
 	} );
+}
 
-	test( `${ path } has no serious accessibility problems`, async ( { page } ) => {
-		await page.goto( path );
-		// Let carousels hydrate so their controls are scanned too.
-		await page.waitForLoadState( 'networkidle' );
+for ( const preset of PRESETS ) {
+	for ( const path of PAGES ) {
+		const url = preset ? `${ path }?preset=${ preset }` : path;
 
-		const results = await new AxeBuilder( { page } )
-			.withTags( [ 'wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa' ] )
-			.analyze();
+		test( `${ url } has no serious accessibility problems`, async ( { page } ) => {
+			// The default scheme is tested dark; Light is covered by the "light" preset.
+			await page.emulateMedia( { colorScheme: 'dark' } );
+			await page.goto( url );
+			// Let carousels hydrate so their controls are scanned too.
+			await page.waitForLoadState( 'networkidle' );
 
-		const problems = results.violations
-			.filter( ( violation ) => [ 'serious', 'critical' ].includes( violation.impact ) )
-			.map( ( violation ) => `${ violation.id }: ${ violation.help } — ${ violation.nodes.map( ( node ) => node.target.join( ' ' ) ).slice( 0, 5 ).join( ', ' ) }` );
+			const results = await new AxeBuilder( { page } )
+				.withTags( [ 'wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa' ] )
+				.analyze();
 
-		expect( problems ).toEqual( [] );
-	} );
+			const problems = results.violations
+				.filter( ( violation ) => [ 'serious', 'critical' ].includes( violation.impact ) )
+				.map( ( violation ) => `${ violation.id }: ${ violation.help } — ${ violation.nodes.map( ( node ) => node.target.join( ' ' ) ).slice( 0, 5 ).join( ', ' ) }` );
+
+			expect( problems ).toEqual( [] );
+		} );
+	}
 }
 
 test( 'mobile menu opens and closes', async ( { page } ) => {

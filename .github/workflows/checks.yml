@@ -4,8 +4,11 @@
 # - WordPress Theme Check on themes/wp-starter-theme, run with WP-CLI against a
 #   throwaway WordPress install
 # - WordPress Plugin Check on plugins/wp-starter-core (official action)
-# - Browser tests (tests/e2e): smoke tests and an axe accessibility scan with
-#   Playwright, against a throwaway WordPress with the theme and plugin active
+# - Browser tests (tests/e2e) with Playwright, against a throwaway WordPress with
+#   the theme and plugin active: smoke tests, an axe accessibility scan of every
+#   colour preset, editor block validity and a performance budget. They run on
+#   the current WordPress release and on the next one (nightly); a nightly
+#   failure is reported but doesn't fail the checks.
 name: Checks
 
 on:
@@ -121,8 +124,13 @@ jobs:
           slug: wp-starter-core
 
   browser-tests:
-    name: Browser tests and accessibility
+    name: Browser tests (WordPress ${{ matrix.wp }})
     runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.wp == 'nightly' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        wp: [latest, nightly]
     env:
       WP_PATH: ${{ github.workspace }}/wordpress
       WP_BASE_URL: http://127.0.0.1:8889
@@ -147,13 +155,15 @@ jobs:
 
       - name: Install WordPress with the theme and plugin
         run: |
-          wp core download --path="$WP_PATH"
+          wp core download --path="$WP_PATH" --version="${{ matrix.wp }}"
           wp config create --path="$WP_PATH" --dbname=wordpress --dbuser=root --dbpass=root --dbhost=127.0.0.1
           wp db create --path="$WP_PATH"
           wp core install --path="$WP_PATH" --url="$WP_BASE_URL" --title="Starter" \
             --admin_user=admin --admin_password=password --admin_email=admin@example.com --skip-email
           ln -s "$GITHUB_WORKSPACE/repo/themes/wp-starter-theme" "$WP_PATH/wp-content/themes/wp-starter-theme"
           ln -s "$GITHUB_WORKSPACE/repo/plugins/wp-starter-core" "$WP_PATH/wp-content/plugins/wp-starter-core"
+          mkdir -p "$WP_PATH/wp-content/mu-plugins"
+          ln -s "$GITHUB_WORKSPACE/repo/tests/e2e/preset-switcher.php" "$WP_PATH/wp-content/mu-plugins/preset-switcher.php"
           wp theme activate wp-starter-theme --path="$WP_PATH"
           wp plugin activate wp-starter-core --path="$WP_PATH"
           wp eval-file repo/tests/e2e/setup.php --path="$WP_PATH"
@@ -178,6 +188,6 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-traces
+          name: playwright-traces-${{ matrix.wp }}
           path: repo/test-results
           retention-days: 7
