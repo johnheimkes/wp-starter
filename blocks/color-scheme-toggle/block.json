@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wp-starter/color-scheme-toggle",
+	"title": "Colour scheme toggle",
+	"category": "theme",
+	"icon": "lightbulb",
+	"description": "A button that switches the site between dark and light. Shown only while the default colour scheme is active (no preset chosen under Styles).",
+	"keywords": [ "dark mode", "light mode", "theme", "color" ],
+	"textdomain": "wp-starter",
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"color": { "text": true, "background": false },
+		"spacing": { "margin": true }
+	},
+	"editorScript": "file:./editor.js",
+	"render": "file:./render.php"
+}
