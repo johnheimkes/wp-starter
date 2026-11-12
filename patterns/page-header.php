@@ -15,9 +15,9 @@
 [starter_breadcrumbs]
 <!-- /wp:shortcode -->
 
-<!-- wp:post-title {"textAlign":"center","level":1,"textColor":"base"} /-->
+<!-- wp:post-title {"level":1,"textColor":"base","style":{"typography":{"textAlign":"center"}}} /-->
 
-<!-- wp:paragraph {"align":"center","textColor":"base","fontSize":"large"} -->
+<!-- wp:paragraph {"textColor":"base","fontSize":"large","style":{"typography":{"textAlign":"center"}}} -->
 <p class="has-text-align-center has-base-color has-text-color has-large-font-size"><?php esc_html_e('A short introduction to this page.', 'wp-starter'); ?></p>
 <!-- /wp:paragraph --></div></div>
 <!-- /wp:cover -->

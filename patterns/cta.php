@@ -11,11 +11,11 @@
  */
 ?>
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"margin":{"top":"0","bottom":"0"}},"elements":{"link":{"color":{"text":"var:preset|color|base"}}}},"backgroundColor":"contrast-alt","textColor":"base","layout":{"type":"constrained","contentSize":"900px"}} -->
-<div class="wp-block-group alignfull has-base-color has-contrast-alt-background-color has-text-color has-background has-link-color" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:heading {"textAlign":"center","textColor":"base"} -->
+<div class="wp-block-group alignfull has-base-color has-contrast-alt-background-color has-text-color has-background has-link-color" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:heading {"textColor":"base","style":{"typography":{"textAlign":"center"}}} -->
 <h2 class="wp-block-heading has-text-align-center has-base-color has-text-color"><?php esc_html_e('Ready to get started?', 'wp-starter'); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"align":"center","fontSize":"large"} -->
+<!-- wp:paragraph {"fontSize":"large","style":{"typography":{"textAlign":"center"}}} -->
 <p class="has-text-align-center has-large-font-size"><?php esc_html_e('Tell us about your project and we will get back to you within one business day.', 'wp-starter'); ?></p>
 <!-- /wp:paragraph -->
 
