@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [5.4.0] - 2026-11-12
+### Added
+- **Preview light colour scheme** in the editor's Options (⋮) menu, for the post, page and site editors. It shows the default scheme's light variant while editing and remembers the choice in that browser. Content and site colours aren't changed. It only appears while the site switches automatically, with no preset chosen.
+
+### Changed
+- `screenshot.png` shows the header's dark/light toggle.
+
 ## [5.3.0] - 2026-11-12
 ### Changed
 - Requires **PHP 8.2**, up from 8.0. All PHP files declare `strict_types=1`, and every `addHooks()` returns `void`.
