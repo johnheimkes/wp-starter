@@ -12,6 +12,7 @@
 
 use Starter\App\Blocks\Bindings;
 use Starter\App\Blocks\BlockStyles;
+use Starter\App\Blocks\Carousel;
 use Starter\App\Core\Init;
 use Starter\App\Integrations\FluentForms;
 use Starter\App\Media;
@@ -25,7 +26,7 @@ use Starter\App\Theme\Setup;
  * Define Theme Version
  * Define Theme directories
  */
-const THEME_VERSION = '5.0.0';
+const THEME_VERSION = '5.1.0';
 define('STARTER_THEME_DIR', trailingslashit(get_template_directory()));
 define('STARTER_THEME_PATH_URL', trailingslashit(get_template_directory_uri()));
 
@@ -54,6 +55,7 @@ spl_autoload_register(function (string $class): void {
     ->add(new Assets())
     ->add(new Bindings())
     ->add(new BlockStyles())
+    ->add(new Carousel())
     ->add(new Branding())
     ->add(new ColorScheme())
     ->add(new FluentForms())

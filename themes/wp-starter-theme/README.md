@@ -26,7 +26,7 @@ parts/              header, footer
 patterns/           Sections and starter pages (see below)
 styles/             Colour presets (Light, Midnight, Sand, Mono, Ocean, Forest) and block styles (button "White", group "Dark section")
 blocks/             Colour scheme toggle block (plain JS, no build step)
-assets/js/          Carousel / slider script (loaded only where those styles are used)
+assets/js/          Carousel / slider Interactivity API module (loaded only where those styles are used)
 App/                PHP classes (Starter\App namespace)
 assets/images/      Default logo, favicon and placeholder illustration
 assets/fonts/       Self-hosted Montserrat and Lato (WOFF2)
@@ -61,13 +61,13 @@ assets/fonts/       Self-hosted Montserrat and Lato (WOFF2)
 |---|---|---|
 | Paragraph / Heading / Post Title | Eyebrow | Small uppercase label |
 | Paragraph | Chip | Small pill label, e.g. "New" above a heading |
-| Group | Carousel | Children become a scrolling row (3 per view, 2 on tablets, 1 on phones) with arrows and dots |
+| Group | Carousel | Children become a scrolling row (3 per view; 2 or 1 when the carousel is narrower) with arrows and dots |
 | Group | Slider | Children shown one at a time (e.g. quotes); add the class `has-autoplay` to auto-advance |
 | Group | Dark section | Dark background, light text |
 | Accordion | Bordered | Bordered rows |
 | Button | White | White button for dark backgrounds |
 
-The carousel works without JavaScript (it scrolls), respects reduced motion and supports the arrow keys.
+The carousel is built on the WordPress Interactivity API: the server renders its final markup (`App/Blocks/Carousel.php`) and a small script module (`assets/js/carousel.js`) adds the arrows, dots, arrow keys and autoplay. Without JavaScript it still scrolls, with the controls hidden. It respects reduced motion.
 
 ## Where the old ACF features went
 
