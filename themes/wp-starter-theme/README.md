@@ -2,7 +2,7 @@
 
 A full-site-editing **block theme** starter for WordPress. Everything visual (templates, header, footer, colours, typography, buttons) is editable in **Appearance → Editor**, and page layouts are built from block patterns. No page-builder plugin and no build step required.
 
-Requires WordPress 6.6+ and PHP 8.0+.
+Requires WordPress 7.0+ and PHP 8.2+, and the companion plugin WP Starter Core.
 
 > Looking for the classic, ACF-powered version? It's tagged [`v1`](https://github.com/johnheimkes/wp-starter-theme/tree/v1).
 
@@ -153,7 +153,7 @@ The footer copyright paragraph is bound to a theme source. To change the text af
 
 Every pull request runs **Checks** on GitHub (`.github/workflows/checks.yml` at the repo root):
 
-- **PHP coding standards:** PSR-12, WordPress i18n and PHP 8.0+ compatibility, for the theme and the plugin (`phpcs.xml.dist`).
+- **PHP coding standards:** PSR-12, WordPress i18n and PHP 8.2+ compatibility, for the theme and the plugin (`phpcs.xml.dist`).
 - **JSON:** `theme.json`, the style variations and `block.json` must parse.
 - **Theme Check:** the official plugin.
   - The theme deliberately does two things WordPress.org's directory doesn't allow: it registers its own block (the colour scheme toggle) and has no `readme.txt`. Those results are listed in `.github/theme-check-allowed.txt`.

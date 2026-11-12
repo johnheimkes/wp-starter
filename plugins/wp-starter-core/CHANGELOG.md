@@ -4,6 +4,11 @@ All notable changes to the WordPress Starter Core plugin are documented here.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [1.3.0] - 2026-11-12
+### Changed
+- Requires **PHP 8.2**, up from 8.0. All PHP files declare `strict_types=1`, and every `addHooks()` returns `void`.
+- Site scripts read their saved value as a string before output.
+
 ## [1.2.0] - 2026-11-12
 ### Changed
 - Renamed to **WP Starter Core**. WordPress.org restricts "WordPress" in plugin names.

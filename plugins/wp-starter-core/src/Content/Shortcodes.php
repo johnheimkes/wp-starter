@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace StarterCore\Content;
 
 use StarterCore\Core\WordPressHooks;
@@ -14,7 +16,7 @@ class Shortcodes implements WordPressHooks
     /**
      * Add class hooks.
      */
-    public function addHooks()
+    public function addHooks(): void
     {
         add_action('init', [$this, 'register']);
     }

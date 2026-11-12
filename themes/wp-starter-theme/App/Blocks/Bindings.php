@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Starter\App\Blocks;
 
 use Starter\App\Interfaces\WordPressHooks;
@@ -26,7 +28,7 @@ class Bindings implements WordPressHooks
     /**
      * Add class hooks.
      */
-    public function addHooks()
+    public function addHooks(): void
     {
         add_action('init', [$this, 'register']);
     }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Starter\App\Theme;
 
 use Starter\App\Interfaces\WordPressHooks;
@@ -16,7 +18,7 @@ class Setup implements WordPressHooks
     /**
      * Add class hooks.
      */
-    public function addHooks()
+    public function addHooks(): void
     {
         add_action('after_setup_theme', [$this, 'addSupports']);
         add_action('init', [$this, 'registerPatternCategories']);

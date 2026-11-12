@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [5.3.0] - 2026-11-12
+### Changed
+- Requires **PHP 8.2**, up from 8.0. All PHP files declare `strict_types=1`, and every `addHooks()` returns `void`.
+- Values that could arrive as `null` are cast before string functions (the Fluent Forms button class).
+- The browser tests run on PHP 8.2, the minimum.
+
 ## [5.2.1] - 2026-11-12
 ### Changed
 - Theme name is now **WP Starter Theme**. It matches the theme's folder (`wp-starter-theme`), which clears Theme Check's warning, and it avoids the restricted "WordPress" trademark.

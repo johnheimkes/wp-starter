@@ -6,6 +6,8 @@
  * @package Starter\App\Theme
  */
 
+declare(strict_types=1);
+
 namespace Starter\App\Theme;
 
 use Starter\App\Interfaces\WordPressHooks;

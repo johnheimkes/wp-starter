@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Starter\App\Interfaces;
 
 /**
@@ -9,5 +11,5 @@ namespace Starter\App\Interfaces;
  */
 interface WordPressHooks
 {
-    public function addHooks();
+    public function addHooks(): void;
 }

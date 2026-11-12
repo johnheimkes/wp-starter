@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace StarterCore\Admin;
 
 use StarterCore\Core\WordPressHooks;
@@ -34,7 +36,7 @@ class UserCapabilities implements WordPressHooks
     /**
      * Add class hooks.
      */
-    public function addHooks()
+    public function addHooks(): void
     {
         add_action('admin_init', [$this, 'giveRolesThemeOptions']);
         add_action('admin_menu', [$this, 'removeSubMenuPages']);
