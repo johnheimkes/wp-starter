@@ -25,6 +25,7 @@ templates/          front-page, index, home, single, page, page-builder, archive
 parts/              header, footer
 patterns/           Sections and starter pages (see below)
 styles/             Colour palettes (Ocean, Forest) and block styles (button "White", group "Dark section")
+assets/js/          Carousel / slider script (loaded only where those styles are used)
 App/                PHP classes (Starter\App namespace)
 assets/images/      Default logo, favicon and placeholder illustration
 assets/fonts/       Self-hosted Montserrat and Lato (WOFF2)
@@ -44,13 +45,28 @@ assets/fonts/       Self-hosted Montserrat and Lato (WOFF2)
 | Content area | Headline, description and body text |
 | Content columns | Headline and button above up to four columns |
 | Testimonials | Three customer quotes |
-| FAQ accordion | Collapsible questions and answers |
+| Testimonials slider | Customer quotes one at a time, with arrows and dots |
+| FAQ accordion | Collapsible questions and answers (core Accordion, Bordered style) |
 | Latest posts | The three newest blog posts |
 | Call to action | Coloured banner with headline and two buttons |
 | Image | A single wide image |
 | Contact | Contact details beside the contact form (needs Fluent Forms) |
 
 **Starter pages** (offered when creating a page): Home, About, Services, Landing, and Contact (needs Fluent Forms).
+
+## Block styles
+
+| Block | Style | What it does |
+|---|---|---|
+| Paragraph / Heading / Post Title | Eyebrow | Small uppercase label |
+| Paragraph | Chip | Small pill label, e.g. "New" above a heading |
+| Group | Carousel | Children become a scrolling row (3 per view, 2 on tablets, 1 on phones) with arrows and dots |
+| Group | Slider | Children shown one at a time (e.g. quotes); add the class `has-autoplay` to auto-advance |
+| Group | Dark section | Dark background, light text |
+| Accordion | Bordered | Bordered rows |
+| Button | White | White button for dark backgrounds |
+
+The carousel works without JavaScript (it scrolls), respects reduced motion and supports the arrow keys.
 
 ## Where the old ACF features went
 
@@ -82,7 +98,7 @@ The theme integrates with the free [Fluent Forms](https://wordpress.org/plugins/
 add_filter('starter/contact_form_id', fn () => 3);
 ```
 
-Add a form anywhere else with the **Fluent Forms** block.
+Add a form anywhere else with the **Fluent Forms** block. For a full-width submit button, add the class `is-full-width-submit` to the block (Advanced → Additional CSS class).
 
 ## Fonts
 
