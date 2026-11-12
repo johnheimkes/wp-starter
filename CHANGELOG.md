@@ -10,6 +10,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - **Colour scheme toggle** block (`blocks/color-scheme-toggle`, no build step) in the header next to the menu: a sun / moon button that switches by hand and remembers the choice. It renders nothing while a preset is active.
 - `color-scheme` is set to match the active colours, so form controls and scrollbars follow light or dark.
 - Filters `starter/auto_color_scheme` and `starter/light_palette`.
+- `.vscode/extensions.json` recommending the EditorConfig extension.
+
+### Changed
+- `.editorconfig` matches the code: tabs by default, spaces for PHP (PSR-12), Markdown, YAML and `composer.json`.
 
 ## [4.5.0] - 2026-11-12
 ### Added
