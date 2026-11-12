@@ -26,3 +26,6 @@ thumbs.db
 # Browser tests
 test-results/
 playwright-report/
+
+# PHP tests
+.phpunit.cache/

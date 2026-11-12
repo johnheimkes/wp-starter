@@ -33,6 +33,19 @@ composer format    # fix what can be fixed automatically
 Every pull request runs **Checks** on GitHub. See
 [Checks and coding standards](themes/wp-starter-theme/README.md#checks-and-coding-standards).
 
+### PHP tests
+
+`tests/php` holds PHPUnit tests for the logic the browser can't easily reach:
+- **Plugin:** contact-details formatting and sanitising, the shortcodes, SVG upload permissions and the SEO breadcrumbs.
+- **Theme:** colour-scheme helpers, carousel markup, the placeholder logo and the copyright binding.
+
+They run inside WordPress, so point them at a test or development site with the theme and plugin active:
+
+```
+composer install
+wp eval-file tests/php/run.php --path=/path/to/wordpress
+```
+
 ### Browser tests
 
 `tests/e2e` holds Playwright tests:
