@@ -1,7 +1,7 @@
 {
-    "name": "johnheimkes/wp-starter-theme",
-    "description": "A WordPress full-site-editing block theme starter.",
-    "type": "wordpress-theme",
+    "name": "johnheimkes/wp-starter",
+    "description": "WordPress starter: a full-site-editing block theme and its companion plugin.",
+    "type": "project",
     "prefer-stable": true,
     "minimum-stability": "stable",
     "config": {
@@ -10,11 +10,6 @@
         "sort-packages": true,
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": true
-        }
-    },
-    "autoload": {
-        "psr-4": {
-            "Starter\\": ""
         }
     },
     "require-dev": {

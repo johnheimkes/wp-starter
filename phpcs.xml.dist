@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
-<ruleset name="WordPress Starter Theme WordPress Coding Standards">
+<ruleset name="WordPress Starter">
 
-  <description>WordPress Starter Theme WordPress Coding Standards</description>
+  <description>Coding standards for the WordPress starter theme and plugin</description>
 
   <!-- Set the memory limit. For most standard PHP configurations, this means the memory limit will temporarily be raised. Ref: https://github.com/squizlabs/PHP_CodeSniffer/wiki/Advanced-Usage#specifying-phpini-settings -->
   <ini name="memory_limit" value="512M"/>
@@ -38,11 +38,12 @@
   <!-- Use PSR-12 Coding Standards. -->
   <rule ref="PSR12"/>
 
-  <!-- The text domain to use for i18n. This should match what's listed in style.css. -->
+  <!-- Text domains: the theme's (style.css) and the plugin's (plugin header). -->
   <rule ref="WordPress.WP.I18n">
     <properties>
       <property name="text_domain" type="array">
         <element value="wp-starter"/>
+        <element value="wp-starter-core"/>
       </property>
     </properties>
   </rule>
@@ -65,17 +66,17 @@
 
   <!-- Ignore side effects in functions.php -->
   <rule ref="PSR1.Files.SideEffects.FoundWithSymbols">
-    <exclude-pattern>./functions.php</exclude-pattern>
+    <exclude-pattern>*/functions.php</exclude-pattern>
   </rule>
 
   <!-- Patterns and block templates are PHP-wrapped HTML: a header docblock,
        then markup. PSR-12's file-header layout rules don't apply to them. -->
   <rule ref="PSR12.Files.FileHeader.SpacingAfterBlock">
-    <exclude-pattern>/patterns/*</exclude-pattern>
-    <exclude-pattern>/blocks/*</exclude-pattern>
+    <exclude-pattern>*/patterns/*</exclude-pattern>
+    <exclude-pattern>*/blocks/*</exclude-pattern>
   </rule>
   <rule ref="PSR12.Files.OpenTag.NotAlone">
-    <exclude-pattern>/blocks/*</exclude-pattern>
+    <exclude-pattern>*/blocks/*</exclude-pattern>
   </rule>
 
   <!-- This warning appears to be ignored already, so we might as well disable it. -->
