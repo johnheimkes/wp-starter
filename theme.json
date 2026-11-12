@@ -119,7 +119,10 @@
 			]
 		},
 		"typography": {
-			"fluid": true,
+			"fluid": {
+				"minViewportWidth": "360px",
+				"maxViewportWidth": "1200px"
+			},
 			"defaultFontSizes": false,
 			"fontFamilies": [
 				{

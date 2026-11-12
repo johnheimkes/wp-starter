@@ -10,7 +10,8 @@ use Starter\App\Media;
  *
  * Replaces the old ACF "Branding" options:
  * - Header logo => core Site Logo block (Appearance > Editor, or Settings > General).
- *   Until a logo is set, the theme's assets/images/main-logo.svg is shown.
+ *   Until a logo is set, a neutral placeholder is shown: the mark in
+ *   assets/images/main-logo.svg (coloured by the palette) beside the site title.
  * - Favicon => core Site Icon (Settings > General).
  *   Until an icon is set, the theme's assets/images/favicon.svg is used.
  *
@@ -60,15 +61,17 @@ class Branding implements WordPressHooks
             $classes .= ' ' . $block['attrs']['className'];
         }
 
+        $name = sprintf('<span class="starter-default-logo__name">%s</span>', esc_html(get_bloginfo('name')));
+
         if ($is_link) {
             $inner = sprintf(
-                '<a href="%1$s" class="custom-logo-link starter-default-logo" rel="home" aria-label="%2$s">%3$s</a>',
+                '<a href="%1$s" class="custom-logo-link starter-default-logo" rel="home">%2$s%3$s</a>',
                 esc_url(home_url('/')),
-                esc_attr(get_bloginfo('name')),
-                $svg
+                $svg,
+                $name
             );
         } else {
-            $inner = sprintf('<span class="starter-default-logo">%s</span>', $svg);
+            $inner = sprintf('<span class="starter-default-logo">%1$s%2$s</span>', $svg, $name);
         }
 
         return sprintf('<div class="%1$s">%2$s</div>', esc_attr($classes), $inner);

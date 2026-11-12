@@ -78,7 +78,7 @@ The carousel works without JavaScript (it scrolls), respects reduced motion and 
 | Content Area module               | **Content area** pattern                                            |
 | Content Columns module            | **Content columns** pattern (Columns block, up to 4+ columns)       |
 | Image module                      | **Image** pattern                                                   |
-| Options → Branding: header logo   | Site Logo block (falls back to `assets/images/main-logo.svg`)       |
+| Options → Branding: header logo   | Site Logo block (until one is set: the mark in `assets/images/main-logo.svg` beside the site title) |
 | Options → Branding: favicon       | Settings → General → Site Icon (falls back to `assets/images/favicon.svg`) |
 | Options → Footer                  | Footer template part: text, Social Icons and Navigation blocks      |
 | Footer copyright option           | `wp-starter/copyright` block binding (current year, auto-updating)  |
@@ -133,14 +133,24 @@ The footer copyright paragraph is bound to a theme source. To change the text af
 <!-- /wp:paragraph -->
 ```
 
-## Coding standards (optional)
+## Checks and coding standards
 
-PHP CodeSniffer is still configured for development:
+Every pull request runs **Checks** on GitHub (`.github/workflows/checks.yml`):
+
+- **PHP coding standards:** PSR-12, WordPress i18n and PHP 8.0+ compatibility (`phpcs.xml.dist`).
+- **JSON:** `theme.json`, the style variations and `block.json` must parse.
+- **Theme Check:** the official plugin.
+  - The theme deliberately does a few things WordPress.org's directory doesn't allow, such as post types, shortcodes and its own block. Those results are listed in `.github/theme-check-allowed.txt`.
+  - Anything else marked REQUIRED fails the check. The full report is in each run's summary.
+
+Dependabot keeps the Actions and Composer tools up to date (`.github/dependabot.yml`).
+
+To run the PHP checks locally:
 
 ```
 composer install
-composer lint
-composer format
+composer lint      # report
+composer format    # fix what can be fixed automatically
 ```
 
 ## Resources
