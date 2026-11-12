@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Starter\App\Theme;
 
 use Starter\App\Interfaces\WordPressHooks;
@@ -22,7 +24,7 @@ class Branding implements WordPressHooks
     /**
      * Add class hooks.
      */
-    public function addHooks()
+    public function addHooks(): void
     {
         add_filter('render_block_core/site-logo', [$this, 'defaultLogo'], 10, 2);
         add_action('wp_head', [$this, 'defaultFavicon'], 5);

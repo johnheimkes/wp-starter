@@ -3,8 +3,8 @@ Contributors: johnheimkes
 Tags: starter, block theme, companion
 Requires at least: 7.0
 Tested up to: 7.1
-Requires PHP: 8.0
-Stable tag: 1.2.0
+Requires PHP: 8.2
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,6 +29,9 @@ working if the theme changes:
   front-end admin bar is shown to administrators only.
 
 == Changelog ==
+
+= 1.3.0 =
+* Requires PHP 8.2; strict types throughout.
 
 = 1.2.0 =
 * Renamed to WP Starter Core.

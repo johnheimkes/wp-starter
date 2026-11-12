@@ -6,6 +6,8 @@
  * @package StarterCore\Content
  */
 
+declare(strict_types=1);
+
 namespace StarterCore\Content;
 
 /**

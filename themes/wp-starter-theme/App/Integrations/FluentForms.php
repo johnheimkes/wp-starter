@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Starter\App\Integrations;
 
 use Starter\App\Interfaces\WordPressHooks;
@@ -21,7 +23,7 @@ class FluentForms implements WordPressHooks
     /**
      * Add class hooks.
      */
-    public function addHooks()
+    public function addHooks(): void
     {
         if (! self::isActive()) {
             return;
@@ -51,7 +53,7 @@ class FluentForms implements WordPressHooks
      */
     public function submitButtonClass(array $data): array
     {
-        $class = $data['attributes']['class'] ?? '';
+        $class = (string) ($data['attributes']['class'] ?? '');
 
         if (false === strpos($class, 'wp-element-button')) {
             $data['attributes']['class'] = trim($class . ' wp-element-button');

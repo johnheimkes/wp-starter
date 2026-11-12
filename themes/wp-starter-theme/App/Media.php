@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Starter\App;
 
 use Starter\App\Interfaces\WordPressHooks;
@@ -21,7 +23,7 @@ class Media implements WordPressHooks
      *
      * SVG uploads moved to the companion plugin (wp-starter-core).
      */
-    public function addHooks()
+    public function addHooks(): void
     {
     }
 

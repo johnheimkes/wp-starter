@@ -52,7 +52,7 @@
   <rule ref="PHPCompatibilityWP"/>
 
   <!-- Set to the supported PHP version(s). -->
-  <config name="testVersion" value="8.0-"/>
+  <config name="testVersion" value="8.2-"/>
 
   <!-- Sniffs for deprecated WordPress code. -->
   <rule ref="WordPress.WP.AlternativeFunctions"/>

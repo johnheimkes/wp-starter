@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace StarterCore\Core;
 
 /**
@@ -9,5 +11,5 @@ namespace StarterCore\Core;
  */
 interface WordPressHooks
 {
-    public function addHooks();
+    public function addHooks(): void;
 }

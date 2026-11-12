@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Starter\App\Theme;
 
 use Starter\App\Interfaces\WordPressHooks;
@@ -37,7 +39,7 @@ class ColorScheme implements WordPressHooks
     /**
      * Add class hooks.
      */
-    public function addHooks()
+    public function addHooks(): void
     {
         add_action('init', [$this, 'registerBlock']);
         add_action('wp_head', [$this, 'printEarlyScript'], 0);

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace StarterCore\Integrations;
 
 use StarterCore\Core\WordPressHooks;
@@ -31,7 +33,7 @@ class Seo implements WordPressHooks
     /**
      * Add class hooks.
      */
-    public function addHooks()
+    public function addHooks(): void
     {
         add_action('after_setup_theme', [$this, 'addSupports']);
         add_filter('render_block_core/breadcrumbs', [$this, 'breadcrumbs'], 10, 2);

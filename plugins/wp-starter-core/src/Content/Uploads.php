@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace StarterCore\Content;
 
 use StarterCore\Core\WordPressHooks;
@@ -20,7 +22,7 @@ class Uploads implements WordPressHooks
     /**
      * Add class hooks.
      */
-    public function addHooks()
+    public function addHooks(): void
     {
         add_filter('upload_mimes', [$this, 'mimeTypes']);
         add_filter('wp_check_filetype_and_ext', [$this, 'checkFiletype'], 10, 4);

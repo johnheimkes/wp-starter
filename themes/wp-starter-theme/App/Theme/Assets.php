@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Starter\App\Theme;
 
 use Starter\App\Interfaces\WordPressHooks;
@@ -31,7 +33,7 @@ class Assets implements WordPressHooks
     /**
      * Add class hooks.
      */
-    public function addHooks()
+    public function addHooks(): void
     {
         add_action('wp_enqueue_scripts', [$this, 'enqueueStyles']);
         add_action('after_setup_theme', [$this, 'addEditorStyles']);

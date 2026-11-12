@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace StarterCore\Admin;
 
 use StarterCore\Core\WordPressHooks;
@@ -30,7 +32,7 @@ class SiteScripts implements WordPressHooks
     /**
      * Add class hooks.
      */
-    public function addHooks()
+    public function addHooks(): void
     {
         add_action('admin_menu', [$this, 'addPage']);
         add_action('admin_init', [$this, 'registerSettings']);
@@ -186,7 +188,7 @@ class SiteScripts implements WordPressHooks
         }
 
         $options = (array) get_option(self::OPTION, []);
-        $script  = $options[$map[$action]] ?? '';
+        $script  = (string) ($options[$map[$action]] ?? '');
 
         if ('' === trim($script)) {
             return;
