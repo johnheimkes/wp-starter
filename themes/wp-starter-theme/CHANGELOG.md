@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [5.1.0] - 2026-11-12
+### Changed
+- The Carousel and Slider group styles run on the **Interactivity API**:
+  - The server renders the track, arrows and dot container (`App/Blocks/Carousel.php`), so nothing jumps when the script loads.
+  - A script module (`assets/js/carousel.js`) handles the arrows, dots, arrow keys and autoplay. Slides are labelled "1 of 4" and so on.
+  - Without JavaScript the track still scrolls and the controls are hidden.
+- Removed: `assets/js/theme.js`.
+
 ## [5.0.0] - 2026-11-12
 ### Changed
 - **Breaking:** the theme now lives in `themes/wp-starter-theme` of the `wp-starter` repo, and site features moved to the companion plugin **WordPress Starter Core** (`plugins/wp-starter-core`). Activate the plugin alongside the theme. Moved:

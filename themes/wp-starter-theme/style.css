@@ -4,7 +4,7 @@ Theme URI: https://github.com/johnheimkes/wp-starter-theme
 Author: John Heimkes
 Author URI: https://johnheimkes.com
 Description: A full-site-editing block theme starter. Templates, template parts, patterns and global styles are all editable in the Site Editor; no page-builder plugin required.
-Version: 5.0.0
+Version: 5.1.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Requires at least: 7.0
@@ -293,7 +293,7 @@ img[src$="/assets/images/placeholder-team.svg"] {
 	padding: 1rem 1.25rem;
 }
 
-/* Carousel / slider group styles (assets/js/theme.js) ----------------------- */
+/* Carousel / slider group styles (App/Blocks/Carousel.php, assets/js/carousel.js) */
 .is-style-carousel,
 .is-style-slider {
 	--starter-per-view: 3;
@@ -320,7 +320,8 @@ img[src$="/assets/images/placeholder-team.svg"] {
 	}
 }
 
-/* Before the script runs (and without JS): a horizontally scrolling row. */
+/* In the editor (where the server markup isn't applied): a horizontally
+   scrolling row. On the front end the server adds .is-ready and the track. */
 .is-style-carousel:not(.is-ready),
 .is-style-slider:not(.is-ready),
 .starter-carousel__track {
@@ -411,6 +412,12 @@ img[src$="/assets/images/placeholder-team.svg"] {
 
 .starter-carousel__dot[aria-current="true"] {
 	opacity: 1;
+}
+
+/* Until the script has run (or without JavaScript) the track still scrolls,
+   but the arrows and dots stay hidden because they can't work yet. */
+.is-ready:not(.is-hydrated) > :is(.starter-carousel__arrow, .starter-carousel__dots) {
+	visibility: hidden;
 }
 
 .starter-carousel__arrow:focus-visible,
