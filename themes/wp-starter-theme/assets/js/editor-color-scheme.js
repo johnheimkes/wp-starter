@@ -77,6 +77,8 @@
 			MenuItem,
 			{
 				icon: on ? 'yes' : undefined,
+				role: 'menuitemcheckbox',
+				isSelected: on,
 				onClick: function () {
 					remember( ! on );
 					setOn( ! on );

@@ -9,7 +9,7 @@ Requires WordPress 7.0+ and PHP 8.2+, and the companion plugin WP Starter Core.
 ## Getting started
 
 1. Copy or clone the theme into `wp-content/themes/` and activate it. The homepage immediately shows a business layout (hero, services, about, testimonials, latest news, call to action).
-2. Open **Appearance → Editor** to set the logo, menus and fonts, and pick a colour palette under **Styles**. The default is **Dark**, and it switches to light automatically for visitors whose device prefers light (a sun / moon button in the header lets them switch by hand). Picking one of the presets (Light, Midnight, Sand, Mono, Ocean, Forest) fixes the site to that scheme.
+2. Open **Appearance → Editor** to set the logo, menus and fonts, and pick a colour palette under **Styles**. The default is **Dark**, and it switches to light automatically for visitors whose device prefers light (a sun / moon button in the header lets them switch by hand). Picking one of the presets (Light, Midnight, Sand, Mono, Ocean, Forest) fixes the site to that scheme. While editing, **Options (⋮) → Preview light colour scheme** shows the light variant.
 3. Edit the homepage in **Editor → Templates → Front Page**.
 4. For other pages, create a page and pick a starter layout when prompted (**About**, **Services**, **Contact** or **Landing**), then set the template to **Page Builder (full width, no title)** for edge-to-edge sections. Individual sections are in the inserter under the **Starter Theme** pattern category.
 

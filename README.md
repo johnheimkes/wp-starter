@@ -58,7 +58,7 @@ The theme and the plugin are versioned separately. Each has its own `CHANGELOG.m
 To release one, bump its version (and add its changelog entry), merge, then push a tag:
 
 ```
-git tag theme-v5.3.0 && git push origin theme-v5.3.0   # WP Starter Theme
+git tag theme-v5.4.0 && git push origin theme-v5.4.0   # WP Starter Theme
 git tag core-v1.3.0  && git push origin core-v1.3.0    # WP Starter Core
 ```
 
