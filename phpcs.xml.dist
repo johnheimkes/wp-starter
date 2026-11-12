@@ -68,6 +68,7 @@
   <rule ref="PSR1.Files.SideEffects.FoundWithSymbols">
     <exclude-pattern>*/functions.php</exclude-pattern>
     <exclude-pattern>*/plugins/wp-starter-core/wp-starter-core.php</exclude-pattern>
+    <exclude-pattern>*/tests/*</exclude-pattern>
   </rule>
 
   <!-- Patterns and block templates are PHP-wrapped HTML: a header docblock,

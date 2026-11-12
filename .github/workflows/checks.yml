@@ -4,6 +4,8 @@
 # - WordPress Theme Check on themes/wp-starter-theme, run with WP-CLI against a
 #   throwaway WordPress install
 # - WordPress Plugin Check on plugins/wp-starter-core (official action)
+# - PHP tests (tests/php, PHPUnit) run inside a throwaway WordPress with the
+#   theme and plugin active
 # - Browser tests (tests/e2e) with Playwright, against a throwaway WordPress with
 #   the theme and plugin active: smoke tests, an axe accessibility scan of every
 #   colour preset, editor block validity and a performance budget. They run on
@@ -122,6 +124,46 @@ jobs:
         with:
           build-dir: plugins/wp-starter-core
           slug: wp-starter-core
+
+  php-tests:
+    name: PHP tests
+    runs-on: ubuntu-latest
+    env:
+      WP_PATH: ${{ github.workspace }}/wordpress
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: repo
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'  # the minimum supported version
+          coverage: none
+          extensions: mysqli
+          tools: composer, wp-cli
+
+      - name: Start MySQL
+        run: sudo systemctl start mysql.service
+
+      - name: Install WordPress with the theme and plugin
+        run: |
+          wp core download --path="$WP_PATH"
+          wp config create --path="$WP_PATH" --dbname=wordpress --dbuser=root --dbpass=root --dbhost=127.0.0.1
+          wp db create --path="$WP_PATH"
+          wp core install --path="$WP_PATH" --url=http://localhost --title="Starter" \
+            --admin_user=admin --admin_password=password --admin_email=admin@example.com --skip-email
+          ln -s "$GITHUB_WORKSPACE/repo/themes/wp-starter-theme" "$WP_PATH/wp-content/themes/wp-starter-theme"
+          ln -s "$GITHUB_WORKSPACE/repo/plugins/wp-starter-core" "$WP_PATH/wp-content/plugins/wp-starter-core"
+          wp theme activate wp-starter-theme --path="$WP_PATH"
+          wp plugin activate wp-starter-core --path="$WP_PATH"
+
+      - name: Install PHPUnit
+        working-directory: repo
+        run: composer install --no-interaction --no-progress
+
+      - name: Run PHP tests
+        working-directory: repo
+        run: wp eval-file tests/php/run.php --path="$WP_PATH"
 
   browser-tests:
     name: Browser tests (WordPress ${{ matrix.wp }})
