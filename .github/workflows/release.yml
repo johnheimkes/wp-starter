@@ -1,0 +1,93 @@
+# Builds an installable zip and publishes a GitHub release when a version tag
+# is pushed. The theme and the plugin are released separately:
+#
+#   git tag theme-v5.2.1 && git push origin theme-v5.2.1   -> wp-starter-theme-5.2.1.zip
+#   git tag core-v1.2.0  && git push origin core-v1.2.0    -> wp-starter-core-1.2.0.zip
+#
+# The tag must match the version in the theme's style.css or the plugin's main
+# file. The zip includes a freshly generated translation template
+# (languages/*.pot), and the release notes are that version's CHANGELOG section.
+name: Release
+
+on:
+  push:
+    tags:
+      - 'theme-v*'
+      - 'core-v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: wp-cli
+
+      - name: Work out what is being released
+        id: package
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          case "$tag" in
+            theme-v*)
+              dir=themes/wp-starter-theme; slug=wp-starter-theme; domain=wp-starter-theme
+              header=$(grep -m1 '^Version:' "$dir/style.css") ;;
+            core-v*)
+              dir=plugins/wp-starter-core; slug=wp-starter-core; domain=wp-starter-core
+              header=$(grep -m1 'Version:' "$dir/wp-starter-core.php") ;;
+          esac
+          version="${tag#*-v}"
+          file_version=$(echo "$header" | sed -E 's/.*Version:[[:space:]]*//' | tr -d '[:space:]')
+          if [ "$version" != "$file_version" ]; then
+            echo "::error::Tag $tag says $version, but $dir says $file_version."
+            exit 1
+          fi
+          {
+            echo "dir=$dir"; echo "slug=$slug"; echo "domain=$domain"; echo "version=$version"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Build the zip
+        env:
+          DIR: ${{ steps.package.outputs.dir }}
+          SLUG: ${{ steps.package.outputs.slug }}
+          DOMAIN: ${{ steps.package.outputs.domain }}
+          VERSION: ${{ steps.package.outputs.version }}
+        run: |
+          mkdir -p build
+          cp -R "$DIR" "build/$SLUG"
+          mkdir -p "build/$SLUG/languages"
+          wp i18n make-pot "build/$SLUG" "build/$SLUG/languages/$DOMAIN.pot" --domain="$DOMAIN" --exclude=languages
+          (cd build && zip -qr "$SLUG-$VERSION.zip" "$SLUG")
+          unzip -l "build/$SLUG-$VERSION.zip" | tail -1
+
+      - name: Release notes from the changelog
+        env:
+          DIR: ${{ steps.package.outputs.dir }}
+          VERSION: ${{ steps.package.outputs.version }}
+        run: |
+          awk -v v="$VERSION" '
+            index($0, "## [" v "]") == 1 { found = 1; next }
+            found && /^## \[/ { exit }
+            found { print }
+          ' "$DIR/CHANGELOG.md" > notes.md
+          [ -s notes.md ] || echo "See CHANGELOG.md." > notes.md
+          cat notes.md
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLUG: ${{ steps.package.outputs.slug }}
+          VERSION: ${{ steps.package.outputs.version }}
+        run: |
+          case "$SLUG" in
+            wp-starter-theme) title="WP Starter Theme $VERSION" ;;
+            *) title="WP Starter Core $VERSION" ;;
+          esac
+          gh release create "$GITHUB_REF_NAME" "build/$SLUG-$VERSION.zip" --title "$title" --notes-file notes.md
