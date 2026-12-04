@@ -4,7 +4,7 @@ Tags: starter, block theme, companion
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,9 @@ working if the theme changes:
   front-end admin bar is shown to administrators only.
 
 == Changelog ==
+
+= 1.7.1 =
+* Site Scripts: a tip on the settings page about managing tags through one Google Tag Manager container.
 
 = 1.7.0 =
 * Optional Projects post type and Project types taxonomy for portfolios (Settings → Reading → Portfolio).

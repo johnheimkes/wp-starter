@@ -86,6 +86,12 @@ class SiteScripts implements WordPressHooks
             '',
             function () {
                 echo '<p>' . esc_html__('Code entered here is output on every page of the site exactly as written. Include the surrounding <script> tags.', 'starter-core') . '</p>';
+                printf(
+                    '<p class="description">%1$s <a href="%2$s" target="_blank" rel="noopener">%3$s</a></p>',
+                    esc_html__('Tip: paste one Google Tag Manager container here (its Head and After opening <body> snippets), then add, change and remove analytics and marketing tags in Tag Manager instead of editing this page.', 'starter-core'),
+                    esc_url('https://support.google.com/tagmanager/answer/14847097'),
+                    esc_html__('How to install Tag Manager', 'starter-core')
+                );
             },
             self::PAGE
         );
