@@ -18,6 +18,11 @@ updates:
     groups:
       dev-tools:
         patterns: ["*"]
+    ignore:
+      # PHPUnit 12+ needs a newer PHP than the 8.2 minimum the theme, plugin
+      # and CI support. Lift this when the minimum PHP version goes up.
+      - dependency-name: "phpunit/phpunit"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: npm
     directory: /
