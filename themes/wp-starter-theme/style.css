@@ -4,7 +4,7 @@ Theme URI: https://github.com/johnheimkes/wp-starter-theme
 Author: John Heimkes
 Author URI: https://johnheimkes.com
 Description: A full-site-editing block theme starter. Templates, template parts, patterns and global styles are all editable in the Site Editor; no page-builder plugin required.
-Version: 5.7.0
+Version: 5.7.1
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Requires at least: 7.0
@@ -54,7 +54,15 @@ body {
 	navigation: auto;
 }
 
+/* The header also sits above the page, so its dropdowns and mobile menu do
+   too. view-transition-name makes it a stacking context; without a z-index,
+   anything positioned later in the page (the main element, Cover blocks,
+   carousels, the image lightbox button at z-index 100) paints over a
+   submenu that hangs below the header. Stays under the admin bar (99999) and
+   the open lightbox (100000). */
 .site-header {
+	position: relative;
+	z-index: 1000;
 	view-transition-name: site-header;
 }
 

@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [5.7.1] - 2026-12-04
+### Fixed
+- Header dropdowns showed behind the page below the header: behind the Homepage Hero and Page Header (and any Cover block), and on every page they couldn't be clicked where they hung over the content. The mobile menu also showed parts of the page through it. The header now sits above the page content; image lightboxes still open over it.
+
+### Changed
+- Browser tests add a dropdown to the test menu and check that it opens above the page (home hero, `/patterns/`, the sample project) and that the open mobile menu covers the whole page.
+
 ## [5.7.0] - 2026-12-04
 ### Added
 - Portfolio templates for Starter Core's Projects: **Single project** (featured-image banner, project type, content, previous/next), **Projects archive** and **Project type** (a paginated grid).
