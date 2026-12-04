@@ -4,6 +4,10 @@ All notable changes to the Starter Core plugin are documented here.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [1.5.0] - 2026-12-04
+### Changed
+- Requires **PHP 8.4**, up from 8.2. WordPress won't activate or update the plugin on older PHP.
+
 ## [1.4.0] - 2026-12-04
 ### Changed
 - **Breaking:** renamed to **Starter Core**, with folder, main file, slug and text domain `starter-core` (was `wp-starter-core`). WordPress.org bars "wp" in plugin names and slugs, and Plugin Check flagged both. WordPress sees the new folder as a different plugin: delete `wp-starter-core` and activate Starter Core. Settings carry over, since option names didn't change. Release zips are now `starter-core-<version>.zip`.

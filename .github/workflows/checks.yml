@@ -34,7 +34,7 @@ jobs:
 
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '8.4'
           coverage: none
           tools: composer
 
@@ -70,7 +70,7 @@ jobs:
 
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '8.4'
           coverage: none
           extensions: mysqli
           tools: wp-cli
@@ -156,7 +156,7 @@ jobs:
 
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.2'  # the minimum supported version
+          php-version: '8.4'  # the minimum supported version
           coverage: none
           extensions: mysqli
           tools: composer, wp-cli
@@ -203,7 +203,7 @@ jobs:
 
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.2'  # the minimum supported version
+          php-version: '8.4'  # the minimum supported version
           coverage: none
           extensions: mysqli
           tools: wp-cli
