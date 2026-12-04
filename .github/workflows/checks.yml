@@ -3,7 +3,7 @@
 # - JSON files parse (theme.json, style variations, block.json)
 # - WordPress Theme Check on themes/wp-starter-theme, run with WP-CLI against a
 #   throwaway WordPress install
-# - WordPress Plugin Check on plugins/wp-starter-core (official action)
+# - WordPress Plugin Check on plugins/starter-core (official action)
 # - PHP tests (tests/php, PHPUnit) run inside a throwaway WordPress with the
 #   theme and plugin active
 # - Browser tests (tests/e2e) with Playwright, against a throwaway WordPress with
@@ -141,8 +141,8 @@ jobs:
 
       - uses: WordPress/plugin-check-action@v1
         with:
-          build-dir: plugins/wp-starter-core
-          slug: wp-starter-core
+          build-dir: plugins/starter-core
+          slug: starter-core
 
   php-tests:
     name: PHP tests
@@ -172,9 +172,9 @@ jobs:
           wp core install --path="$WP_PATH" --url=http://localhost --title="Starter" \
             --admin_user=admin --admin_password=password --admin_email=admin@example.com --skip-email
           ln -s "$GITHUB_WORKSPACE/repo/themes/wp-starter-theme" "$WP_PATH/wp-content/themes/wp-starter-theme"
-          ln -s "$GITHUB_WORKSPACE/repo/plugins/wp-starter-core" "$WP_PATH/wp-content/plugins/wp-starter-core"
+          ln -s "$GITHUB_WORKSPACE/repo/plugins/starter-core" "$WP_PATH/wp-content/plugins/starter-core"
           wp theme activate wp-starter-theme --path="$WP_PATH"
-          wp plugin activate wp-starter-core --path="$WP_PATH"
+          wp plugin activate starter-core --path="$WP_PATH"
 
       - name: Install PHPUnit
         working-directory: repo
@@ -226,11 +226,11 @@ jobs:
           # and JS as static files, and on the Ubuntu 26.04 runners it no
           # longer serves files through links that point outside WordPress.
           cp -R "$GITHUB_WORKSPACE/repo/themes/wp-starter-theme" "$WP_PATH/wp-content/themes/wp-starter-theme"
-          cp -R "$GITHUB_WORKSPACE/repo/plugins/wp-starter-core" "$WP_PATH/wp-content/plugins/wp-starter-core"
+          cp -R "$GITHUB_WORKSPACE/repo/plugins/starter-core" "$WP_PATH/wp-content/plugins/starter-core"
           mkdir -p "$WP_PATH/wp-content/mu-plugins"
           cp "$GITHUB_WORKSPACE/repo/tests/e2e/preset-switcher.php" "$WP_PATH/wp-content/mu-plugins/preset-switcher.php"
           wp theme activate wp-starter-theme --path="$WP_PATH"
-          wp plugin activate wp-starter-core --path="$WP_PATH"
+          wp plugin activate starter-core --path="$WP_PATH"
           wp eval-file repo/tests/e2e/setup.php --path="$WP_PATH"
 
       - name: Start the web server

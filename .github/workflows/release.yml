@@ -2,7 +2,7 @@
 # is pushed. The theme and the plugin are released separately:
 #
 #   git tag theme-v5.2.1 && git push origin theme-v5.2.1   -> wp-starter-theme-5.2.1.zip
-#   git tag core-v1.2.0  && git push origin core-v1.2.0    -> wp-starter-core-1.2.0.zip
+#   git tag core-v1.2.0  && git push origin core-v1.2.0    -> starter-core-1.2.0.zip
 #
 # The tag must match the version in the theme's style.css or the plugin's main
 # file. The zip includes a freshly generated translation template
@@ -40,8 +40,8 @@ jobs:
               dir=themes/wp-starter-theme; slug=wp-starter-theme; domain=wp-starter-theme
               header=$(grep -m1 '^Version:' "$dir/style.css") ;;
             core-v*)
-              dir=plugins/wp-starter-core; slug=wp-starter-core; domain=wp-starter-core
-              header=$(grep -m1 'Version:' "$dir/wp-starter-core.php") ;;
+              dir=plugins/starter-core; slug=starter-core; domain=starter-core
+              header=$(grep -m1 'Version:' "$dir/starter-core.php") ;;
           esac
           version="${tag#*-v}"
           file_version=$(echo "$header" | sed -E 's/.*Version:[[:space:]]*//' | tr -d '[:space:]')
@@ -88,6 +88,6 @@ jobs:
         run: |
           case "$SLUG" in
             wp-starter-theme) title="WP Starter Theme $VERSION" ;;
-            *) title="WP Starter Core $VERSION" ;;
+            *) title="Starter Core $VERSION" ;;
           esac
           gh release create "$GITHUB_REF_NAME" "build/$SLUG-$VERSION.zip" --title "$title" --notes-file notes.md

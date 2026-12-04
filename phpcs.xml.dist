@@ -43,7 +43,7 @@
     <properties>
       <property name="text_domain" type="array">
         <element value="wp-starter-theme"/>
-        <element value="wp-starter-core"/>
+        <element value="starter-core"/>
       </property>
     </properties>
   </rule>
@@ -70,7 +70,7 @@
   <!-- Ignore side effects in the theme's functions.php and the plugin's main file -->
   <rule ref="PSR1.Files.SideEffects.FoundWithSymbols">
     <exclude-pattern>*/functions.php</exclude-pattern>
-    <exclude-pattern>*/plugins/wp-starter-core/wp-starter-core.php</exclude-pattern>
+    <exclude-pattern>*/plugins/starter-core/starter-core.php</exclude-pattern>
     <exclude-pattern>*/tests/*</exclude-pattern>
   </rule>
 

@@ -1,10 +1,10 @@
-=== WP Starter Core ===
+=== Starter Core ===
 Contributors: johnheimkes
 Tags: starter, block theme, companion
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.3.1
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,6 +29,9 @@ working if the theme changes:
   front-end admin bar is shown to administrators only.
 
 == Changelog ==
+
+= 1.4.0 =
+* Renamed to Starter Core (slug and text domain `starter-core`). WordPress.org bars "wp" in plugin names and slugs. Activate the plugin again after updating.
 
 = 1.3.1 =
 * languages/ folder added; removed the unneeded load_plugin_textdomain() call.
