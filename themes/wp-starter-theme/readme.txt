@@ -6,7 +6,7 @@ Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A full-site-editing block theme starter, used with its companion plugin WP Starter Core.
+A full-site-editing block theme starter, used with its companion plugin Starter Core.
 
 == Description ==
 
@@ -23,7 +23,7 @@ Site Editor. It includes:
 * Fluent Forms styling and a contact page pattern.
 
 Site features that must survive a theme change (post types, shortcodes, SEO
-fallbacks, contact details, site scripts) live in the WP Starter Core plugin.
+fallbacks, contact details, site scripts) live in the Starter Core plugin.
 
 See README.md for the full documentation.
 

@@ -49,9 +49,9 @@ class SiteScripts implements WordPressHooks
     protected function locations(): array
     {
         return [
-            'head_scripts'   => __('Head', 'wp-starter-core'),
-            'body_scripts'   => __('After opening <body>', 'wp-starter-core'),
-            'footer_scripts' => __('Before closing </body>', 'wp-starter-core'),
+            'head_scripts'   => __('Head', 'starter-core'),
+            'body_scripts'   => __('After opening <body>', 'starter-core'),
+            'footer_scripts' => __('Before closing </body>', 'starter-core'),
         ];
     }
 
@@ -61,8 +61,8 @@ class SiteScripts implements WordPressHooks
     public function addPage(): void
     {
         add_options_page(
-            __('Site Scripts', 'wp-starter-core'),
-            __('Site Scripts', 'wp-starter-core'),
+            __('Site Scripts', 'starter-core'),
+            __('Site Scripts', 'starter-core'),
             'manage_options',
             self::PAGE,
             [$this, 'renderPage']
@@ -85,7 +85,7 @@ class SiteScripts implements WordPressHooks
             'starter_site_scripts_section',
             '',
             function () {
-                echo '<p>' . esc_html__('Code entered here is output on every page of the site exactly as written. Include the surrounding <script> tags.', 'wp-starter-core') . '</p>';
+                echo '<p>' . esc_html__('Code entered here is output on every page of the site exactly as written. Include the surrounding <script> tags.', 'starter-core') . '</p>';
             },
             self::PAGE
         );

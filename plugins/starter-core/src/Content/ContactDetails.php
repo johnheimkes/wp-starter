@@ -47,9 +47,9 @@ class ContactDetails implements WordPressHooks
     public static function fields(): array
     {
         return [
-            'phone'   => __('Phone', 'wp-starter-core'),
-            'email'   => __('Email', 'wp-starter-core'),
-            'address' => __('Address', 'wp-starter-core'),
+            'phone'   => __('Phone', 'starter-core'),
+            'email'   => __('Email', 'starter-core'),
+            'address' => __('Address', 'starter-core'),
         ];
     }
 
@@ -75,7 +75,7 @@ class ContactDetails implements WordPressHooks
         }
 
         register_block_bindings_source(self::SOURCE, [
-            'label'              => __('Contact details', 'wp-starter-core'),
+            'label'              => __('Contact details', 'starter-core'),
             'get_value_callback' => [$this, 'value'],
         ]);
     }
@@ -151,9 +151,9 @@ class ContactDetails implements WordPressHooks
 
         add_settings_section(
             'starter_contact',
-            __('Contact details', 'wp-starter-core'),
+            __('Contact details', 'starter-core'),
             static function (): void {
-                echo '<p>' . esc_html__('Shown in the footer and anywhere a block is connected to "Contact details".', 'wp-starter-core') . '</p>';
+                echo '<p>' . esc_html__('Shown in the footer and anywhere a block is connected to "Contact details".', 'starter-core') . '</p>';
             },
             'general'
         );

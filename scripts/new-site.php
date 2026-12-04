@@ -9,9 +9,9 @@
  *
  * Creates <out>/themes/<slug> and <out>/plugins/<slug>-core (default out:
  * build/<slug>), with:
- * - names: "WP Starter Theme" → "Acme Dental", "WP Starter Core" → "Acme Dental Core"
+ * - names: "WP Starter Theme" → "Acme Dental", "Starter Core" → "Acme Dental Core"
  * - slugs and text domains: wp-starter-theme → acme-dental,
- *   wp-starter-core → acme-dental-core, and the wp-starter/… block, pattern and
+ *   starter-core → acme-dental-core, and the wp-starter/… block, pattern and
  *   binding names → acme-dental/…
  * - PHP namespaces: Starter\ → AcmeDental\, StarterCore\ → AcmeDentalCore\
  * - versions reset to 1.0.0 and fresh changelogs
@@ -89,19 +89,19 @@ $copy = static function (string $from, string $to) use (&$copy): void {
 };
 
 $copy($root . '/themes/wp-starter-theme', $theme);
-$copy($root . '/plugins/wp-starter-core', $plugin);
-rename($plugin . '/wp-starter-core.php', $plugin . '/' . $slug . '-core.php');
+$copy($root . '/plugins/starter-core', $plugin);
+rename($plugin . '/starter-core.php', $plugin . '/' . $slug . '-core.php');
 
 $starterTheme = preg_match('/^Version:\s*(\S+)/m', (string) file_get_contents($root . '/themes/wp-starter-theme/style.css'), $m) ? $m[1] : '';
-$starterCore  = preg_match('/Version:\s*(\S+)/', (string) file_get_contents($root . '/plugins/wp-starter-core/wp-starter-core.php'), $m) ? $m[1] : '';
+$starterCore  = preg_match('/Version:\s*(\S+)/', (string) file_get_contents($root . '/plugins/starter-core/starter-core.php'), $m) ? $m[1] : '';
 
 // Order matters: longer names first.
 $replace = [
     'WP Starter Theme' => $name,
-    'WP Starter Core'  => $name . ' Core',
+    'Starter Core'     => $name . ' Core',
     'WP Starter'       => $name,
     'wp-starter-theme' => $slug,
-    'wp-starter-core'  => $slug . '-core',
+    'starter-core'     => $slug . '-core',
     'wp-starter'       => $slug,
 ];
 
@@ -144,13 +144,13 @@ $edit($plugin . '/' . $slug . '-core.php', [
 ]);
 $edit($plugin . '/readme.txt', [
     '/^Stable tag: \S+/m'         => 'Stable tag: 1.0.0',
-    '/== Changelog ==.*/s'        => "== Changelog ==\n\n= 1.0.0 =\n* Started from WP Starter Core {$starterCore}.\n",
+    '/== Changelog ==.*/s'        => "== Changelog ==\n\n= 1.0.0 =\n* Started from Starter Core {$starterCore}.\n",
 ]);
 
 $date = gmdate('Y-m-d');
 $log  = "# Change Log\n\nThe format is based on [Keep a Changelog](http://keepachangelog.com/)\nand this project adheres to [Semantic Versioning](http://semver.org/).\n\n## [1.0.0] - {$date}\n### Added\n- Started from %s %s.\n";
 file_put_contents($theme . '/CHANGELOG.md', sprintf($log, 'WP Starter Theme', $starterTheme));
-file_put_contents($plugin . '/CHANGELOG.md', sprintf($log, 'WP Starter Core', $starterCore));
+file_put_contents($plugin . '/CHANGELOG.md', sprintf($log, 'Starter Core', $starterCore));
 
 echo "Created \"{$name}\" ({$count} files renamed):\n";
 echo "  theme:  {$theme}\n";

@@ -21,7 +21,7 @@ class Media implements WordPressHooks
     /**
      * Add class hooks.
      *
-     * SVG uploads moved to the companion plugin (wp-starter-core).
+     * SVG uploads moved to the companion plugin (starter-core).
      */
     public function addHooks(): void
     {

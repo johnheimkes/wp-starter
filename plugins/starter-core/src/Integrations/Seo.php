@@ -106,7 +106,7 @@ class Seo implements WordPressHooks
             '<nav class="%1$s"%2$s aria-label="%3$s">%4$s</nav>',
             esc_attr($class . ' starter-breadcrumbs'),
             $style ? ' style="' . esc_attr($style) . '"' : '',
-            esc_attr__('Breadcrumbs', 'wp-starter-core'),
+            esc_attr__('Breadcrumbs', 'starter-core'),
             $trail
         );
     }

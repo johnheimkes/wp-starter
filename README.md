@@ -5,7 +5,7 @@ A starting point for WordPress sites, in two parts that are used together:
 | Folder | What it is |
 | --- | --- |
 | [`themes/wp-starter-theme`](themes/wp-starter-theme) | A full-site-editing **block theme**: templates, patterns, colour schemes, fonts and styles. See its [README](themes/wp-starter-theme/README.md). |
-| [`plugins/wp-starter-core`](plugins/wp-starter-core) | The **companion plugin**: site features that must survive a theme change, such as post types, shortcodes and SEO fallbacks. See its [readme](plugins/wp-starter-core/readme.txt). |
+| [`plugins/starter-core`](plugins/starter-core) | The **companion plugin**: site features that must survive a theme change, such as post types, shortcodes and SEO fallbacks. See its [readme](plugins/starter-core/readme.txt). |
 
 The layout mirrors `wp-content`.
 
@@ -38,7 +38,7 @@ site's `wp-content` (for example in Local):
 
 ```
 ln -s /path/to/wp-starter/themes/wp-starter-theme  wp-content/themes/wp-starter-theme
-ln -s /path/to/wp-starter/plugins/wp-starter-core  wp-content/plugins/wp-starter-core
+ln -s /path/to/wp-starter/plugins/starter-core  wp-content/plugins/starter-core
 ```
 
 Shared tooling lives at the root: `composer.json` and `phpcs.xml.dist` (coding
@@ -99,7 +99,7 @@ To release one, bump its version (and add its changelog entry), merge, then push
 
 ```
 git tag theme-v5.4.1 && git push origin theme-v5.4.1   # WP Starter Theme
-git tag core-v1.3.1  && git push origin core-v1.3.1    # WP Starter Core
+git tag core-v1.4.0  && git push origin core-v1.4.0    # Starter Core
 ```
 
 The **Release** workflow checks that the tag matches the version in `style.css` or

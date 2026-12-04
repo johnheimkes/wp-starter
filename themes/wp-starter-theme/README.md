@@ -2,7 +2,7 @@
 
 A full-site-editing **block theme** starter for WordPress. Everything visual (templates, header, footer, colours, typography, buttons) is editable in **Appearance → Editor**, and page layouts are built from block patterns. No page-builder plugin and no build step required.
 
-Requires WordPress 7.0+ and PHP 8.2+, and the companion plugin WP Starter Core.
+Requires WordPress 7.0+ and PHP 8.2+, and the companion plugin Starter Core.
 
 > Looking for the classic, ACF-powered version? It's tagged [`v1`](https://github.com/johnheimkes/wp-starter-theme/tree/v1).
 
@@ -90,7 +90,7 @@ The carousel is built on the WordPress Interactivity API: the server renders its
 | `.btn--white`                     | Button block style **White**                                        |
 | Primary / Footer menu locations   | Navigation blocks in the header and footer parts                    |
 
-The `[button]` / `[tooltip]` shortcodes, SVG uploads, editor role capabilities and the post type / taxonomy helpers live in the companion plugin, **WP Starter Core** (`plugins/wp-starter-core` in this repo), so they keep working if the theme changes. Activate it alongside the theme. The FAQ and Testimonial post types were replaced by the FAQ accordion and Testimonials patterns in 4.2.0.
+The `[button]` / `[tooltip]` shortcodes, SVG uploads, editor role capabilities and the post type / taxonomy helpers live in the companion plugin, **Starter Core** (`plugins/starter-core` in this repo), so they keep working if the theme changes. Activate it alongside the theme. The FAQ and Testimonial post types were replaced by the FAQ accordion and Testimonials patterns in 4.2.0.
 
 ## Forms (Fluent Forms)
 
@@ -158,7 +158,7 @@ Every pull request runs **Checks** on GitHub (`.github/workflows/checks.yml` at 
 - **Theme Check:** the official plugin.
   - The theme deliberately registers its own block (the colour scheme toggle), which WordPress.org's directory doesn't allow. That result is listed in `.github/theme-check-allowed.txt`.
   - Anything else marked REQUIRED fails the check. The full report is in each run's summary.
-- **Plugin Check:** the official action, on `plugins/wp-starter-core`.
+- **Plugin Check:** the official action, on `plugins/starter-core`.
 - **PHP tests:** PHPUnit tests (`tests/php`) for the theme's and plugin's logic, run inside a fresh WordPress with both active.
 - **Browser tests:** Playwright tests (`tests/e2e`) against a fresh WordPress with the theme and plugin active, on the current WordPress release and the next one (nightly, warning only). They check:
   - Pages load cleanly, and the mobile menu, colour scheme toggle and slider work.
