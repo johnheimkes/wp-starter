@@ -3,6 +3,10 @@
  * page and the patterns page. The limits leave room to grow (measured in
  * November 2026: about 265 KB, 9 requests and no layout shift for the home
  * page); raise them deliberately if a feature really needs more.
+ *
+ * /patterns/ is a test page that holds every section pattern at once, so its
+ * HTML grows with each new pattern (about 170 KB with 23 sections, December
+ * 2026). It gets its own HTML limit; everything else uses the same budget.
  */
 const { test, expect } = require( '@playwright/test' );
 
@@ -14,6 +18,10 @@ const BUDGET = {
 	fontKB: 120,
 	totalKB: 450,
 	layoutShift: 0.05,
+};
+
+const PAGE_BUDGET = {
+	'/patterns/': { htmlKB: 250 },
 };
 
 for ( const path of [ '/', '/patterns/' ] ) {
@@ -50,7 +58,8 @@ for ( const path of [ '/', '/patterns/' ] ) {
 
 		console.log( `${ path }: ${ JSON.stringify( measured ) }` );
 
-		const over = Object.keys( BUDGET ).filter( ( key ) => measured[ key ] > BUDGET[ key ] ).map( ( key ) => `${ key }: ${ measured[ key ] } > ${ BUDGET[ key ] }` );
+		const budget = { ...BUDGET, ...PAGE_BUDGET[ path ] };
+		const over = Object.keys( budget ).filter( ( key ) => measured[ key ] > budget[ key ] ).map( ( key ) => `${ key }: ${ measured[ key ] } > ${ budget[ key ] }` );
 		expect( over ).toEqual( [] );
 	} );
 }

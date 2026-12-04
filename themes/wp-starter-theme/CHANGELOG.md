@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Changed
 - Browser tests turn Projects on and add a sample project, and check `/projects/` and the sample project for errors and accessibility.
+- Performance budget: `/patterns/`, the test page holding every section, may now use up to 250 KB of HTML (it measures about 170 KB). Other pages keep the 150 KB limit.
 
 ## [5.6.0] - 2026-12-04
 ### Added
