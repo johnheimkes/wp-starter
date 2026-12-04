@@ -36,7 +36,8 @@ class SiteScripts implements WordPressHooks
     {
         add_action('admin_menu', [$this, 'addPage']);
         add_action('admin_init', [$this, 'registerSettings']);
-        add_action('wp_head', [$this, 'printScripts'], 99);
+        // Early in <head>, as Google Tag Manager and similar snippets ask.
+        add_action('wp_head', [$this, 'printScripts'], 1);
         add_action('wp_body_open', [$this, 'printScripts'], 1);
         add_action('wp_footer', [$this, 'printScripts'], 99);
     }

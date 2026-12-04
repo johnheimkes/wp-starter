@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ## [1.7.1] - 2026-12-04
 ### Changed
 - **Settings → Site Scripts** suggests pasting one Google Tag Manager container and managing analytics and marketing tags there, with a link to Google's install guide.
+- **Site Scripts** Head code now prints near the top of `<head>` (priority 1, was 99), where Google Tag Manager asks for it.
 
 ## [1.7.0] - 2026-12-04
 ### Added

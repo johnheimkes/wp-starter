@@ -35,6 +35,7 @@ working if the theme changes:
 
 = 1.7.1 =
 * Site Scripts: a tip on the settings page about managing tags through one Google Tag Manager container.
+* Site Scripts: Head code prints near the top of <head>.
 
 = 1.7.0 =
 * Optional Projects post type and Project types taxonomy for portfolios (Settings → Reading → Portfolio).
