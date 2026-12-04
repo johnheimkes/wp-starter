@@ -139,6 +139,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # The action runs WordPress in wp-env, which defaults to an older PHP
+      # than our minimum, so the plugin wouldn't activate. wp-env reads this
+      # file from the repo root; it's outside the plugin, so it isn't checked.
+      - name: Run wp-env on PHP 8.4
+        run: |
+          echo '{ "phpVersion": "8.4" }' > .wp-env.json
+
       - uses: WordPress/plugin-check-action@v1
         with:
           build-dir: plugins/starter-core
