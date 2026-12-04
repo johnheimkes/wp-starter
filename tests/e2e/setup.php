@@ -5,6 +5,8 @@
  * `wp eval-file tests/e2e/setup.php`):
  * - a "Patterns" page (/patterns/) holding every section pattern of the theme
  * - pretty permalinks
+ * - Projects turned on (Starter Core), with one sample project using the Case
+ *   study layout, so the portfolio templates and patterns are tested too
  * - a menu, as on a real site. Without one, the Navigation block falls back to
  *   listing every page, nested inside its own list, which accessibility
  *   checkers rightly flag. That fallback never appears once a menu exists.
@@ -37,6 +39,26 @@ $id = wp_insert_post([
     'post_content' => $content,
 ]);
 
+// Projects: on for the following requests. Register now so this request can add one.
+update_option('starter_projects', true);
+(new StarterCore\Content\Projects())->register();
+flush_rewrite_rules();
+
+$project = get_page_by_path('sample-project', OBJECT, 'project');
+$type    = term_exists('Branding', 'project_type') ?: wp_insert_term('Branding', 'project_type');
+
+$project_id = wp_insert_post([
+    'ID'           => $project ? $project->ID : 0,
+    'post_type'    => 'project',
+    'post_status'  => 'publish',
+    'post_title'   => 'Sample project',
+    'post_name'    => 'sample-project',
+    'post_excerpt' => 'A short summary of the project.',
+    'post_content' => '<!-- wp:pattern {"slug":"wp-starter/page-case-study"} /-->',
+]);
+
+wp_set_object_terms($project_id, [(int) $type['term_id']], 'project_type');
+
 $links = '';
 
 foreach (['/' => 'Home', '/patterns/' => 'Patterns', '/sample-page/' => 'Sample page'] as $path => $label) {
@@ -59,4 +81,4 @@ wp_insert_post([
     'post_date'    => current_time('mysql'),
 ]);
 
-WP_CLI::success(sprintf('Patterns page %d with %d characters; menu ready.', $id, strlen($content)));
+WP_CLI::success(sprintf('Patterns page %d with %d characters; sample project %d; menu ready.', $id, strlen($content), $project_id));

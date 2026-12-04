@@ -1,12 +1,13 @@
 /**
  * Smoke tests and an accessibility scan of the theme's front end.
- * Pages: the home page, /patterns/ (every section pattern, made by setup.php)
- * and WordPress's sample page.
+ * Pages: the home page, /patterns/ (every section pattern, made by setup.php),
+ * WordPress's sample page, and the Projects archive and sample project (also
+ * made by setup.php).
  */
 const { test, expect } = require( '@playwright/test' );
 const AxeBuilder = require( '@axe-core/playwright' ).default;
 
-const PAGES = [ '/', '/patterns/', '/sample-page/' ];
+const PAGES = [ '/', '/patterns/', '/sample-page/', '/projects/', '/projects/sample-project/' ];
 
 // The default (Dark) scheme plus every colour preset in styles/. Presets are
 // applied per request by the test helper plugin tests/e2e/preset-switcher.php.
