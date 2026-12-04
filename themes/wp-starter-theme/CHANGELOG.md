@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [5.5.0] - 2026-12-04
+### Changed
+- Requires **PHP 8.4**, up from 8.2. WordPress won't activate or update the theme on older PHP.
+- Development: PHPUnit 13 (was 11), and every check runs on PHP 8.4. PHPCompatibility checks for 8.4+.
+
 ## [5.4.1] - 2026-11-12
 ### Added
 - `readme.txt` with requirements, a description and third-party credits (Montserrat and Lato, SIL OFL 1.1). This clears Theme Check's missing-readme error.

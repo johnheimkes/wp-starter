@@ -4,12 +4,12 @@ Theme URI: https://github.com/johnheimkes/wp-starter-theme
 Author: John Heimkes
 Author URI: https://johnheimkes.com
 Description: A full-site-editing block theme starter. Templates, template parts, patterns and global styles are all editable in the Site Editor; no page-builder plugin required.
-Version: 5.4.1
+Version: 5.5.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Requires at least: 7.0
 Tested up to: 7.1
-Requires PHP: 8.2
+Requires PHP: 8.4
 Text Domain: wp-starter-theme
 Domain Path: /languages
 Tags: full-site-editing, block-patterns, block-styles, custom-colors, custom-logo, editor-style, wide-blocks

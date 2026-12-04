@@ -34,7 +34,7 @@ jobs:
 
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '8.4'
           coverage: none
           tools: composer
 
@@ -70,7 +70,7 @@ jobs:
 
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '8.4'
           coverage: none
           extensions: mysqli
           tools: wp-cli
@@ -139,6 +139,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # The action runs WordPress in wp-env, which defaults to an older PHP
+      # than our minimum, so the plugin wouldn't activate. The action (v1)
+      # rewrites .wp-env.json, but wp-env also merges .wp-env.override.json
+      # from the repo root. That's outside the plugin, so it isn't checked.
+      - name: Run wp-env on PHP 8.4
+        run: |
+          echo '{ "phpVersion": "8.4" }' > .wp-env.override.json
+
       - uses: WordPress/plugin-check-action@v1
         with:
           build-dir: plugins/starter-core
@@ -156,7 +164,7 @@ jobs:
 
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.2'  # the minimum supported version
+          php-version: '8.4'  # the minimum supported version
           coverage: none
           extensions: mysqli
           tools: composer, wp-cli
@@ -203,7 +211,7 @@ jobs:
 
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.2'  # the minimum supported version
+          php-version: '8.4'  # the minimum supported version
           coverage: none
           extensions: mysqli
           tools: wp-cli
