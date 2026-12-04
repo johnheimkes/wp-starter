@@ -4,6 +4,10 @@ All notable changes to the Starter Core plugin are documented here.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [1.6.0] - 2026-12-04
+### Added
+- **Opening hours** field under Settings → General → Contact details. Show it in any paragraph connected to "Contact details" with `{"fields":"hours"}`, as the theme's Location and hours pattern does. Line breaks are kept.
+
 ## [1.5.0] - 2026-12-04
 ### Changed
 - Requires **PHP 8.4**, up from 8.2. WordPress won't activate or update the plugin on older PHP.

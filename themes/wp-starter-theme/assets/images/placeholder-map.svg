@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Placeholder map">
+  <rect width="1200" height="900" fill="#eaecef"/>
+  <path d="M0 0 H420 L360 900 H0 Z" fill="#e1e4e8"/>
+  <path d="M760 0 H1200 V380 L820 300 Z" fill="#dfe8df"/>
+  <g fill="none" stroke="#ffffff" stroke-linecap="round">
+    <path d="M-20 520 C 300 470 700 560 1220 430" stroke-width="34"/>
+    <path d="M610 -20 C 580 300 650 600 600 920" stroke-width="28"/>
+    <path d="M-20 200 L 1220 260" stroke-width="16"/>
+    <path d="M240 -20 L 330 920" stroke-width="16"/>
+    <path d="M900 -20 L 980 920" stroke-width="16"/>
+    <path d="M-20 760 L 1220 700" stroke-width="16"/>
+  </g>
+  <path d="M600 260 C 545 260 505 302 505 355 C 505 425 600 520 600 520 C 600 520 695 425 695 355 C 695 302 655 260 600 260 Z" fill="#9aa1a9"/>
+  <circle cx="600" cy="355" r="32" fill="#eaecef"/>
+</svg>

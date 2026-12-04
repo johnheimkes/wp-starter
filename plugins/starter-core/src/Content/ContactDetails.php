@@ -9,7 +9,7 @@ use StarterCore\Core\WordPressHooks;
 /**
  * Class ContactDetails
  *
- * The site's phone number, email and address, entered once under
+ * The site's phone number, email, address and opening hours, entered once under
  * Settings → General → Contact details and shown anywhere through the
  * `wp-starter/contact` block binding.
  *
@@ -50,6 +50,7 @@ class ContactDetails implements WordPressHooks
             'phone'   => __('Phone', 'starter-core'),
             'email'   => __('Email', 'starter-core'),
             'address' => __('Address', 'starter-core'),
+            'hours'   => __('Opening hours', 'starter-core'),
         ];
     }
 
@@ -182,7 +183,7 @@ class ContactDetails implements WordPressHooks
         $name  = self::OPTION . '[' . $key . ']';
         $id    = 'starter_contact_' . $key;
 
-        if ('address' === $key) {
+        if (in_array($key, ['address', 'hours'], true)) {
             printf('<textarea id="%1$s" name="%2$s" rows="3" class="regular-text">%3$s</textarea>', esc_attr($id), esc_attr($name), esc_textarea($value));
 
             return;
@@ -212,6 +213,7 @@ class ContactDetails implements WordPressHooks
             'phone'   => sanitize_text_field((string) ($input['phone'] ?? '')),
             'email'   => sanitize_email((string) ($input['email'] ?? '')),
             'address' => sanitize_textarea_field((string) ($input['address'] ?? '')),
+            'hours'   => sanitize_textarea_field((string) ($input['hours'] ?? '')),
         ];
     }
 }

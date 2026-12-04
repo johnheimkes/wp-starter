@@ -4,6 +4,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [5.6.0] - 2026-12-04
+### Added
+- Small business section patterns, built from core blocks:
+  - **Pricing table:** three plans with the middle one highlighted (Accent section style).
+  - **Stats:** four large numbers with labels.
+  - **Logo strip:** a row of client or partner logos.
+  - **Team:** photo, name, role and social links for each person.
+  - **Features with icons:** six features using the core Icon block (WordPress 7.0).
+  - **Location and hours:** address, opening hours, phone and email from Settings → General → Contact details, beside a map image and a "Get directions" button.
+- **Contact page** starter layout without Fluent Forms: page header, Location and hours, and FAQ. With Fluent Forms active, the contact form section is added above Location and hours.
+- Block styles: **Checklist** (List) puts a check mark before each item, and **Logo** (Image) shows an image in greyscale until hovered.
+- Placeholder images for logos, portraits and the map.
+
+### Changed
+- Requires Starter Core 1.6.0 for the opening hours in Location and hours. With an older plugin, the pattern's sample hours show instead.
+
 ## [5.5.0] - 2026-12-04
 ### Changed
 - Requires **PHP 8.4**, up from 8.2. WordPress won't activate or update the theme on older PHP.

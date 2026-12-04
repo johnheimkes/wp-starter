@@ -42,6 +42,11 @@ assets/fonts/       Self-hosted Montserrat and Lato (WOFF2)
 | Hero | Full-width banner with page title, headline and button (image or video background) |
 | Page header | Compact banner with the page title, for inner pages |
 | Services grid | Six service cards in a responsive grid |
+| Features with icons | Six features, each with an icon (core Icon block), title and text |
+| Pricing table | Three plans with prices and feature checklists; the middle one is highlighted |
+| Stats | Four large numbers with short labels |
+| Logo strip | A row of client or partner logos, greyscale until hovered |
+| Team | Photo, name, role and social links for each team member |
 | Image and text / (image right) | About-style image beside heading, text and button |
 | Content area | Headline, description and body text |
 | Content columns | Headline and button above up to four columns |
@@ -51,9 +56,12 @@ assets/fonts/       Self-hosted Montserrat and Lato (WOFF2)
 | Latest posts | The three newest blog posts |
 | Call to action | Coloured banner with headline and two buttons |
 | Image | A single wide image |
+| Location and hours | Address, opening hours, phone and email beside a map image and a directions button |
 | Contact | Contact details beside the contact form (needs Fluent Forms) |
 
-**Starter pages** (offered when creating a page): Home, About, Services, Landing, and Contact (needs Fluent Forms).
+**Starter pages** (offered when creating a page): Home, About, Services, Landing and Contact. The Contact page adds the contact form when Fluent Forms is active.
+
+The **Location and hours** and footer contact details come from **Settings → General → Contact details** (Starter Core). Until those fields are filled in, the patterns show sample text. The map is a placeholder image: replace it with a screenshot of your map, or with a map embed in a Custom HTML block, and point "Get directions" at your Google Maps or Apple Maps link.
 
 ## Block styles
 
@@ -67,6 +75,8 @@ assets/fonts/       Self-hosted Montserrat and Lato (WOFF2)
 | Group / Columns / Column / Cover | Muted section | Slightly tinted background (the palette's "Base alt") |
 | Group / Columns / Column | Accent section | Primary-colour background; text, links and buttons switch to contrast with it |
 | Accordion | Bordered | Bordered rows |
+| List | Checklist | A check mark before each item instead of a bullet |
+| Image | Logo | Greyscale and faded until hovered, for client or partner logos |
 | Button | White | White button for dark backgrounds |
 
 The section and button styles are JSON files in `styles/` (block style variations), so their colours can be changed under **Appearance → Editor → Styles → Blocks**, and they follow the active colour scheme.
