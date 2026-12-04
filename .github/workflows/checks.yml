@@ -219,10 +219,13 @@ jobs:
           wp db create --path="$WP_PATH"
           wp core install --path="$WP_PATH" --url="$WP_BASE_URL" --title="Starter" \
             --admin_user=admin --admin_password=password --admin_email=admin@example.com --skip-email
-          ln -s "$GITHUB_WORKSPACE/repo/themes/wp-starter-theme" "$WP_PATH/wp-content/themes/wp-starter-theme"
-          ln -s "$GITHUB_WORKSPACE/repo/plugins/wp-starter-core" "$WP_PATH/wp-content/plugins/wp-starter-core"
+          # Copies, not symlinks: the test web server serves the theme's CSS
+          # and JS as static files, and on the Ubuntu 26.04 runners it no
+          # longer serves files through links that point outside WordPress.
+          cp -R "$GITHUB_WORKSPACE/repo/themes/wp-starter-theme" "$WP_PATH/wp-content/themes/wp-starter-theme"
+          cp -R "$GITHUB_WORKSPACE/repo/plugins/wp-starter-core" "$WP_PATH/wp-content/plugins/wp-starter-core"
           mkdir -p "$WP_PATH/wp-content/mu-plugins"
-          ln -s "$GITHUB_WORKSPACE/repo/tests/e2e/preset-switcher.php" "$WP_PATH/wp-content/mu-plugins/preset-switcher.php"
+          cp "$GITHUB_WORKSPACE/repo/tests/e2e/preset-switcher.php" "$WP_PATH/wp-content/mu-plugins/preset-switcher.php"
           wp theme activate wp-starter-theme --path="$WP_PATH"
           wp plugin activate wp-starter-core --path="$WP_PATH"
           wp eval-file repo/tests/e2e/setup.php --path="$WP_PATH"
