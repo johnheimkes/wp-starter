@@ -53,6 +53,18 @@ class BlockStyles implements WordPressHooks
             'label' => __('Slider', 'wp-starter-theme'),
         ]);
 
+        // List with a check mark before each item, e.g. pricing plan features.
+        register_block_style('core/list', [
+            'name'  => 'checklist',
+            'label' => __('Checklist', 'wp-starter-theme'),
+        ]);
+
+        // Client or partner logo: greyscale and faded until hovered.
+        register_block_style('core/image', [
+            'name'  => 'logo',
+            'label' => __('Logo', 'wp-starter-theme'),
+        ]);
+
         // Accordion with bordered rows.
         register_block_style('core/accordion', [
             'name'  => 'bordered',

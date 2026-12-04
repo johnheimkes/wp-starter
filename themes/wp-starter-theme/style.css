@@ -4,7 +4,7 @@ Theme URI: https://github.com/johnheimkes/wp-starter-theme
 Author: John Heimkes
 Author URI: https://johnheimkes.com
 Description: A full-site-editing block theme starter. Templates, template parts, patterns and global styles are all editable in the Site Editor; no page-builder plugin required.
-Version: 5.5.0
+Version: 5.6.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Requires at least: 7.0
@@ -281,6 +281,60 @@ img[src$="/assets/images/placeholder-team.svg"] {
 .wp-block-accordion.is-style-bordered .wp-block-accordion-panel {
 	border-top: 1px solid var(--wp--preset--color--neutral);
 	padding: 1rem 1.25rem;
+}
+
+/* List: "Checklist" block style ------------------------------------------- */
+.wp-block-list.is-style-checklist {
+	list-style: none;
+	padding-left: 0;
+}
+
+.wp-block-list.is-style-checklist li {
+	padding-left: 1.75em;
+	position: relative;
+}
+
+.wp-block-list.is-style-checklist li + li {
+	margin-top: 0.5em;
+}
+
+.wp-block-list.is-style-checklist li::before {
+	border-bottom: 2px solid currentColor;
+	border-right: 2px solid currentColor;
+	content: "";
+	height: 0.7em;
+	left: 0.35em;
+	position: absolute;
+	top: 0.3em;
+	transform: rotate(45deg);
+	width: 0.35em;
+}
+
+/* Image: "Logo" block style (Logo strip pattern) ----------------------------- */
+.wp-block-image.is-style-logo {
+	margin: 0;
+	text-align: center;
+}
+
+.wp-block-image.is-style-logo img {
+	filter: grayscale(1);
+	max-height: 3.5rem;
+	object-fit: contain;
+	opacity: 0.7;
+	transition: filter 0.2s ease, opacity 0.2s ease;
+	width: auto;
+}
+
+.wp-block-image.is-style-logo img:hover,
+.wp-block-image.is-style-logo a:focus-visible img {
+	filter: none;
+	opacity: 1;
+}
+
+/* Pricing table: the "/month" after a price -------------------------------- */
+.starter-price-period {
+	font-size: var(--wp--preset--font-size--medium);
+	font-weight: 400;
 }
 
 /* Carousel / slider group styles (App/Blocks/Carousel.php, assets/js/carousel.js) */

@@ -1,6 +1,6 @@
 /**
- * Contact details binding in the editor: show the saved phone, email and
- * address in blocks connected to "Contact details" (wp-starter/contact), the
+ * Contact details binding in the editor: show the saved phone, email,
+ * address and opening hours in blocks connected to "Contact details" (wp-starter/contact), the
  * same as on the front end. The values come from Settings → General and are
  * read-only here.
  *

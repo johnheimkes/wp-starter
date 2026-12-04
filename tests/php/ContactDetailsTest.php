@@ -18,6 +18,7 @@ final class ContactDetailsTest extends TestCase
             'phone'   => '(612) 555-0199',
             'email'   => 'hi@acme.test',
             'address' => "1 Main St\nMinneapolis",
+            'hours'   => "Mon–Fri 9am–5pm\nSat 10am–2pm",
         ]);
     }
 
@@ -35,6 +36,11 @@ final class ContactDetailsTest extends TestCase
         $this->assertSame("1 Main St<br>\nMinneapolis", $this->contact->value(['fields' => 'address']));
     }
 
+    public function testHoursKeepTheirLineBreaks(): void
+    {
+        $this->assertSame("Mon–Fri 9am–5pm<br>\nSat 10am–2pm", $this->contact->value(['fields' => 'hours']));
+    }
+
     public function testNothingSavedKeepsTheBlockText(): void
     {
         $this->setOption(ContactDetails::OPTION, null);
@@ -44,9 +50,9 @@ final class ContactDetailsTest extends TestCase
 
     public function testSanitizeDropsAnInvalidEmail(): void
     {
-        $clean = $this->contact->sanitize(['phone' => ' 555 ', 'email' => 'not an email', 'address' => "A\nB"]);
+        $clean = $this->contact->sanitize(['phone' => ' 555 ', 'email' => 'not an email', 'address' => "A\nB", 'hours' => "<b>9–5</b>\nSat"]);
 
-        $this->assertSame(['phone' => '555', 'email' => '', 'address' => "A\nB"], $clean);
+        $this->assertSame(['phone' => '555', 'email' => '', 'address' => "A\nB", 'hours' => "9–5\nSat"], $clean);
     }
 
     public function testBoundParagraphShowsTheSavedDetails(): void

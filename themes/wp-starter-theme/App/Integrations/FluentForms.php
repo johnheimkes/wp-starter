@@ -31,7 +31,9 @@ class FluentForms implements WordPressHooks
 
         add_filter('fluentform/submit_button_force_no_style', '__return_true');
         add_filter('fluentform/rendering_field_data_button', [$this, 'submitButtonClass']);
-        add_action('init', [$this, 'registerPatterns']);
+        // After the theme's own patterns (init, 10), so this Contact page replaces
+        // the one in patterns/page-contact.php.
+        add_action('init', [$this, 'registerPatterns'], 20);
     }
 
     /**
@@ -111,7 +113,7 @@ class FluentForms implements WordPressHooks
 
         register_block_pattern('wp-starter/page-contact', [
             'title'         => __('Contact page', 'wp-starter-theme'),
-            'description'   => __('Page header, contact form and FAQ. Use with the Page Builder template.', 'wp-starter-theme'),
+            'description'   => __('Page header, contact form, location and hours, and FAQ. Use with the Page Builder template.', 'wp-starter-theme'),
             'categories'    => ['wp-starter', 'page'],
             'blockTypes'    => ['core/post-content'],
             'postTypes'     => ['page'],
@@ -120,6 +122,7 @@ class FluentForms implements WordPressHooks
             'content'       => implode("\n\n", [
                 '<!-- wp:pattern {"slug":"wp-starter/page-header"} /-->',
                 '<!-- wp:pattern {"slug":"wp-starter/contact"} /-->',
+                '<!-- wp:pattern {"slug":"wp-starter/location"} /-->',
                 '<!-- wp:pattern {"slug":"wp-starter/faq"} /-->',
             ]),
         ]);

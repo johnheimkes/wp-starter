@@ -4,7 +4,7 @@ Tags: starter, block theme, companion
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.5.0
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ working if the theme changes:
 * SVG uploads for users who can post unfiltered HTML.
 * SEO: Yoast SEO / Rank Math breadcrumbs in the core Breadcrumbs block, and a
   meta description, canonical and JSON-LD fallback when no SEO plugin is active.
-* Settings → General → Contact details: phone, email and address, shown in
+* Settings → General → Contact details: phone, email, address and opening hours, shown in
   the theme footer (and any block connected to "Contact details") through the
   `wp-starter/contact` block binding.
 * Settings → Site scripts: tracking or verification code for the head, body
@@ -29,6 +29,9 @@ working if the theme changes:
   front-end admin bar is shown to administrators only.
 
 == Changelog ==
+
+= 1.6.0 =
+* Contact details: new Opening hours field, for the theme's Location and hours pattern.
 
 = 1.5.0 =
 * Requires PHP 8.4, up from 8.2.
