@@ -7,9 +7,10 @@
  * - pretty permalinks
  * - Projects turned on (Starter Core), with one sample project using the Case
  *   study layout, so the portfolio templates and patterns are tested too
- * - a menu, as on a real site. Without one, the Navigation block falls back to
- *   listing every page, nested inside its own list, which accessibility
- *   checkers rightly flag. That fallback never appears once a menu exists.
+ * - a menu with a dropdown, as on a real site. Without a menu, the Navigation
+ *   block falls back to listing every page, nested inside its own list, which
+ *   accessibility checkers rightly flag. That fallback never appears once a
+ *   menu exists.
  *
  * @package Starter
  */
@@ -68,6 +69,16 @@ foreach (['/' => 'Home', '/patterns/' => 'Patterns', '/sample-page/' => 'Sample 
         home_url($path)
     );
 }
+
+// A dropdown, as most real menus have one: the browser tests open it over the
+// hero to check it isn't hidden behind the page.
+$links .= sprintf(
+    '<!-- wp:navigation-submenu {"label":"Projects","url":"%1$s","kind":"custom","isTopLevelItem":true} -->'
+    . '<!-- wp:navigation-link {"label":"Sample project","url":"%2$s","kind":"custom"} /-->'
+    . '<!-- /wp:navigation-submenu -->',
+    home_url('/projects/'),
+    home_url('/projects/sample-project/')
+);
 
 // The Navigation block uses the most recently published menu.
 $menu = get_posts(['post_type' => 'wp_navigation', 'title' => 'Main menu', 'numberposts' => 1]);

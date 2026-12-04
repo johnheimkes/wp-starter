@@ -74,6 +74,57 @@ test( 'mobile menu opens and closes', async ( { page } ) => {
 	await expect( menu ).not.toHaveClass( /is-menu-open/ );
 } );
 
+/**
+ * Elements that aren't inside `container` but are the topmost thing at some
+ * point of its box, sampled on a grid: anything listed paints over it.
+ */
+function coveringElements( container ) {
+	return container.evaluate( ( element ) => {
+		const box = element.getBoundingClientRect();
+		const found = new Set();
+		for ( let x = box.left + 2; x < box.right; x += 8 ) {
+			for ( let y = box.top + 2; y < box.bottom; y += 6 ) {
+				const top = document.elementFromPoint( x, y );
+				if ( top && ! element.contains( top ) ) {
+					found.add( `${ top.tagName.toLowerCase() }.${ [ ...top.classList ].join( '.' ) }` );
+				}
+			}
+		}
+		return [ ...found ];
+	} );
+}
+
+// The header's dropdown hangs over the first section (a Cover block hero on
+// the home page); it must paint above it and take the clicks.
+for ( const path of [ '/', '/patterns/', '/projects/sample-project/' ] ) {
+	test( `${ path } header dropdown opens above the page`, async ( { page } ) => {
+		await page.setViewportSize( { width: 1280, height: 800 } );
+		await page.emulateMedia( { reducedMotion: 'reduce' } );
+		await page.goto( path );
+
+		const item = page.locator( '.site-header .wp-block-navigation-submenu' ).first();
+		await item.hover();
+		const submenu = item.locator( '.wp-block-navigation__submenu-container' );
+		await expect( submenu.getByRole( 'link', { name: 'Sample project' } ) ).toBeVisible();
+
+		expect( await coveringElements( submenu ) ).toEqual( [] );
+		await submenu.getByRole( 'link', { name: 'Sample project' } ).click();
+		await expect( page ).toHaveURL( /\/projects\/sample-project\/$/ );
+	} );
+}
+
+test( 'mobile menu covers the whole page', async ( { page } ) => {
+	await page.setViewportSize( { width: 390, height: 800 } );
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	await page.goto( '/patterns/' );
+
+	await page.getByRole( 'button', { name: 'Open menu' } ).click();
+	const menu = page.locator( '.site-header .wp-block-navigation__responsive-container.is-menu-open' );
+	await expect( menu ).toBeVisible();
+
+	expect( await coveringElements( menu ) ).toEqual( [] );
+} );
+
 test( 'colour scheme toggle switches and remembers the choice', async ( { page } ) => {
 	await page.goto( '/' );
 
