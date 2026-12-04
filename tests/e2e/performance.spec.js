@@ -7,6 +7,8 @@
  * /patterns/ is a test page that holds every section pattern at once, so its
  * HTML grows with each new pattern (about 170 KB with 23 sections, December
  * 2026). It gets its own HTML limit; everything else uses the same budget.
+ *
+ * The theme uses system fonts, so no font files should load at all.
  */
 const { test, expect } = require( '@playwright/test' );
 
@@ -15,7 +17,7 @@ const BUDGET = {
 	htmlKB: 150,
 	jsKB: 100,
 	cssKB: 100,
-	fontKB: 120,
+	fontKB: 0,
 	totalKB: 450,
 	layoutShift: 0.05,
 };

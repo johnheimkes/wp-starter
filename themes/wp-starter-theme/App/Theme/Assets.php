@@ -11,10 +11,10 @@ use Starter\App\Interfaces\WordPressHooks;
  *
  * Loads the theme stylesheet on the front end and in the editor.
  *
- * Fonts: Montserrat and Lato are self-hosted in assets/fonts and declared as
- * fontFace entries in theme.json, so WordPress outputs the @font-face rules
- * (front end and editor) and no request goes to a third-party font service.
- * The main body font file is preloaded to speed up first render.
+ * Fonts: theme.json uses system font stacks (the fonts already on the
+ * visitor's device), so no font files are downloaded or preloaded. A child
+ * theme or site that adds a web font can preload it with the
+ * `starter/preload_fonts` filter.
  *
  * @package Starter\App\Theme
  */
@@ -23,12 +23,10 @@ class Assets implements WordPressHooks
     /**
      * Font files to preload, relative to the theme directory.
      *
-     * Only the Latin subset of the primary font is preloaded; other files load
-     * on demand via unicode-range.
+     * Empty by default: the theme uses system fonts. Add files with the
+     * `starter/preload_fonts` filter if a web font is added.
      */
-    public const PRELOAD_FONTS = [
-        'assets/fonts/montserrat-latin.woff2',
-    ];
+    public const PRELOAD_FONTS = [];
 
     /**
      * Add class hooks.
@@ -110,7 +108,7 @@ class Assets implements WordPressHooks
     }
 
     /**
-     * Preload the primary font so text renders in Montserrat sooner.
+     * Preload any font files added with the `starter/preload_fonts` filter.
      */
     public function preloadFonts(): void
     {

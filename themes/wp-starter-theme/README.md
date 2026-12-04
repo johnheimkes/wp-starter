@@ -29,7 +29,6 @@ blocks/             Colour scheme toggle block (plain JS, no build step)
 assets/js/          Carousel / slider Interactivity API module (loaded only where those styles are used)
 App/                PHP classes (Starter\App namespace)
 assets/images/      Default logo, favicon and placeholder illustration
-assets/fonts/       Self-hosted Montserrat and Lato (WOFF2)
 ```
 
 ## Patterns
@@ -127,7 +126,17 @@ Add a form anywhere else with the **Fluent Forms** block. For a full-width submi
 
 ## Fonts
 
-Montserrat (variable, normal and italic) and Lato (400, 700) are self-hosted in `assets/fonts` and declared in `theme.json`, so no request goes to Google and the theme is GDPR-friendly out of the box. Each font is split into Latin and Latin Extended files, and browsers only download what a page uses. The main Montserrat file is preloaded. See `assets/fonts/README.md` for details and licensing (SIL OFL 1.1).
+The theme uses system font stacks: the fonts already installed on the visitor's device (San Francisco on Apple devices, Segoe UI on Windows, Roboto on Android, and so on), the same approach GitHub, Bootstrap and WordPress's own admin use. No font files are downloaded, so text shows immediately, nothing shifts when a font loads, and no request goes to a font service.
+
+Three stacks are available in the editor's font picker (`theme.json`, `settings.typography.fontFamilies`):
+
+| Name | Slug | Used for |
+| --- | --- | --- |
+| System Sans | `system-sans` | Body text and headings (default) |
+| System Serif | `system-serif` | Optional, for headings or long-form text |
+| System Mono | `system-mono` | Code and Preformatted blocks |
+
+To use a web font instead, add it to `fontFamilies` with a `fontFace` entry (WordPress outputs the `@font-face` rules) and preload its main file with the `starter/preload_fonts` filter.
 
 ## SEO
 
@@ -136,7 +145,7 @@ The theme is built to be used with **[Yoast SEO](https://wordpress.org/plugins/w
 What the theme and the companion plugin contribute:
 
 - **Clean, crawlable markup:** one H1 per page, logical heading order, semantic `header`/`main`/`footer`/`nav` landmarks with distinct menu labels ("Primary", "Footer"), real links on every pattern button, and `<time>` elements for dates.
-- **Performance:** self-hosted, preloaded fonts; no jQuery or third-party requests; WordPress only loads CSS for blocks a page uses; the placeholder image reserves its space to avoid layout shift.
+- **Performance:** system fonts, so no font files to download; no jQuery or third-party requests; WordPress only loads CSS for blocks a page uses; the placeholder image reserves its space to avoid layout shift.
 - **Breadcrumbs:** the core **Breadcrumbs** block appears above the content on posts, pages and archives, and in the Page header pattern. With Yoast SEO active, the companion plugin swaps in Yoast's trail, so it matches Yoast's settings and `BreadcrumbList` schema. Rank Math's trail works too. Without an SEO plugin, the core block's own trail is shown.
 - **Fallback without a plugin (companion plugin):** if no SEO plugin is active (Yoast, Rank Math, SEOPress, AIOSEO, The SEO Framework or Slim SEO), it prints a basic meta description (excerpt, tagline or term description), a canonical URL for the front page, and WebSite + Organization JSON-LD on the homepage. It turns itself off as soon as a plugin is activated.
 
