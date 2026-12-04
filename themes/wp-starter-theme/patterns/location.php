@@ -2,7 +2,7 @@
 /**
  * Title: Location and hours
  * Slug: wp-starter/location
- * Categories: wp-starter, call-to-action, about
+ * Categories: wp-starter, contact, about
  * Keywords: contact, location, address, hours, opening hours, map, directions, visit
  * Viewport Width: 1400
  * Description: Address, opening hours, phone and email beside a map image and a directions button. The details come from Settings → General → Contact details.

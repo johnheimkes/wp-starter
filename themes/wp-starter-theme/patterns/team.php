@@ -2,7 +2,7 @@
 /**
  * Title: Team
  * Slug: wp-starter/team
- * Categories: wp-starter, about, columns
+ * Categories: wp-starter, team, about
  * Keywords: team, staff, people, members, about, bios
  * Viewport Width: 1400
  * Description: Section heading above a grid of team members with photo, name, role and social links.
