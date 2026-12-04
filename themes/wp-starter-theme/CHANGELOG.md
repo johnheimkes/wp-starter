@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [5.7.0] - 2026-12-04
+### Added
+- Portfolio templates for Starter Core's Projects: **Single project** (featured-image banner, project type, content, previous/next), **Projects archive** and **Project type** (a paginated grid).
+- Portfolio section patterns: **Portfolio intro**, **Project grid** (latest six projects), **Project details** (summary, client/role/year/website and a large image), **Project story** (challenge, approach, results), **Gallery** (six images that open in a lightbox) and **Experience and skills** (work history and skill chips).
+- Starter pages: **Portfolio home page**, **Case study** (also offered when creating a project) and **About me / résumé**.
+- Project grid and Portfolio home page only appear when Projects are turned on.
+
+### Changed
+- Browser tests turn Projects on and add a sample project, and check `/projects/` and the sample project for errors and accessibility.
+- Performance budget: `/patterns/`, the test page holding every section, may now use up to 250 KB of HTML (it measures about 170 KB). Other pages keep the 150 KB limit.
+
 ## [5.6.0] - 2026-12-04
 ### Added
 - Small business section patterns, built from core blocks:

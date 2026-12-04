@@ -4,7 +4,7 @@ Tags: starter, block theme, companion
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.6.0
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,6 +15,9 @@ Companion plugin for the WP Starter Theme.
 Site features that belong to the site rather than its design, so they keep
 working if the theme changes:
 
+* Projects for portfolio sites: a Projects post type (/projects/) and Project types
+  taxonomy, off until Settings → Reading → Portfolio is ticked (or the
+  `starter/projects_enabled` filter returns true).
 * Post type and taxonomy helpers (`StarterCore\Content\PostTypes`, `StarterCore\Content\Taxonomies`).
 * `[button]` and `[tooltip]` shortcodes.
 * SVG uploads for users who can post unfiltered HTML.
@@ -29,6 +32,9 @@ working if the theme changes:
   front-end admin bar is shown to administrators only.
 
 == Changelog ==
+
+= 1.7.0 =
+* Optional Projects post type and Project types taxonomy for portfolios (Settings → Reading → Portfolio).
 
 = 1.6.0 =
 * Contact details: new Opening hours field, for the theme's Location and hours pattern.

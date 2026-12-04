@@ -56,10 +56,20 @@ assets/fonts/       Self-hosted Montserrat and Lato (WOFF2)
 | Latest posts | The three newest blog posts |
 | Call to action | Coloured banner with headline and two buttons |
 | Image | A single wide image |
+| Portfolio intro | Personal introduction with a large headline and two buttons |
+| Project grid | The six newest projects (needs Projects turned on) |
+| Project details | Project summary, facts (client, role, year, website) and a large image |
+| Project story | Challenge, approach and results |
+| Gallery | Six images that open larger when clicked |
+| Experience and skills | Work history as a timeline, then skills |
 | Location and hours | Address, opening hours, phone and email beside a map image and a directions button |
 | Contact | Contact details beside the contact form (needs Fluent Forms) |
 
-**Starter pages** (offered when creating a page): Home, About, Services, Landing and Contact. The Contact page adds the contact form when Fluent Forms is active.
+**Starter pages** (offered when creating a page): Home, About, Services, Landing and Contact. The Contact page adds the contact form when Fluent Forms is active. For portfolios: Portfolio home page, Case study and About me / résumé.
+
+### Portfolio
+
+Tick **Settings → Reading → Portfolio** (Starter Core) to add **Projects** to the admin menu, with **Project types** for grouping. Each project gets the **Single project** template (its featured image as the banner), and `/projects/` and each project type list them in a grid. When creating a project, pick the **Case study** layout. Put the **Project grid** pattern, or the **Portfolio home page**, wherever you want recent work.
 
 The **Location and hours** and footer contact details come from **Settings → General → Contact details** (Starter Core). Until those fields are filled in, the patterns show sample text. The map is a placeholder image: replace it with a screenshot of your map, or with a map embed in a Custom HTML block, and point "Get directions" at your Google Maps or Apple Maps link.
 
