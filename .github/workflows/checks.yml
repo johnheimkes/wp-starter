@@ -120,6 +120,9 @@ jobs:
         run: |
           php repo/scripts/new-site.php "Acme Dental" --out="$RUNNER_TEMP/acme"
           find "$RUNNER_TEMP/acme" -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+          # A name with an apostrophe and an ampersand must still give valid PHP.
+          php repo/scripts/new-site.php "O'Brien & Sons" --out="$RUNNER_TEMP/obrien"
+          find "$RUNNER_TEMP/obrien" -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
           ln -s "$RUNNER_TEMP/acme/themes/acme-dental" "$WP_PATH/wp-content/themes/acme-dental"
           ln -s "$RUNNER_TEMP/acme/plugins/acme-dental-core" "$WP_PATH/wp-content/plugins/acme-dental-core"
           wp plugin activate acme-dental-core --path="$WP_PATH"

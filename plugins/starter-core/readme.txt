@@ -4,7 +4,7 @@ Tags: starter, block theme, companion
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.7.1
+Stable tag: 1.7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,11 @@ working if the theme changes:
   front-end admin bar is shown to administrators only.
 
 == Changelog ==
+
+= 1.7.2 =
+* SEO fallback: no meta description for password-protected posts.
+* SEO fallback: plain site name and tagline in JSON-LD, and JSON-LD can't close its script element.
+* Editor permissions: menu editing is granted while the plugin is active instead of being saved on the role.
 
 = 1.7.1 =
 * Site Scripts: a tip on the settings page about managing tags through one Google Tag Manager container.

@@ -4,6 +4,12 @@ All notable changes to the Starter Core plugin are documented here.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [1.7.2] - 2026-12-05
+### Fixed
+- **SEO fallback:** password-protected posts and pages no longer get a meta description. Without an excerpt, the description was the start of the post content, so the protected text appeared in the page source.
+- **SEO fallback:** the JSON-LD site name and tagline are plain text ("Smith & Co", was "Smith &amp; Co"), and `<` and `>` in the JSON are escaped so nothing added through `starter/schema_graph` can close the script element.
+- **Editor permissions:** Editors and SEO Managers get `edit_theme_options` (menu editing) only while the plugin is active. It used to be saved on the roles, where it stayed after the plugin was deactivated; the saved copy is removed once. Change the roles with the new `starter/theme_options_roles` filter. In a block theme this capability also opens the Site Editor.
+
 ## [1.7.1] - 2026-12-04
 ### Changed
 - **Settings → Site Scripts** suggests pasting one Google Tag Manager container and managing analytics and marketing tags there, with a link to Google's install guide.
