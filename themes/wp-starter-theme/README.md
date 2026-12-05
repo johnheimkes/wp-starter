@@ -182,7 +182,8 @@ The footer copyright paragraph is bound to a theme source. To change the text af
 
 Every pull request runs **Checks** on GitHub (`.github/workflows/checks.yml` at the repo root):
 
-- **PHP coding standards:** PSR-12, WordPress i18n and PHP 8.4+ compatibility, for the theme and the plugin (`phpcs.xml.dist`).
+- **PHP coding standards:** PSR-12, WordPress i18n, PHP 8.4+ compatibility and the WordPress security sniffs (output escaping, nonces, sanitised input, prepared SQL), for the theme and the plugin (`phpcs.xml.dist`).
+- **Static analysis:** PHPStan level 5 with the WordPress extension (`phpstan.neon.dist`).
 - **JSON:** `theme.json`, the style variations and `block.json` must parse.
 - **Theme Check:** the official plugin.
   - The theme deliberately registers its own block (the colour scheme toggle), which WordPress.org's directory doesn't allow. That result is listed in `.github/theme-check-allowed.txt`.
@@ -195,7 +196,7 @@ Every pull request runs **Checks** on GitHub (`.github/workflows/checks.yml` at 
   - Every template, part and pattern is valid in the editor.
   - Pages stay within a performance budget.
 
-Dependabot keeps the Actions and Composer tools up to date (`.github/dependabot.yml`).
+Dependabot keeps the Actions and Composer tools up to date (`.github/dependabot.yml`). Actions are pinned to commit SHAs (the version is in a comment), and `composer.lock` is committed, so every run uses the same tool versions until Dependabot updates them.
 
 To run the PHP checks locally:
 
@@ -203,6 +204,7 @@ To run the PHP checks locally:
 composer install
 composer lint      # report
 composer format    # fix what can be fixed automatically
+composer analyse   # PHPStan
 ```
 
 ## Resources
