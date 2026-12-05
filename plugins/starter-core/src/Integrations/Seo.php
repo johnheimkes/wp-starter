@@ -192,10 +192,7 @@ class Seo implements WordPressHooks
             return;
         }
 
-        printf(
-            '<script type="application/ld+json">%s</script>' . "\n",
-            self::encodeJsonLd($this->schemaGraph())
-        );
+        wp_print_inline_script_tag(self::encodeJsonLd($this->schemaGraph()), ['type' => 'application/ld+json']);
     }
 
     /**
