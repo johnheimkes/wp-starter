@@ -1,0 +1,19 @@
+# Static analysis for the theme and plugin: `composer analyse`.
+# WordPress functions and classes come from szepeviktor/phpstan-wordpress
+# (php-stubs/wordpress-stubs), loaded by phpstan/extension-installer.
+parameters:
+    level: 5
+    phpVersion: 80401
+    # Hook callbacks receive whatever other plugins pass, so docblock types
+    # are hints, not guarantees: keep runtime type checks.
+    treatPhpDocTypesAsCertain: false
+    paths:
+        - plugins/starter-core/src
+        - plugins/starter-core/starter-core.php
+        - themes/wp-starter-theme/App
+        - themes/wp-starter-theme/functions.php
+        - themes/wp-starter-theme/blocks
+        - scripts
+    # Constants the main files define at runtime.
+    bootstrapFiles:
+        - tests/phpstan/bootstrap.php

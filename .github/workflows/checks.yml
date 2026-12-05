@@ -1,5 +1,7 @@
 # Runs on every pull request and on pushes to main:
-# - PHP coding standards for the theme and plugin (phpcs.xml.dist)
+# - PHP coding standards for the theme and plugin (phpcs.xml.dist), including
+#   the WordPress security sniffs
+# - Static analysis with PHPStan (phpstan.neon.dist)
 # - JSON files parse (theme.json, style variations, block.json)
 # - WordPress Theme Check on themes/wp-starter-theme, run with WP-CLI against a
 #   throwaway WordPress install
@@ -30,9 +32,11 @@ jobs:
     name: PHP coding standards
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: shivammathur/setup-php@v2
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.4'
           coverage: none
@@ -44,11 +48,33 @@ jobs:
       - name: Run phpcs
         run: composer lint
 
+  phpstan:
+    name: Static analysis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer
+
+      - name: Install PHPStan
+        run: composer install --no-interaction --no-progress
+
+      - name: Run PHPStan
+        run: composer analyse -- --no-progress --error-format=github
+
   json:
     name: JSON files are valid
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Parse every JSON file
         run: |
@@ -64,11 +90,12 @@ jobs:
     env:
       WP_PATH: ${{ github.workspace }}/wordpress
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           path: repo
 
-      - uses: shivammathur/setup-php@v2
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.4'
           coverage: none
@@ -140,7 +167,9 @@ jobs:
       contents: read
       pull-requests: write  # the action posts its results as a PR comment
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       # The action runs WordPress in wp-env, which defaults to an older PHP
       # than our minimum, so the plugin wouldn't activate. The action (v1)
@@ -150,7 +179,7 @@ jobs:
         run: |
           echo '{ "phpVersion": "8.4" }' > .wp-env.override.json
 
-      - uses: WordPress/plugin-check-action@v1
+      - uses: WordPress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1.1.9
         with:
           build-dir: plugins/starter-core
           slug: starter-core
@@ -161,11 +190,12 @@ jobs:
     env:
       WP_PATH: ${{ github.workspace }}/wordpress
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           path: repo
 
-      - uses: shivammathur/setup-php@v2
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.4'  # the minimum supported version
           coverage: none
@@ -208,18 +238,19 @@ jobs:
       WP_BASE_URL: http://127.0.0.1:8889
       WP_VERSION: ${{ matrix.wp }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           path: repo
 
-      - uses: shivammathur/setup-php@v2
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.4'  # the minimum supported version
           coverage: none
           extensions: mysqli
           tools: wp-cli
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
 
@@ -262,7 +293,7 @@ jobs:
 
       - name: Keep the test traces
         if: failure()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: playwright-traces-${{ matrix.wp }}
           path: repo/test-results

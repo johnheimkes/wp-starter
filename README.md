@@ -41,13 +41,14 @@ ln -s /path/to/wp-starter/themes/wp-starter-theme  wp-content/themes/wp-starter-
 ln -s /path/to/wp-starter/plugins/starter-core  wp-content/plugins/starter-core
 ```
 
-Shared tooling lives at the root: `composer.json` and `phpcs.xml.dist` (coding
-standards for both), `.editorconfig`, and `.github` (checks and Dependabot).
+Shared tooling lives at the root: `composer.json` and `composer.lock`,
+`phpcs.xml.dist` (coding standards for both), `phpstan.neon.dist` (static analysis), `.editorconfig`, and `.github` (checks and Dependabot).
 
 ```
 composer install
 composer lint      # report
 composer format    # fix what can be fixed automatically
+composer analyse   # PHPStan
 ```
 
 Every pull request runs **Checks** on GitHub. See

@@ -48,6 +48,28 @@
     </properties>
   </rule>
 
+  <!-- WordPress security sniffs: output escaping, nonce checks, validated
+       and sanitised input, prepared SQL, and no overwriting WordPress globals. -->
+  <rule ref="WordPress.Security"/>
+  <rule ref="WordPress.DB.PreparedSQL"/>
+  <rule ref="WordPress.DB.PreparedSQLPlaceholders"/>
+  <rule ref="WordPress.DB.DirectDatabaseQuery"/>
+  <rule ref="WordPress.WP.GlobalVariablesOverride"/>
+  <rule ref="WordPress.WP.EnqueuedResources"/>
+  <rule ref="WordPress.PHP.DontExtract"/>
+  <rule ref="WordPress.PHP.RestrictedPHPFunctions"/>
+
+  <!-- Command-line scripts and the test runner run outside a web request:
+       their output goes to a terminal, and their variables aren't WordPress's. -->
+  <rule ref="WordPress.Security.EscapeOutput">
+    <exclude-pattern>*/scripts/*</exclude-pattern>
+    <exclude-pattern>*/tests/*</exclude-pattern>
+  </rule>
+  <rule ref="WordPress.WP.GlobalVariablesOverride">
+    <exclude-pattern>*/scripts/*</exclude-pattern>
+    <exclude-pattern>*/tests/*</exclude-pattern>
+  </rule>
+
   <!-- Use WordPress PHP Compatibility. -->
   <rule ref="PHPCompatibilityWP"/>
 

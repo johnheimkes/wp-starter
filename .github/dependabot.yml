@@ -1,6 +1,7 @@
 # Keeps the GitHub Actions in .github/workflows, the Composer dev tools
-# (PHP_CodeSniffer and coding standards) and the npm test tools (Playwright,
-# axe) up to date, one grouped PR a month each.
+# (PHP_CodeSniffer, coding standards, PHPStan and PHPUnit, from composer.lock) and the npm test tools (Playwright,
+# axe) up to date, one grouped PR a month each. Actions are pinned to commit
+# SHAs; Dependabot updates the SHA and the version comment together.
 version: 2
 updates:
   - package-ecosystem: github-actions

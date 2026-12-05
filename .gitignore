@@ -12,7 +12,6 @@ reports/
 
 # Package Manager
 node_modules
-composer.lock
 
 # Mac
 *.DS_Store
