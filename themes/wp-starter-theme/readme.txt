@@ -19,7 +19,7 @@ Site Editor. It includes:
   action, latest posts and more) and whole-page patterns.
 * Carousel and Slider group styles on the Interactivity API, plus Chip,
   Eyebrow, Bordered accordion, and Dark, Muted and Accent section styles.
-* Self-hosted Montserrat and Lato fonts.
+* System font stacks: no font files to download.
 * Fluent Forms styling and a contact page pattern.
 
 Site features that must survive a theme change (post types, shortcodes, SEO
@@ -35,16 +35,6 @@ See CHANGELOG.md.
 
 WP Starter Theme, (C) John Heimkes.
 WP Starter Theme is distributed under the terms of the GNU GPL v2 or later.
-
-This theme bundles the following third-party resources:
-
-Montserrat font, (C) The Montserrat Project Authors.
-License: SIL Open Font License, 1.1, https://openfontlicense.org
-Source: https://github.com/JulietaUla/Montserrat
-
-Lato font, (C) Łukasz Dziedzic.
-License: SIL Open Font License, 1.1, https://openfontlicense.org
-Source: https://www.latofonts.com
 
 Placeholder images, logo mark and icons: original artwork for this theme,
 distributed under the same license as the theme.

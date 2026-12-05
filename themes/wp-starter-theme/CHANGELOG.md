@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [5.8.0] - 2026-12-04
+### Changed
+- Default fonts are now system font stacks instead of Montserrat and Lato: the fonts already on the visitor's device (San Francisco on Apple devices, Segoe UI on Windows, Roboto on Android, Noto Sans or Liberation Sans on Linux), as used by GitHub, Bootstrap and the WordPress admin. Text shows immediately, with no font download or swap.
+- The editor's font picker offers **System Sans** (body and headings, the default), **System Serif** and **System Mono**. Code and Preformatted blocks use System Mono.
+- Nothing is preloaded by default any more; the `starter/preload_fonts` filter still works for a site that adds a web font.
+- Performance budget: font downloads are now limited to 0 KB.
+
+### Removed
+- The bundled Montserrat and Lato WOFF2 files (`assets/fonts`) and their `fontFace` entries in `theme.json`. Content that picked Montserrat or Lato by hand in the editor falls back to the system font.
+
 ## [5.7.1] - 2026-12-04
 ### Fixed
 - Header dropdowns showed behind the page below the header: behind the Homepage Hero and Page Header (and any Cover block), and on every page they couldn't be clicked where they hung over the content. The mobile menu also showed parts of the page through it. The header now sits above the page content; image lightboxes still open over it.
