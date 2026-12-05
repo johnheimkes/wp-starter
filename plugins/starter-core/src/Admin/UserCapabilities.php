@@ -24,7 +24,12 @@ class UserCapabilities implements WordPressHooks
     public const CAP = 'edit_theme_options';
 
     /**
-     * Array of roles to add nav menu editing caps to.
+     * Option recording that the capability once stored on roles was removed.
+     */
+    public const CLEANUP_OPTION = 'starter_theme_options_cap_cleaned';
+
+    /**
+     * Roles that may edit navigation menus. Filter with `starter/theme_options_roles`.
      *
      * @var string[]
      */
@@ -38,55 +43,72 @@ class UserCapabilities implements WordPressHooks
      */
     public function addHooks(): void
     {
-        add_action('admin_init', [$this, 'giveRolesThemeOptions']);
+        add_filter('user_has_cap', [$this, 'grantThemeOptions'], 10, 4);
+        add_action('admin_init', [$this, 'removeStoredCapability']);
         add_action('admin_menu', [$this, 'removeSubMenuPages']);
         add_action('wp_before_admin_bar_render', [$this, 'removeCustomizeFromAdminBar']);
         add_action('after_setup_theme', [$this, 'hideAdminBar']);
     }
 
     /**
-     * Give certain user roles in array access to a limited Appearance menu.
-     * This will allow Editors and SEO Managers to edit the nav menus.
+     * Roles given `edit_theme_options`.
      *
-     * @return void
+     * @return string[]
      */
-    public function giveRolesThemeOptions(): void
+    public function roles(): array
     {
+        return array_values(array_map('strval', (array) apply_filters('starter/theme_options_roles', $this->roles)));
+    }
+
+    /**
+     * Give users in the roles above `edit_theme_options` while the plugin is
+     * active, so Editors and SEO Managers can edit navigation menus.
+     *
+     * The capability is granted at runtime and never saved to the role, so
+     * it goes away when the plugin is deactivated. In a block theme it also
+     * opens the Site Editor (templates and styles), so keep the list short.
+     *
+     * @param array<string, bool> $allcaps The user's capabilities.
+     * @param string[]            $caps    Primitive capabilities being checked.
+     * @param array               $args    Arguments to the capability check.
+     * @param \WP_User            $user    The user.
+     *
+     * @return array<string, bool>
+     */
+    public function grantThemeOptions($allcaps, $caps, $args, $user): array
+    {
+        $allcaps = (array) $allcaps;
+
+        if (! in_array(self::CAP, (array) $caps, true) || ! empty($allcaps[self::CAP])) {
+            return $allcaps;
+        }
+
+        if ($user instanceof WP_User && array_intersect($this->roles(), (array) $user->roles)) {
+            $allcaps[self::CAP] = true;
+        }
+
+        return $allcaps;
+    }
+
+    /**
+     * Earlier versions saved `edit_theme_options` on the roles, where it
+     * stayed after the plugin was deactivated. Take it off once.
+     */
+    public function removeStoredCapability(): void
+    {
+        if (get_option(self::CLEANUP_OPTION)) {
+            return;
+        }
+
         foreach ($this->roles as $role_name) {
-            $role = $this->getUserRole($role_name);
+            $role = get_role($role_name);
 
-            if (is_null($role)) {
-                continue;
-            }
-
-            if (! $role->has_cap(self::CAP)) {
-                $this->addThemeOptionsCapability($role);
+            if ($role instanceof WP_Role && $role->has_cap(self::CAP)) {
+                $role->remove_cap(self::CAP);
             }
         }
-    }
 
-    /**
-     * Get the user role object.
-     *
-     * @param string $role
-     *
-     * @return WP_Role|null
-     */
-    private function getUserRole(string $role): ?WP_Role
-    {
-        return get_role($role);
-    }
-
-    /**
-     * Add capability to the specific role.
-     *
-     * @param object $role
-     *
-     * @return void
-     */
-    private function addThemeOptionsCapability(object $role): void
-    {
-        $role->add_cap(self::CAP);
+        update_option(self::CLEANUP_OPTION, 1, false);
     }
 
     /**
@@ -165,7 +187,7 @@ class UserCapabilities implements WordPressHooks
          */
         $user = wp_get_current_user();
 
-        return (bool)count(array_intersect($this->roles, $user->roles));
+        return (bool) count(array_intersect($this->roles(), $user->roles));
     }
 
     /**

@@ -25,12 +25,14 @@ class PostTypes
      * ]
      * );
      *
-     * @param $slug
-     * @param $singular
-     * @param $plural
-     * @param array $args
+     * @param string $slug     Post type key (max. 20 characters, see sanitize_key()).
+     * @param string $singular Singular label.
+     * @param string $plural   Plural label.
+     * @param array  $args     Arguments for register_post_type().
+     *
+     * @return void
      */
-    public static function registerPostType($slug, $singular, $plural, $args = [])
+    public static function registerPostType(string $slug, string $singular, string $plural, array $args = []): void
     {
         $labels = [
             'name'               => $plural,
@@ -45,12 +47,14 @@ class PostTypes
             'new_item'           => sprintf(__('New %1$s', 'starter-core'), $singular),
             // Translators: 1: post type singular name.
             'edit_item'          => sprintf(__('Edit %1$s', 'starter-core'), $singular),
+            // Translators: 1: post type singular name.
+            'view_item'          => sprintf(__('View %1$s', 'starter-core'), $singular),
             // Translators: 1: post type plural name.
-            'view_item'          => sprintf(__('View %1$s', 'starter-core'), $plural),
+            'view_items'         => sprintf(__('View %1$s', 'starter-core'), $plural),
             // Translators: 1: post type plural name.
             'all_items'          => sprintf(__('All %1$s', 'starter-core'), $plural),
             // Translators: 1: post type plural name.
-            'search_items'       => sprintf(__('search %1$s', 'starter-core'), $plural),
+            'search_items'       => sprintf(__('Search %1$s', 'starter-core'), $plural),
             // Translators: 1: post type plural name.
             'parent_item_colon'  => sprintf(__('Parent %1$s:', 'starter-core'), $plural),
             // Translators: 1: post type plural name.
@@ -72,7 +76,7 @@ class PostTypes
             'hierarchical'       => false,
             'menu_position'      => null,
             'supports'           => ['title', 'editor', 'thumbnail'],
-            'menu_icon'          => 'dashicons-admin-site'
+            'menu_icon'          => 'dashicons-admin-site',
         ];
 
         register_post_type($slug, wp_parse_args($args, $defaults));

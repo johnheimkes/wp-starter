@@ -68,7 +68,21 @@ final class ThemeTest extends TestCase
         $this->assertStringContainsString('© ' . wp_date('Y'), $html);
     }
 
-    private function carousel(int $slides): string
+    public function testAutoplayCarouselHasAPauseButton(): void
+    {
+        $html = $this->carousel(3, 'is-style-carousel has-autoplay');
+
+        $this->assertStringContainsString('class="starter-carousel__play"', $html);
+        $this->assertStringContainsString('aria-label="Pause slideshow"', $html);
+        $this->assertStringContainsString('data-wp-on--click="actions.togglePlay"', $html);
+    }
+
+    public function testCarouselWithoutAutoplayHasNoPauseButton(): void
+    {
+        $this->assertStringNotContainsString('starter-carousel__play', $this->carousel(3));
+    }
+
+    private function carousel(int $slides, string $class = 'is-style-carousel'): string
     {
         $inner = '';
 
@@ -77,8 +91,8 @@ final class ThemeTest extends TestCase
         }
 
         return (new Carousel())->render(
-            '<div class="wp-block-group is-style-carousel">' . $inner . '</div>',
-            ['attrs' => ['className' => 'is-style-carousel']]
+            '<div class="wp-block-group ' . $class . '">' . $inner . '</div>',
+            ['attrs' => ['className' => $class]]
         );
     }
 }

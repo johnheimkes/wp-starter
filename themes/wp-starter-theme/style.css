@@ -4,7 +4,7 @@ Theme URI: https://github.com/johnheimkes/wp-starter-theme
 Author: John Heimkes
 Author URI: https://johnheimkes.com
 Description: A full-site-editing block theme starter. Templates, template parts, patterns and global styles are all editable in the Site Editor; no page-builder plugin required.
-Version: 5.8.0
+Version: 5.9.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Requires at least: 7.0
@@ -479,6 +479,39 @@ img[src$="/assets/images/placeholder-team.svg"] {
 	opacity: 1;
 }
 
+/* Pause / play button for autoplaying carousels, before the dots. */
+.starter-carousel__play {
+	align-items: center;
+	background: none;
+	border: 0;
+	color: inherit;
+	cursor: pointer;
+	display: inline-flex;
+	height: 24px;
+	justify-content: center;
+	margin-inline-end: 0.5rem;
+	padding: 0;
+	width: 24px;
+}
+
+.starter-carousel__play[hidden] {
+	display: none;
+}
+
+.starter-carousel__play svg {
+	height: 1rem;
+	width: 1rem;
+}
+
+.starter-carousel__play-icon,
+.starter-carousel__play.is-stopped .starter-carousel__pause-icon {
+	display: none;
+}
+
+.starter-carousel__play.is-stopped .starter-carousel__play-icon {
+	display: block;
+}
+
 /* Until the script has run (or without JavaScript) the track still scrolls,
    but the arrows and dots stay hidden because they can't work yet. */
 .is-ready:not(.is-hydrated) > :is(.starter-carousel__arrow, .starter-carousel__dots) {
@@ -487,6 +520,7 @@ img[src$="/assets/images/placeholder-team.svg"] {
 
 .starter-carousel__arrow:focus-visible,
 .starter-carousel__dot:focus-visible,
+.starter-carousel__play:focus-visible,
 .starter-carousel__track:focus-visible {
 	outline: 2px solid var(--wp--preset--color--primary);
 	outline-offset: 2px;

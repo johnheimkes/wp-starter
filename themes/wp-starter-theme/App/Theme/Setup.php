@@ -50,7 +50,7 @@ class Setup implements WordPressHooks
     {
         register_block_pattern_category('wp-starter', [
             'label'       => __('Starter Theme', 'wp-starter-theme'),
-            'description' => __('Sections from the WP Starter Theme.', 'wp-starter-theme'),
+            'description' => __('Sections from this theme.', 'wp-starter-theme'),
         ]);
     }
 }

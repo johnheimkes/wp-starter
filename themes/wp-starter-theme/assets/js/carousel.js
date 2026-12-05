@@ -61,6 +61,10 @@ function go( el, index, context ) {
 
 store( 'wp-starter/carousel', {
 	state: {
+		get playLabel() {
+			const context = getContext();
+			return context.stopped ? context.labels.play : context.labels.pause;
+		},
 		get isCurrentPage() {
 			const context = getContext();
 			return context.page.index === context.current ? 'true' : 'false';
@@ -97,6 +101,10 @@ store( 'wp-starter/carousel', {
 		resume() {
 			getContext().paused = false;
 		},
+		togglePlay() {
+			const context = getContext();
+			context.stopped = ! context.stopped;
+		},
 	},
 	callbacks: {
 		init() {
@@ -107,12 +115,14 @@ store( 'wp-starter/carousel', {
 			context.hydrated = true;
 
 			if ( ! context.autoplay || reducedMotion() ) {
+				// No autoplay, so no pause button either.
+				context.autoplay = false;
 				return undefined;
 			}
 
 			const timer = window.setInterval(
 				withScope( () => {
-					if ( ! context.paused ) {
+					if ( ! context.paused && ! context.stopped ) {
 						go( ref, context.current + 1, context );
 					}
 				} ),

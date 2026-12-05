@@ -4,7 +4,7 @@ Tags: starter, block theme, companion
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.7.1
+Stable tag: 1.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,9 +20,10 @@ working if the theme changes:
   `starter/projects_enabled` filter returns true).
 * Post type and taxonomy helpers (`StarterCore\Content\PostTypes`, `StarterCore\Content\Taxonomies`).
 * `[button]` and `[tooltip]` shortcodes.
-* SVG uploads for users who can post unfiltered HTML.
+* SVG uploads for users who can post unfiltered HTML, cleaned of scripts and external references.
 * SEO: Yoast SEO / Rank Math breadcrumbs in the core Breadcrumbs block, and a
-  meta description, canonical and JSON-LD fallback when no SEO plugin is active.
+  meta description, canonical and JSON-LD fallback (including Projects) when no
+  SEO plugin is active.
 * Settings → General → Contact details: phone, email, address and opening hours, shown in
   the theme footer (and any block connected to "Contact details") through the
   `wp-starter/contact` block binding.
@@ -32,6 +33,17 @@ working if the theme changes:
   front-end admin bar is shown to administrators only.
 
 == Changelog ==
+
+= 1.8.0 =
+* SVG uploads are cleaned: scripts, event handlers and external references are removed.
+* SEO fallback: CreativeWork JSON-LD on single Projects.
+* Breadcrumbs: Rank Math's trail no longer nests one <nav> inside another.
+* Post type labels: "View Project" (was "View Projects") and "Search Projects".
+
+= 1.7.2 =
+* SEO fallback: no meta description for password-protected posts.
+* SEO fallback: plain site name and tagline in JSON-LD, and JSON-LD can't close its script element.
+* Editor permissions: menu editing is granted while the plugin is active instead of being saved on the role.
 
 = 1.7.1 =
 * Site Scripts: a tip on the settings page about managing tags through one Google Tag Manager container.

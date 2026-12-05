@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace StarterCore\Integrations;
 
+use StarterCore\Content\Projects;
 use StarterCore\Core\WordPressHooks;
 
 /**
@@ -22,9 +23,10 @@ use StarterCore\Core\WordPressHooks;
  *   support is declared, which turns Yoast's breadcrumbs on.
  *
  * - A minimal fallback for sites without an SEO plugin: a meta description,
- *   a canonical URL for the blog front page, and WebSite + Organization
- *   JSON-LD. It switches off automatically when any supported SEO plugin is
- *   active, so there is never duplicate output.
+ *   a canonical URL for the blog front page, WebSite + Organization
+ *   JSON-LD on the front page, and CreativeWork JSON-LD on single Projects.
+ *   It switches off automatically when any supported SEO plugin is active,
+ *   so there is never duplicate output.
  *
  * @package StarterCore\Integrations
  */
@@ -92,6 +94,17 @@ class Seo implements WordPressHooks
             return $content;
         }
 
+        // Rank Math wraps its trail in its own <nav>. Keep only what is
+        // inside (and its classes), so the page doesn't get one navigation
+        // landmark inside another.
+        $extra_class = '';
+
+        if (preg_match('#^\s*(<nav\b[^>]*>)(.*)</nav>\s*$#is', $trail, $match)) {
+            $inner       = new \WP_HTML_Tag_Processor($match[1]);
+            $extra_class = $inner->next_tag() ? (string) $inner->get_attribute('class') : '';
+            $trail       = $match[2];
+        }
+
         // Keep the block's wrapper (classes, colours, spacing) around the trail.
         $class = 'wp-block-breadcrumbs';
         $style = '';
@@ -104,7 +117,7 @@ class Seo implements WordPressHooks
 
         return sprintf(
             '<nav class="%1$s"%2$s aria-label="%3$s">%4$s</nav>',
-            esc_attr($class . ' starter-breadcrumbs'),
+            esc_attr(trim($class . ' starter-breadcrumbs ' . $extra_class)),
             $style ? ' style="' . esc_attr($style) . '"' : '',
             esc_attr__('Breadcrumbs', 'starter-core'),
             $trail
@@ -134,7 +147,7 @@ class Seo implements WordPressHooks
 
         if (is_singular()) {
             $post        = get_queried_object();
-            $description = has_excerpt($post) ? get_the_excerpt($post) : $post->post_content;
+            $description = $post instanceof \WP_Post ? $this->postDescription($post) : '';
         } elseif (is_front_page() || is_home()) {
             $description = get_bloginfo('description');
         } elseif (is_category() || is_tag() || is_tax()) {
@@ -150,6 +163,24 @@ class Seo implements WordPressHooks
         }
 
         printf('<meta name="description" content="%s">' . "\n", esc_attr($description));
+    }
+
+    /**
+     * Meta description for a single post: its excerpt, or the start of its
+     * content. Password-protected posts get none, so their text never
+     * appears in the page source.
+     *
+     * @param \WP_Post $post Post.
+     *
+     * @return string
+     */
+    public function postDescription(\WP_Post $post): string
+    {
+        if ('' !== $post->post_password) {
+            return '';
+        }
+
+        return $this->cleanText(has_excerpt($post) ? get_the_excerpt($post) : $post->post_content);
     }
 
     /**
@@ -170,16 +201,90 @@ class Seo implements WordPressHooks
      */
     public function printSchema(): void
     {
-        if (! is_front_page()) {
+        $graph = [];
+
+        if (is_front_page()) {
+            $graph = $this->schemaGraph();
+        } elseif (is_singular(Projects::POST_TYPE)) {
+            $post  = get_queried_object();
+            $graph = $post instanceof \WP_Post ? $this->projectSchema($post) : [];
+        }
+
+        if (! $graph) {
             return;
         }
 
+        wp_print_inline_script_tag(self::encodeJsonLd($graph), ['type' => 'application/ld+json']);
+    }
+
+    /**
+     * CreativeWork JSON-LD for a single project (portfolio item), after the
+     * `starter/project_schema` filter. Password-protected projects get none.
+     *
+     * @param \WP_Post $post Project.
+     *
+     * @return array<string, mixed>
+     */
+    public function projectSchema(\WP_Post $post): array
+    {
+        if ('' !== $post->post_password) {
+            return [];
+        }
+
         $home = home_url('/');
+        $url  = (string) get_permalink($post);
+        $work = [
+            '@context'      => 'https://schema.org',
+            '@type'         => 'CreativeWork',
+            '@id'           => $url . '#project',
+            'name'          => self::plainText(get_the_title($post)),
+            'url'           => $url,
+            'datePublished' => get_the_date('c', $post),
+            'dateModified'  => get_the_modified_date('c', $post),
+            'creator'       => [
+                '@type' => 'Organization',
+                '@id'   => $home . '#organization',
+                'name'  => self::plainText(get_bloginfo('name')),
+                'url'   => $home,
+            ],
+            'inLanguage'    => get_bloginfo('language'),
+        ];
+
+        $description = $this->postDescription($post);
+
+        if ('' !== $description) {
+            $work['description'] = $description;
+        }
+
+        $image = get_the_post_thumbnail_url($post, 'full');
+
+        if ($image) {
+            $work['image'] = $image;
+        }
+
+        $types = get_the_terms($post, Projects::TAXONOMY);
+
+        if (is_array($types) && $types) {
+            $work['genre'] = array_values(array_map(static fn ($term) => self::plainText($term->name), $types));
+        }
+
+        return (array) apply_filters('starter/project_schema', $work, $post);
+    }
+
+    /**
+     * The WebSite + Organization graph, after the `starter/schema_graph` filter.
+     *
+     * @return array<string, mixed>
+     */
+    public function schemaGraph(): array
+    {
+        $home = home_url('/');
+        $name = self::plainText(get_bloginfo('name'));
 
         $organization = [
             '@type' => 'Organization',
             '@id'   => $home . '#organization',
-            'name'  => get_bloginfo('name'),
+            'name'  => $name,
             'url'   => $home,
         ];
 
@@ -201,8 +306,8 @@ class Seo implements WordPressHooks
                     '@type'       => 'WebSite',
                     '@id'         => $home . '#website',
                     'url'         => $home,
-                    'name'        => get_bloginfo('name'),
-                    'description' => get_bloginfo('description'),
+                    'name'        => $name,
+                    'description' => self::plainText(get_bloginfo('description')),
                     'publisher'   => ['@id' => $home . '#organization'],
                     'inLanguage'  => get_bloginfo('language'),
                 ],
@@ -210,12 +315,33 @@ class Seo implements WordPressHooks
             ],
         ];
 
-        $graph = apply_filters('starter/schema_graph', $graph);
+        return (array) apply_filters('starter/schema_graph', $graph);
+    }
 
-        printf(
-            '<script type="application/ld+json">%s</script>' . "\n",
-            wp_json_encode($graph, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
-        );
+    /**
+     * JSON for a `<script type="application/ld+json">` element. `<` and `>`
+     * are escaped (JSON_HEX_TAG), so no value can close the script element.
+     *
+     * @param array<mixed> $data Data.
+     *
+     * @return string
+     */
+    public static function encodeJsonLd(array $data): string
+    {
+        return (string) wp_json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG);
+    }
+
+    /**
+     * WordPress stores the site name and tagline HTML-escaped ("Smith &amp; Co").
+     * Structured data wants the plain text.
+     *
+     * @param string $text Escaped text.
+     *
+     * @return string
+     */
+    public static function plainText(string $text): string
+    {
+        return html_entity_decode(wp_strip_all_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
     }
 
     /**

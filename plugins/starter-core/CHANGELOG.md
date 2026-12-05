@@ -4,6 +4,21 @@ All notable changes to the Starter Core plugin are documented here.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [1.8.0] - 2026-12-05
+### Added
+- **SVG uploads are cleaned** before they are saved: only drawing elements and attributes are kept, so scripts, event handlers (`onload`, …), `foreignObject`, links to other files and external CSS references are removed. Files with a DOCTYPE, or that aren't readable SVG, are refused with a message. Turn cleaning off with `add_filter('starter/sanitize_svg_uploads', '__return_false')`.
+- **SEO fallback:** CreativeWork JSON-LD on single Projects (name, URL, description, featured image, dates, project types as `genre`, and the site as `creator`). Change it with the `starter/project_schema` filter.
+
+### Fixed
+- **Breadcrumbs:** with Rank Math, its trail came wrapped in its own `<nav>` inside the block's `<nav>`, giving two navigation landmarks. Only the trail is kept now, and its `rank-math-breadcrumb` class moves to the block wrapper.
+- Post type labels: "View Project" (was "View Projects"), a new "View Projects" for the archive, and "Search Projects" (was lowercase). `PostTypes::registerPostType()` now has typed parameters.
+
+## [1.7.2] - 2026-12-05
+### Fixed
+- **SEO fallback:** password-protected posts and pages no longer get a meta description. Without an excerpt, the description was the start of the post content, so the protected text appeared in the page source.
+- **SEO fallback:** the JSON-LD site name and tagline are plain text ("Smith & Co", was "Smith &amp; Co"), and `<` and `>` in the JSON are escaped so nothing added through `starter/schema_graph` can close the script element.
+- **Editor permissions:** Editors and SEO Managers get `edit_theme_options` (menu editing) only while the plugin is active. It used to be saved on the roles, where it stayed after the plugin was deactivated; the saved copy is removed once. Change the roles with the new `starter/theme_options_roles` filter. In a block theme this capability also opens the Site Editor.
+
 ## [1.7.1] - 2026-12-04
 ### Changed
 - **Settings → Site Scripts** suggests pasting one Google Tag Manager container and managing analytics and marketing tags there, with a link to Google's install guide.
