@@ -81,4 +81,15 @@ final class SeoTest extends TestCase
         $this->assertStringNotContainsString('</script>', $json);
         $this->assertSame(['name' => '</script><script>alert(1)</script>'], json_decode($json, true));
     }
+
+    public function testBreadcrumbsDoNotNestNavigationLandmarks(): void
+    {
+        $this->addFilter('starter/breadcrumbs', static fn () => '<nav aria-label="breadcrumbs" class="rank-math-breadcrumb"><p><a href="/">Home</a> » Page</p></nav>');
+
+        $html = (new Seo())->breadcrumbs('<nav class="wp-block-breadcrumbs"><ol></ol></nav>', ['blockName' => 'core/breadcrumbs']);
+
+        $this->assertSame(1, substr_count($html, '<nav'));
+        $this->assertStringContainsString('starter-breadcrumbs rank-math-breadcrumb', $html);
+        $this->assertStringContainsString('<p><a href="/">Home</a> » Page</p>', $html);
+    }
 }

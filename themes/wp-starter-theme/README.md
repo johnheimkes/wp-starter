@@ -90,7 +90,7 @@ The **Location and hours** and footer contact details come from **Settings → G
 
 The section and button styles are JSON files in `styles/` (block style variations), so their colours can be changed under **Appearance → Editor → Styles → Blocks**, and they follow the active colour scheme.
 
-The carousel is built on the WordPress Interactivity API: the server renders its final markup (`App/Blocks/Carousel.php`) and a small script module (`assets/js/carousel.js`) adds the arrows, dots, arrow keys and autoplay. Without JavaScript it still scrolls, with the controls hidden. It respects reduced motion.
+The carousel is built on the WordPress Interactivity API: the server renders its final markup (`App/Blocks/Carousel.php`) and a small script module (`assets/js/carousel.js`) adds the arrows, dots, arrow keys and autoplay. An autoplaying carousel gets a pause / play button before its dots. Without JavaScript it still scrolls, with the controls hidden. It respects reduced motion: no autoplay and no pause button.
 
 ## Where the old ACF features went
 
@@ -147,7 +147,7 @@ What the theme and the companion plugin contribute:
 - **Clean, crawlable markup:** one H1 per page, logical heading order, semantic `header`/`main`/`footer`/`nav` landmarks with distinct menu labels ("Primary", "Footer"), real links on every pattern button, and `<time>` elements for dates.
 - **Performance:** system fonts, so no font files to download; no jQuery or third-party requests; WordPress only loads CSS for blocks a page uses; the placeholder image reserves its space to avoid layout shift.
 - **Breadcrumbs:** the core **Breadcrumbs** block appears above the content on posts, pages and archives, and in the Page header pattern. With Yoast SEO active, the companion plugin swaps in Yoast's trail, so it matches Yoast's settings and `BreadcrumbList` schema. Rank Math's trail works too. Without an SEO plugin, the core block's own trail is shown.
-- **Fallback without a plugin (companion plugin):** if no SEO plugin is active (Yoast, Rank Math, SEOPress, AIOSEO, The SEO Framework or Slim SEO), it prints a basic meta description (excerpt, tagline or term description), a canonical URL for the front page, and WebSite + Organization JSON-LD on the homepage. It turns itself off as soon as a plugin is activated.
+- **Fallback without a plugin (companion plugin):** if no SEO plugin is active (Yoast, Rank Math, SEOPress, AIOSEO, The SEO Framework or Slim SEO), it prints a basic meta description (excerpt, tagline or term description), a canonical URL for the front page, WebSite + Organization JSON-LD on the homepage, and CreativeWork JSON-LD on single Projects. Password-protected posts get neither a description nor schema. It turns itself off as soon as a plugin is activated.
 
 Recommended Yoast setup after activating:
 

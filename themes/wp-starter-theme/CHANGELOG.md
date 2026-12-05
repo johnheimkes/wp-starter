@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [5.9.0] - 2026-12-05
+### Added
+- **Pause button for autoplaying carousels.** A carousel or slider with `has-autoplay` (like the Testimonials slider) shows a pause / play button before its dots, as WCAG 2.2.2 (Pause, Stop, Hide) asks for moving content. Pausing on hover and focus still works. With reduced motion there is no autoplay and no button.
+
+### Removed
+- The unused `blog` image size (340×255). WordPress made an extra copy of every upload at that size. Existing copies stay on disk; regenerate thumbnails to remove them.
+
+### Fixed
+- `Media::getSvg()` returns `false` for a missing file instead of a PHP warning.
+
 ## [5.8.1] - 2026-12-05
 ### Fixed
 - The pattern category description no longer names the theme, so a site made with the new-site script from a name with an apostrophe ("O'Brien & Sons") no longer fails with a PHP parse error. The script also refuses names with quotes, backslashes, `<`, `>` or line breaks.

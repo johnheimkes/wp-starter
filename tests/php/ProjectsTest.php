@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace StarterTests;
 
 use StarterCore\Content\Projects;
+use StarterCore\Integrations\Seo;
 
 final class ProjectsTest extends TestCase
 {
@@ -53,5 +54,38 @@ final class ProjectsTest extends TestCase
         $this->assertTrue($type->show_in_rest);
         $this->assertTrue(is_object_in_taxonomy(Projects::POST_TYPE, Projects::TAXONOMY));
         $this->assertTrue(get_taxonomy(Projects::TAXONOMY)->show_in_rest);
+    }
+
+    public function testProjectSchemaDescribesTheProject(): void
+    {
+        $this->addFilter('starter/projects_enabled', '__return_true');
+        (new Projects())->register();
+
+        $id = wp_insert_post([
+            'post_type'    => Projects::POST_TYPE,
+            'post_title'   => 'Harbour & Co rebrand',
+            'post_excerpt' => 'A new identity for a harbour cafe.',
+            'post_status'  => 'publish',
+        ]);
+        wp_set_object_terms($id, ['Branding'], Projects::TAXONOMY);
+
+        try {
+            $schema = (new Seo())->projectSchema(get_post($id));
+
+            $this->assertSame('CreativeWork', $schema['@type']);
+            $this->assertSame('Harbour & Co rebrand', $schema['name']);
+            $this->assertSame('A new identity for a harbour cafe.', $schema['description']);
+            $this->assertSame(['Branding'], $schema['genre']);
+            $this->assertSame(get_permalink($id), $schema['url']);
+        } finally {
+            wp_delete_post($id, true);
+        }
+    }
+
+    public function testProtectedProjectsGetNoSchema(): void
+    {
+        $post = new \WP_Post((object) ['ID' => 0, 'post_password' => 'secret', 'post_type' => Projects::POST_TYPE]);
+
+        $this->assertSame([], (new Seo())->projectSchema($post));
     }
 }

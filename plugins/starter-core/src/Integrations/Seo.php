@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace StarterCore\Integrations;
 
+use StarterCore\Content\Projects;
 use StarterCore\Core\WordPressHooks;
 
 /**
@@ -22,9 +23,10 @@ use StarterCore\Core\WordPressHooks;
  *   support is declared, which turns Yoast's breadcrumbs on.
  *
  * - A minimal fallback for sites without an SEO plugin: a meta description,
- *   a canonical URL for the blog front page, and WebSite + Organization
- *   JSON-LD. It switches off automatically when any supported SEO plugin is
- *   active, so there is never duplicate output.
+ *   a canonical URL for the blog front page, WebSite + Organization
+ *   JSON-LD on the front page, and CreativeWork JSON-LD on single Projects.
+ *   It switches off automatically when any supported SEO plugin is active,
+ *   so there is never duplicate output.
  *
  * @package StarterCore\Integrations
  */
@@ -92,6 +94,17 @@ class Seo implements WordPressHooks
             return $content;
         }
 
+        // Rank Math wraps its trail in its own <nav>. Keep only what is
+        // inside (and its classes), so the page doesn't get one navigation
+        // landmark inside another.
+        $extra_class = '';
+
+        if (preg_match('#^\s*(<nav\b[^>]*>)(.*)</nav>\s*$#is', $trail, $match)) {
+            $inner       = new \WP_HTML_Tag_Processor($match[1]);
+            $extra_class = $inner->next_tag() ? (string) $inner->get_attribute('class') : '';
+            $trail       = $match[2];
+        }
+
         // Keep the block's wrapper (classes, colours, spacing) around the trail.
         $class = 'wp-block-breadcrumbs';
         $style = '';
@@ -104,7 +117,7 @@ class Seo implements WordPressHooks
 
         return sprintf(
             '<nav class="%1$s"%2$s aria-label="%3$s">%4$s</nav>',
-            esc_attr($class . ' starter-breadcrumbs'),
+            esc_attr(trim($class . ' starter-breadcrumbs ' . $extra_class)),
             $style ? ' style="' . esc_attr($style) . '"' : '',
             esc_attr__('Breadcrumbs', 'starter-core'),
             $trail
@@ -188,14 +201,77 @@ class Seo implements WordPressHooks
      */
     public function printSchema(): void
     {
-        if (! is_front_page()) {
+        $graph = [];
+
+        if (is_front_page()) {
+            $graph = $this->schemaGraph();
+        } elseif (is_singular(Projects::POST_TYPE)) {
+            $post  = get_queried_object();
+            $graph = $post instanceof \WP_Post ? $this->projectSchema($post) : [];
+        }
+
+        if (! $graph) {
             return;
         }
 
         printf(
             '<script type="application/ld+json">%s</script>' . "\n",
-            self::encodeJsonLd($this->schemaGraph())
+            self::encodeJsonLd($graph)
         );
+    }
+
+    /**
+     * CreativeWork JSON-LD for a single project (portfolio item), after the
+     * `starter/project_schema` filter. Password-protected projects get none.
+     *
+     * @param \WP_Post $post Project.
+     *
+     * @return array<string, mixed>
+     */
+    public function projectSchema(\WP_Post $post): array
+    {
+        if ('' !== $post->post_password) {
+            return [];
+        }
+
+        $home = home_url('/');
+        $url  = (string) get_permalink($post);
+        $work = [
+            '@context'      => 'https://schema.org',
+            '@type'         => 'CreativeWork',
+            '@id'           => $url . '#project',
+            'name'          => self::plainText(get_the_title($post)),
+            'url'           => $url,
+            'datePublished' => get_the_date('c', $post),
+            'dateModified'  => get_the_modified_date('c', $post),
+            'creator'       => [
+                '@type' => 'Organization',
+                '@id'   => $home . '#organization',
+                'name'  => self::plainText(get_bloginfo('name')),
+                'url'   => $home,
+            ],
+            'inLanguage'    => get_bloginfo('language'),
+        ];
+
+        $description = $this->postDescription($post);
+
+        if ('' !== $description) {
+            $work['description'] = $description;
+        }
+
+        $image = get_the_post_thumbnail_url($post, 'full');
+
+        if ($image) {
+            $work['image'] = $image;
+        }
+
+        $types = get_the_terms($post, Projects::TAXONOMY);
+
+        if (is_array($types) && $types) {
+            $work['genre'] = array_values(array_map(static fn ($term) => self::plainText($term->name), $types));
+        }
+
+        return (array) apply_filters('starter/project_schema', $work, $post);
     }
 
     /**

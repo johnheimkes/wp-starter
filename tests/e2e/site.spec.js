@@ -142,6 +142,29 @@ test( 'colour scheme toggle switches and remembers the choice', async ( { page }
 	await expect( html ).toHaveAttribute( 'data-color-scheme', scheme );
 } );
 
+test( 'slider: autoplay has a pause button', async ( { page } ) => {
+	await page.goto( '/patterns/' );
+
+	const play = page.locator( '[data-wp-interactive="wp-starter/carousel"] .starter-carousel__play' ).first();
+	await expect( play ).toBeVisible();
+	await expect( play ).toHaveAttribute( 'aria-label', 'Pause slideshow' );
+
+	await play.click();
+	await expect( play ).toHaveAttribute( 'aria-label', 'Play slideshow' );
+
+	await play.click();
+	await expect( play ).toHaveAttribute( 'aria-label', 'Pause slideshow' );
+} );
+
+test( 'slider: no autoplay or pause button with reduced motion', async ( { page } ) => {
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	await page.goto( '/patterns/' );
+
+	const carousel = page.locator( '[data-wp-interactive="wp-starter/carousel"]' ).filter( { has: page.locator( '.starter-carousel__play' ) } ).first();
+	await expect( carousel ).toHaveClass( /is-hydrated/ );
+	await expect( carousel.locator( '.starter-carousel__play' ) ).toBeHidden();
+} );
+
 test( 'slider: arrows and dots move between slides', async ( { page } ) => {
 	await page.goto( '/patterns/' );
 

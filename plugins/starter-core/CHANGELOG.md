@@ -4,6 +4,15 @@ All notable changes to the Starter Core plugin are documented here.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [1.8.0] - 2026-12-05
+### Added
+- **SVG uploads are cleaned** before they are saved: only drawing elements and attributes are kept, so scripts, event handlers (`onload`, …), `foreignObject`, links to other files and external CSS references are removed. Files with a DOCTYPE, or that aren't readable SVG, are refused with a message. Turn cleaning off with `add_filter('starter/sanitize_svg_uploads', '__return_false')`.
+- **SEO fallback:** CreativeWork JSON-LD on single Projects (name, URL, description, featured image, dates, project types as `genre`, and the site as `creator`). Change it with the `starter/project_schema` filter.
+
+### Fixed
+- **Breadcrumbs:** with Rank Math, its trail came wrapped in its own `<nav>` inside the block's `<nav>`, giving two navigation landmarks. Only the trail is kept now, and its `rank-math-breadcrumb` class moves to the block wrapper.
+- Post type labels: "View Project" (was "View Projects"), a new "View Projects" for the archive, and "Search Projects" (was lowercase). `PostTypes::registerPostType()` now has typed parameters.
+
 ## [1.7.2] - 2026-12-05
 ### Fixed
 - **SEO fallback:** password-protected posts and pages no longer get a meta description. Without an excerpt, the description was the start of the post content, so the protected text appeared in the page source.
