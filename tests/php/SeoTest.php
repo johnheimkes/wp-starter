@@ -33,4 +33,52 @@ final class SeoTest extends TestCase
         $this->assertStringContainsString('style="margin-top:1rem"', $html);
         $this->assertStringContainsString('<a href="/">Home</a> » Page', $html);
     }
+
+    public function testProtectedPostsGetNoMetaDescription(): void
+    {
+        $post = get_post(wp_insert_post([
+            'post_title'    => 'Members only',
+            'post_content'  => 'Secret members text.',
+            'post_status'   => 'publish',
+            'post_password' => 'hunter2',
+        ]));
+
+        try {
+            $this->assertSame('', (new Seo())->postDescription($post));
+        } finally {
+            wp_delete_post($post->ID, true);
+        }
+    }
+
+    public function testPublicPostsUseTheirContentAsMetaDescription(): void
+    {
+        $post = get_post(wp_insert_post([
+            'post_title'   => 'Open',
+            'post_content' => '<!-- wp:paragraph --><p>Plain   public text.</p><!-- /wp:paragraph -->',
+            'post_status'  => 'publish',
+        ]));
+
+        try {
+            $this->assertSame('Plain public text.', (new Seo())->postDescription($post));
+        } finally {
+            wp_delete_post($post->ID, true);
+        }
+    }
+
+    public function testSchemaUsesThePlainSiteName(): void
+    {
+        $this->setOption('blogname', 'Smith & Co');
+
+        $graph = (new Seo())->schemaGraph();
+
+        $this->assertSame('Smith & Co', $graph['@graph'][1]['name']);
+    }
+
+    public function testJsonLdCannotCloseTheScriptElement(): void
+    {
+        $json = Seo::encodeJsonLd(['name' => '</script><script>alert(1)</script>']);
+
+        $this->assertStringNotContainsString('</script>', $json);
+        $this->assertSame(['name' => '</script><script>alert(1)</script>'], json_decode($json, true));
+    }
 }

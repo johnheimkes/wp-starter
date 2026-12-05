@@ -53,6 +53,12 @@ if ('' === $name) {
     $fail('Usage: composer new-site -- "Client Name" [--slug=client-name] [--out=path]');
 }
 
+// The name is written into file headers, readmes and changelogs. Keep to
+// characters that are safe in all of them.
+if (preg_match('/[\x00-\x1f"\\\\<>]/', $name)) {
+    $fail('The name can\'t contain quotes ("), backslashes, < or > or line breaks.');
+}
+
 $slug = $slug ?: trim((string) preg_replace('/[^a-z0-9]+/', '-', strtolower($name)), '-');
 
 if (! preg_match('/^[a-z][a-z0-9-]*[a-z0-9]$/', $slug)) {
@@ -97,12 +103,13 @@ $starterCore  = preg_match('/Version:\s*(\S+)/', (string) file_get_contents($roo
 
 // Order matters: longer names first.
 $replace = [
-    'WP Starter Theme' => $name,
-    'Starter Core'     => $name . ' Core',
-    'WP Starter'       => $name,
-    'wp-starter-theme' => $slug,
-    'starter-core'     => $slug . '-core',
-    'wp-starter'       => $slug,
+    'for the WP Starter Theme' => 'for the ' . $name . ' theme',
+    'WP Starter Theme'         => $name,
+    'Starter Core'             => $name . ' Core',
+    'WP Starter'               => $name,
+    'wp-starter-theme'         => $slug,
+    'starter-core'             => $slug . '-core',
+    'wp-starter'               => $slug,
 ];
 
 $patterns = [
