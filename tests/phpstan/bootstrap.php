@@ -2,13 +2,13 @@
 
 /**
  * Constants the theme and plugin define at runtime, for PHPStan.
+ * (ABSPATH comes from phpstan-wordpress.)
  *
  * @package Starter
  */
 
 declare(strict_types=1);
 
-define('ABSPATH', '/tmp/wordpress/');
 define('STARTER_CORE_VERSION', '0.0.0');
 define('STARTER_CORE_DIR', '/tmp/wordpress/wp-content/plugins/starter-core/');
 define('STARTER_CORE_URL', 'https://example.com/wp-content/plugins/starter-core/');
