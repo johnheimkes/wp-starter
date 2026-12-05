@@ -4,6 +4,9 @@
 parameters:
     level: 5
     phpVersion: 80401
+    # Hook callbacks receive whatever other plugins pass, so docblock types
+    # are hints, not guarantees: keep runtime type checks.
+    treatPhpDocTypesAsCertain: false
     paths:
         - plugins/starter-core/src
         - plugins/starter-core/starter-core.php
