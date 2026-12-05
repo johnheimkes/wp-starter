@@ -82,7 +82,8 @@ class Carousel implements WordPressHooks
 
         wp_enqueue_script_module(self::MODULE);
 
-        $label = __('Carousel', 'wp-starter-theme');
+        $label    = __('Carousel', 'wp-starter-theme');
+        $autoplay = (bool) preg_match('/\bhas-autoplay\b/', $class);
         $root  = new WP_HTML_Tag_Processor($open);
 
         if ($root->next_tag()) {
@@ -94,7 +95,12 @@ class Carousel implements WordPressHooks
                 'pages'    => [],
                 'hydrated' => false,
                 'paused'   => false,
-                'autoplay' => (bool) preg_match('/\bhas-autoplay\b/', $class),
+                'stopped'  => false,
+                'autoplay' => $autoplay,
+                'labels'   => [
+                    'pause' => __('Pause slideshow', 'wp-starter-theme'),
+                    'play'  => __('Play slideshow', 'wp-starter-theme'),
+                ],
                 /* translators: %d: slide number. */
                 'dotLabel' => __('Go to slide %d', 'wp-starter-theme'),
             ]));
@@ -128,7 +134,16 @@ class Carousel implements WordPressHooks
             $slides['html']
         );
 
+        // Autoplay needs a visible way to stop it (WCAG 2.2.2 Pause, Stop, Hide).
+        $play = $autoplay ? sprintf(
+            '<button type="button" class="starter-carousel__play" aria-label="%1$s" data-wp-on--click="actions.togglePlay" data-wp-bind--aria-label="state.playLabel" data-wp-bind--hidden="!context.autoplay" data-wp-class--is-stopped="context.stopped">'
+            . '<svg class="starter-carousel__pause-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
+            . '<svg class="starter-carousel__play-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></button>',
+            esc_attr__('Pause slideshow', 'wp-starter-theme')
+        ) : '';
+
         $dots = '<div class="starter-carousel__dots">'
+            . $play
             . '<template data-wp-each--page="context.pages">'
             . '<button type="button" class="starter-carousel__dot" data-wp-on--click="actions.goTo" data-wp-bind--aria-label="context.page.label" data-wp-bind--aria-current="state.isCurrentPage"></button>'
             . '</template></div>';

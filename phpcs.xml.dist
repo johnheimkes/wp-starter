@@ -56,8 +56,10 @@
 
   <!-- Sniffs for deprecated WordPress code. -->
   <rule ref="WordPress.WP.AlternativeFunctions">
-    <!-- Command-line scripts run outside WordPress, with plain PHP file functions. -->
+    <!-- Command-line scripts run outside WordPress, and tests work with
+         temporary files, both with plain PHP file functions. -->
     <exclude-pattern>*/scripts/*</exclude-pattern>
+    <exclude-pattern>*/tests/*</exclude-pattern>
   </rule>
   <rule ref="WordPress.WP.DeprecatedFunctions"/>
   <rule ref="WordPress.WP.DeprecatedClasses"/>
