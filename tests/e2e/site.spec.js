@@ -11,7 +11,7 @@ const PAGES = [ '/', '/patterns/', '/sample-page/', '/projects/', '/projects/sam
 
 // The default (Dark) scheme plus every colour preset in styles/. Presets are
 // applied per request by the test helper plugin tests/e2e/preset-switcher.php.
-const PRESETS = [ '', 'light', 'midnight', 'sand', 'mono', 'ocean', 'forest' ];
+const PRESETS = [ '', 'light', 'midnight', 'sand', 'mono', 'slate', 'sage', 'lagoon', 'plum', 'graphite' ];
 
 /** Fail the test on any uncaught error or console error. */
 function watchErrors( page ) {

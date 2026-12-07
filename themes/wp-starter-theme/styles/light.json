@@ -14,22 +14,22 @@
 				{
 					"slug": "base-alt",
 					"name": "Base alt",
-					"color": "#f8f9fa"
+					"color": "#f5f6f8"
 				},
 				{
 					"slug": "neutral",
 					"name": "Neutral",
-					"color": "#eaecef"
+					"color": "#e2e5ea"
 				},
 				{
 					"slug": "contrast-alt",
 					"name": "Contrast alt",
-					"color": "#474342"
+					"color": "#4b5260"
 				},
 				{
 					"slug": "contrast",
 					"name": "Contrast",
-					"color": "#2d2a29"
+					"color": "#1c2027"
 				},
 				{
 					"slug": "black",
@@ -44,27 +44,27 @@
 				{
 					"slug": "primary",
 					"name": "Primary",
-					"color": "#c30b24"
+					"color": "#2155c4"
 				},
 				{
 					"slug": "primary-dark",
 					"name": "Primary (hover)",
-					"color": "#9a0820"
+					"color": "#1a4499"
 				},
 				{
 					"slug": "secondary",
 					"name": "Secondary",
-					"color": "#00669e"
+					"color": "#1f6f8b"
 				},
 				{
 					"slug": "secondary-medium",
 					"name": "Secondary medium",
-					"color": "#00456b"
+					"color": "#185a71"
 				},
 				{
 					"slug": "secondary-dark",
 					"name": "Secondary dark",
-					"color": "#212b36"
+					"color": "#1c2330"
 				}
 			]
 		}
