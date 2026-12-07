@@ -6,7 +6,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [5.10.0] - 2026-12-07
 ### Added
-- Five more colour presets under **Styles**: **Slate** (cool grey with indigo), **Sage** (soft green), **Lagoon** (teal), **Plum** (purple) and **Graphite** (dark grey with amber buttons).
+- Seven more colour presets under **Styles**: **Slate** (cool grey with indigo), **Sage** (soft green), **Lagoon** (teal) and **Plum** (purple), plus three dark ones: **Graphite** (charcoal with amber buttons), **Pine** (deep green with mint buttons) and **Dusk** (deep violet with lavender buttons).
 
 ### Changed
 - **Light**, the automatic light variant of the default scheme, no longer uses the old theme's brand colours (red buttons, blue links, warm greys). It now has neutral cool greys, blue buttons and teal-blue links.
