@@ -1,6 +1,7 @@
 {
 	"name": "wp-starter",
 	"private": true,
+	"license": "GPL-2.0-or-later",
 	"description": "Browser tests for the WordPress starter theme and plugin.",
 	"scripts": {
 		"test:e2e": "playwright test --config tests/e2e/playwright.config.js"

@@ -2,6 +2,7 @@
     "name": "johnheimkes/wp-starter",
     "description": "WordPress starter: a full-site-editing block theme and its companion plugin.",
     "type": "project",
+    "license": "GPL-2.0-or-later",
     "prefer-stable": true,
     "minimum-stability": "stable",
     "config": {
