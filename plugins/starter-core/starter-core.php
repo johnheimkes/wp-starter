@@ -8,7 +8,7 @@
  * Requires at least: 7.0
  * Requires PHP:      8.4
  * Author:            John Heimkes
- * Author URI:        https://johnheimkes.com
+ * Author URI:        https://github.com/johnheimkes
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       starter-core
