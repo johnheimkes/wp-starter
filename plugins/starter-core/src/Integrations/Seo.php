@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace StarterCore\Integrations;
 
+// portfolio:start
 use StarterCore\Content\Projects;
+// portfolio:end
 use StarterCore\Core\WordPressHooks;
 
 /**
@@ -24,7 +26,8 @@ use StarterCore\Core\WordPressHooks;
  *
  * - A minimal fallback for sites without an SEO plugin: a meta description,
  *   a canonical URL for the blog front page, WebSite + Organization
- *   JSON-LD on the front page, and CreativeWork JSON-LD on single Projects.
+ *   JSON-LD on the front page, and CreativeWork JSON-LD on single Projects
+ *   (portfolio sites).
  *   It switches off automatically when any supported SEO plugin is active,
  *   so there is never duplicate output.
  *
@@ -205,10 +208,14 @@ class Seo implements WordPressHooks
 
         if (is_front_page()) {
             $graph = $this->schemaGraph();
-        } elseif (is_singular(Projects::POST_TYPE)) {
+        }
+
+        // portfolio:start
+        if (is_singular(Projects::POST_TYPE)) {
             $post  = get_queried_object();
             $graph = $post instanceof \WP_Post ? $this->projectSchema($post) : [];
         }
+        // portfolio:end
 
         if (! $graph) {
             return;
@@ -217,6 +224,7 @@ class Seo implements WordPressHooks
         wp_print_inline_script_tag(self::encodeJsonLd($graph), ['type' => 'application/ld+json']);
     }
 
+    // portfolio:start
     /**
      * CreativeWork JSON-LD for a single project (portfolio item), after the
      * `starter/project_schema` filter. Password-protected projects get none.
@@ -270,6 +278,7 @@ class Seo implements WordPressHooks
 
         return (array) apply_filters('starter/project_schema', $work, $post);
     }
+    // portfolio:end
 
     /**
      * The WebSite + Organization graph, after the `starter/schema_graph` filter.

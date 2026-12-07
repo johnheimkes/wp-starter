@@ -5,7 +5,15 @@
  * renames them for the client.
  *
  *   composer new-site -- "Acme Dental"
- *   composer new-site -- "Acme Dental" --slug=acme --out=/path/to/site/wp-content
+ *   composer new-site -- "Acme Dental" --type=business --slug=acme --out=/path/to/site/wp-content
+ *   composer new-site -- "Jane Doe" --type=portfolio
+ *
+ * The site type decides whether the portfolio features come along: the
+ * Projects post type, its templates and the portfolio patterns. Without
+ * --type, the script asks (or uses "business" when it can't ask).
+ * - business: the portfolio files and the code between "portfolio:start" and
+ *   "portfolio:end" comments are removed.
+ * - portfolio: everything is kept and Projects are on from the start.
  *
  * Creates <out>/themes/<slug> and <out>/plugins/<slug>-core (default out:
  * build/<slug>), with:
@@ -33,9 +41,12 @@ $args = array_slice($argv, 1);
 $name = '';
 $slug = '';
 $out  = '';
+$type = '';
 
 foreach ($args as $arg) {
-    if (str_starts_with($arg, '--slug=')) {
+    if (str_starts_with($arg, '--type=')) {
+        $type = substr($arg, 7);
+    } elseif (str_starts_with($arg, '--slug=')) {
         $slug = substr($arg, 7);
     } elseif (str_starts_with($arg, '--out=')) {
         $out = substr($arg, 6);
@@ -50,7 +61,27 @@ $fail = static function (string $message): never {
 };
 
 if ('' === $name) {
-    $fail('Usage: composer new-site -- "Client Name" [--slug=client-name] [--out=path]');
+    $fail('Usage: composer new-site -- "Client Name" [--type=business|portfolio] [--slug=client-name] [--out=path]');
+}
+
+$types = ['business', 'portfolio'];
+
+if ('' === $type) {
+    if (stream_isatty(STDIN)) {
+        echo "Site type:\n  1) business\n  2) portfolio (adds Projects, project templates and portfolio patterns)\nChoose [1]: ";
+        $answer = strtolower(trim((string) fgets(STDIN)));
+        $type   = match ($answer) {
+            '', '1', 'b', 'business' => 'business',
+            '2', 'p', 'portfolio'    => 'portfolio',
+            default                  => $answer,
+        };
+    } else {
+        $type = 'business';
+    }
+}
+
+if (! in_array($type, $types, true)) {
+    $fail("\"{$type}\" isn't a site type: use --type=business or --type=portfolio.");
 }
 
 // The name is written into file headers, readmes and changelogs. Keep to
@@ -76,6 +107,32 @@ foreach ([$theme, $plugin] as $target) {
     }
 }
 
+// Portfolio features. Business sites drop these files and the code marked
+// "portfolio:start" … "portfolio:end"; portfolio sites keep them and only lose
+// the markers. Keep this list in step with the portfolio parts of the starter.
+$portfolioFiles = [
+    'plugin/src/Content/Projects.php',
+    'theme/App/Integrations/Projects.php',
+    'theme/templates/archive-project.html',
+    'theme/templates/single-project.html',
+    'theme/templates/taxonomy-project_type.html',
+    'theme/patterns/page-case-study.php',
+    'theme/patterns/page-portfolio.php',
+    'theme/patterns/page-resume.php',
+    'theme/patterns/portfolio-intro.php',
+    'theme/patterns/project-details.php',
+    'theme/patterns/project-story.php',
+    'theme/patterns/projects-archive.php',
+    'theme/patterns/projects-grid.php',
+    'theme/patterns/resume.php',
+];
+
+foreach ($portfolioFiles as $file) {
+    if (! is_file(strtr($file, ['theme/' => $root . '/themes/wp-starter-theme/', 'plugin/' => $root . '/plugins/starter-core/']))) {
+        $fail("Missing portfolio file {$file}: update the list in scripts/new-site.php.");
+    }
+}
+
 /**
  * Copy a folder, skipping files that only matter inside the starter repo.
  */
@@ -97,6 +154,34 @@ $copy = static function (string $from, string $to) use (&$copy): void {
 $copy($root . '/themes/wp-starter-theme', $theme);
 $copy($root . '/plugins/starter-core', $plugin);
 rename($plugin . '/starter-core.php', $plugin . '/' . $slug . '-core.php');
+
+if ('business' === $type) {
+    foreach ($portfolioFiles as $file) {
+        unlink(strtr($file, ['theme/' => $theme . '/', 'plugin/' => $plugin . '/']));
+    }
+}
+
+$marked = '/^[ \t]*\/\/ portfolio:start\R(.*?)^[ \t]*\/\/ portfolio:end\R/ms';
+$files  = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($out, FilesystemIterator::SKIP_DOTS));
+
+foreach ($files as $file) {
+    if ('php' !== $file->getExtension()) {
+        continue;
+    }
+
+    $path     = $file->getPathname();
+    $contents = (string) file_get_contents($path);
+    $updated  = (string) preg_replace($marked, 'business' === $type ? '' : '$1', $contents);
+
+    if ($updated !== $contents) {
+        file_put_contents($path, $updated);
+    }
+}
+
+if ('portfolio' === $type) {
+    $projects = $plugin . '/src/Content/Projects.php';
+    file_put_contents($projects, str_replace('DEFAULT_ENABLED = false;', 'DEFAULT_ENABLED = true;', (string) file_get_contents($projects)));
+}
 
 $starterTheme = preg_match('/^Version:\s*(\S+)/m', (string) file_get_contents($root . '/themes/wp-starter-theme/style.css'), $m) ? $m[1] : '';
 $starterCore  = preg_match('/Version:\s*(\S+)/', (string) file_get_contents($root . '/plugins/starter-core/starter-core.php'), $m) ? $m[1] : '';
@@ -159,7 +244,7 @@ $log  = "# Change Log\n\nThe format is based on [Keep a Changelog](http://keepac
 file_put_contents($theme . '/CHANGELOG.md', sprintf($log, 'WP Starter Theme', $starterTheme));
 file_put_contents($plugin . '/CHANGELOG.md', sprintf($log, 'Starter Core', $starterCore));
 
-echo "Created \"{$name}\" ({$count} files renamed):\n";
+echo "Created \"{$name}\", a {$type} site ({$count} files renamed):\n";
 echo "  theme:  {$theme}\n";
 echo "  plugin: {$plugin}\n";
 echo "Copy them into the site's wp-content/themes and wp-content/plugins, then activate the plugin and the theme.\n";

@@ -17,7 +17,9 @@ use Starter\App\Blocks\BlockStyles;
 use Starter\App\Blocks\Carousel;
 use Starter\App\Core\Init;
 use Starter\App\Integrations\FluentForms;
+// portfolio:start
 use Starter\App\Integrations\Projects;
+// portfolio:end
 use Starter\App\Media;
 use Starter\App\Theme\Assets;
 use Starter\App\Theme\Branding;
@@ -64,6 +66,8 @@ spl_autoload_register(function (string $class): void {
     ->add(new FluentForms())
     ->add(new I18n())
     ->add(new Media())
+    // portfolio:start
     ->add(new Projects())
+    // portfolio:end
     ->add(new Setup())
     ->initialize();
