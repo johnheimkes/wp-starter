@@ -22,7 +22,9 @@ declare(strict_types=1);
 use StarterCore\Admin\SiteScripts;
 use StarterCore\Admin\UserCapabilities;
 use StarterCore\Content\ContactDetails;
+// portfolio:start
 use StarterCore\Content\Projects;
+// portfolio:end
 use StarterCore\Content\Shortcodes;
 use StarterCore\Content\Uploads;
 use StarterCore\Core\Plugin;
@@ -56,7 +58,9 @@ spl_autoload_register(function (string $class): void {
 
 (new Plugin())
     ->add(new ContactDetails())
+    // portfolio:start
     ->add(new Projects())
+    // portfolio:end
     ->add(new Seo())
     ->add(new Shortcodes())
     ->add(new SiteScripts())

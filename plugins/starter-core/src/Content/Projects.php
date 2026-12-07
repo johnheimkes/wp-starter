@@ -27,6 +27,12 @@ class Projects implements WordPressHooks
     public const OPTION    = 'starter_projects';
 
     /**
+     * Whether Projects are on before the setting is first saved. The new-site
+     * script sets this to true for portfolio sites.
+     */
+    public const DEFAULT_ENABLED = false;
+
+    /**
      * Add class hooks.
      */
     public function addHooks(): void
@@ -42,7 +48,7 @@ class Projects implements WordPressHooks
      */
     public static function enabled(): bool
     {
-        return (bool) apply_filters('starter/projects_enabled', (bool) get_option(self::OPTION, false));
+        return (bool) apply_filters('starter/projects_enabled', (bool) get_option(self::OPTION, self::DEFAULT_ENABLED));
     }
 
     /**
@@ -87,7 +93,7 @@ class Projects implements WordPressHooks
         register_setting('reading', self::OPTION, [
             'type'              => 'boolean',
             'sanitize_callback' => 'rest_sanitize_boolean',
-            'default'           => false,
+            'default'           => self::DEFAULT_ENABLED,
         ]);
 
         add_settings_field(

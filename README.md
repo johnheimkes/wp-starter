@@ -13,8 +13,22 @@ The layout mirrors `wp-content`.
 
 ```
 composer new-site -- "Acme Dental"
-composer new-site -- "Acme Dental" --slug=acme --out="/path/to/site/wp-content"
+composer new-site -- "Acme Dental" --type=business --slug=acme --out="/path/to/site/wp-content"
+composer new-site -- "Jane Doe" --type=portfolio
 ```
+
+Choose the site type with `--type`, or answer the prompt (without `--type` and
+no prompt, as in CI, it's `business`):
+
+| Type | What you get |
+| --- | --- |
+| `business` | The shared theme and plugin, without the portfolio features. |
+| `portfolio` | Everything, plus the Projects post type (turned on), the project templates and the portfolio patterns (portfolio intro, project grid, details and story, case study, résumé). |
+
+The portfolio files are listed in `scripts/new-site.php`. Portfolio-only code
+in shared files sits between `// portfolio:start` and `// portfolio:end`
+comments, which business sites drop. Keep both up to date when adding portfolio
+features.
 
 This copies the theme and plugin to `<out>/themes/<slug>` and
 `<out>/plugins/<slug>-core` (default `build/<slug>`) and renames them for the
