@@ -183,7 +183,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pull-requests: write  # the action posts its results as a PR comment
+      pull-requests: write  # comments on the PR when there are warnings or errors
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -197,10 +197,53 @@ jobs:
         run: |
           echo '{ "phpVersion": "8.4" }' > .wp-env.override.json
 
+      # An empty repo-token stops the action's own PR comment, which it posts
+      # even when everything passes. The next step comments only on problems.
       - uses: WordPress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1.1.9
         with:
           build-dir: plugins/starter-core
           slug: starter-core
+          repo-token: ''
+
+      # Comment on the PR only when Plugin Check finds warnings or errors, and
+      # remove an earlier comment once they are fixed. The results file holds
+      # "FILE: <path>" lines, each followed by a JSON list of results.
+      - name: Comment on warnings and errors
+        if: always() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          results="$RUNNER_TEMP/plugin-check-results.txt"
+          marker='<!-- plugin-check-comment -->'
+          list=""
+          if [ -f "$results" ]; then
+            file=""
+            while IFS= read -r line; do
+              case "$line" in
+                "FILE: "*) file="${line#FILE: }" ;;
+                "["*) list+=$(jq -r --arg file "$file" '.[] | select(.type == "ERROR" or .type == "WARNING") | "- **\(.type)** `\($file):\(.line)` \(.code): \(.message)"' <<< "$line" 2>/dev/null || true)$'\n' ;;
+              esac
+            done < "$results"
+          fi
+          list=$(printf '%s' "$list" | sed '/^$/d')
+
+          # Earlier comments from this step or from the action itself.
+          old=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments?per_page=100" \
+            --jq '.[] | select(.body | contains("plugin-check-comment")) | .id')
+          for id in $old; do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/comments/$id" > /dev/null || true
+          done
+
+          if [ -z "$list" ]; then
+            echo "No warnings or errors, so no comment."
+            exit 0
+          fi
+
+          count=$(printf '%s\n' "$list" | wc -l)
+          body=$(printf '%s\n\n## Plugin Check: %s warning(s) or error(s)\n\n%s\n\n[Full report](%s)\n' "$marker" "$count" "$list" "$RUN_URL")
+          gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -f body="$body" > /dev/null
 
   php-tests:
     name: PHP tests
