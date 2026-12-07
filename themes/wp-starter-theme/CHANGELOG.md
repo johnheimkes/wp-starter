@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [5.10.0] - 2026-12-07
+### Added
+- Seven more colour presets under **Styles**: **Slate** (cool grey with indigo), **Sage** (soft green), **Lagoon** (teal) and **Plum** (purple), plus three dark ones: **Graphite** (charcoal with amber buttons), **Pine** (deep green with mint buttons) and **Dusk** (deep violet with lavender buttons).
+
+### Changed
+- **Light**, the automatic light variant of the default scheme, no longer uses the old theme's brand colours (red buttons, blue links, warm greys). It now has neutral cool greys, blue buttons and teal-blue links.
+
+### Removed
+- The **Ocean** and **Forest** presets, which were built on the old theme's brand colours. A site that picked one keeps its colours (they are saved with the site's styles) but they no longer appear under **Styles**.
+
 ## [5.9.0] - 2026-12-05
 ### Added
 - **Pause button for autoplaying carousels.** A carousel or slider with `has-autoplay` (like the Testimonials slider) shows a pause / play button before its dots, as WCAG 2.2.2 (Pause, Stop, Hide) asks for moving content. Pausing on hover and focus still works. With reduced motion there is no autoplay and no button.

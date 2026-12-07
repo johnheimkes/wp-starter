@@ -1,35 +1,35 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/theme.json",
 	"version": 3,
-	"title": "Ocean",
-	"slug": "ocean",
+	"title": "Pine",
+	"slug": "pine",
 	"settings": {
 		"color": {
 			"palette": [
 				{
 					"slug": "base",
 					"name": "Base",
-					"color": "#ffffff"
+					"color": "#0f1a16"
 				},
 				{
 					"slug": "base-alt",
 					"name": "Base alt",
-					"color": "#f8f9fa"
+					"color": "#16241f"
 				},
 				{
 					"slug": "neutral",
 					"name": "Neutral",
-					"color": "#eaecef"
+					"color": "#263a32"
 				},
 				{
 					"slug": "contrast-alt",
 					"name": "Contrast alt",
-					"color": "#474342"
+					"color": "#a7bdb3"
 				},
 				{
 					"slug": "contrast",
 					"name": "Contrast",
-					"color": "#2d2a29"
+					"color": "#e9f2ee"
 				},
 				{
 					"slug": "black",
@@ -44,27 +44,27 @@
 				{
 					"slug": "primary",
 					"name": "Primary",
-					"color": "#00669e"
+					"color": "#5fd3a0"
 				},
 				{
 					"slug": "primary-dark",
 					"name": "Primary (hover)",
-					"color": "#00456b"
+					"color": "#8be2bb"
 				},
 				{
 					"slug": "secondary",
 					"name": "Secondary",
-					"color": "#0b7285"
+					"color": "#9ccfff"
 				},
 				{
 					"slug": "secondary-medium",
 					"name": "Secondary medium",
-					"color": "#095c6b"
+					"color": "#c4e2ff"
 				},
 				{
 					"slug": "secondary-dark",
 					"name": "Secondary dark",
-					"color": "#0b1f33"
+					"color": "#070d0b"
 				}
 			]
 		}
