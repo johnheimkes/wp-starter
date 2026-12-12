@@ -2,7 +2,7 @@
 Contributors: johnheimkes
 Tags: starter, block theme, companion
 Requires at least: 7.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.4
 Stable tag: 1.8.0
 License: GPLv2 or later
