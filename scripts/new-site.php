@@ -222,7 +222,6 @@ foreach ($files as $file) {
     }
 }
 
-// Versions start at 1.0.0.
 $edit = static function (string $path, array $map): void {
     file_put_contents($path, (string) preg_replace(array_keys($map), array_values($map), (string) file_get_contents($path)));
 };

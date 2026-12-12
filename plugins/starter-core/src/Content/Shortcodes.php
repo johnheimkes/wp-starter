@@ -59,7 +59,6 @@ class Shortcodes implements WordPressHooks
 
         $wrapper = ['wp-block-button'];
 
-        // Map classic style names onto the theme's block styles.
         if (in_array($atts['style'], ['white', 'btn--white'], true)) {
             $wrapper[] = 'is-style-white';
         }

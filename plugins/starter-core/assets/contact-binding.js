@@ -28,7 +28,6 @@
 					} )
 					.filter( Boolean );
 
-				// Nothing saved yet: keep the block's own placeholder text.
 				values[ attribute ] = lines.length ? lines.join( '<br>' ) : attributes[ attribute ];
 			} );
 

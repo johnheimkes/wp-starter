@@ -141,24 +141,19 @@ jobs:
             exit 1
           fi
 
-      # The new-site script (scripts/new-site.php) must produce a theme and
-      # plugin that pass the same checks and run.
       - name: Try the new-site script
         run: |
           php repo/scripts/new-site.php "Acme Dental" --out="$RUNNER_TEMP/acme"
           find "$RUNNER_TEMP/acme" -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
-          # A business site has no portfolio code left behind.
           if grep -rnE 'portfolio:(start|end)|Content\\Projects|Integrations\\Projects|acme-dental/(projects-|project-|portfolio-intro|resume|page-resume|page-case-study|page-portfolio)' \
             "$RUNNER_TEMP/acme" --include='*.php' --include='*.html'; then
             echo "::error::Portfolio code left in a business site"; exit 1
           fi
-          # A portfolio site keeps it, without the markers.
           php repo/scripts/new-site.php "Jane Doe" --type=portfolio --out="$RUNNER_TEMP/jane"
           find "$RUNNER_TEMP/jane" -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
           test -f "$RUNNER_TEMP/jane/themes/jane-doe/templates/single-project.html"
           grep -q 'DEFAULT_ENABLED = true;' "$RUNNER_TEMP/jane/plugins/jane-doe-core/src/Content/Projects.php"
           if grep -rn 'portfolio:start' "$RUNNER_TEMP/jane"; then echo "::error::Markers left in a portfolio site"; exit 1; fi
-          # A name with an apostrophe and an ampersand must still give valid PHP.
           php repo/scripts/new-site.php "O'Brien & Sons" --out="$RUNNER_TEMP/obrien"
           find "$RUNNER_TEMP/obrien" -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
           ln -s "$RUNNER_TEMP/acme/themes/acme-dental" "$WP_PATH/wp-content/themes/acme-dental"
@@ -170,7 +165,6 @@ jobs:
           new=$(grep '^REQUIRED' acme-check.txt | grep -v -F -f repo/.github/theme-check-allowed.txt || true)
           if [ -n "$new" ]; then echo "::error::$new"; exit 1; fi
           wp eval 'echo strlen( do_blocks( (string) file_get_contents( get_theme_file_path( "templates/front-page.html" ) ) ) ), " bytes rendered\n";' --path="$WP_PATH"
-          # The portfolio site activates too, with Projects on.
           ln -s "$RUNNER_TEMP/jane/themes/jane-doe" "$WP_PATH/wp-content/themes/jane-doe"
           ln -s "$RUNNER_TEMP/jane/plugins/jane-doe-core" "$WP_PATH/wp-content/plugins/jane-doe-core"
           wp plugin deactivate acme-dental-core --path="$WP_PATH"

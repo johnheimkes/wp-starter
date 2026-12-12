@@ -67,7 +67,6 @@ class Carousel implements WordPressHooks
             return $content;
         }
 
-        // Split the group into its opening tag, its children and its closing tag.
         if (! preg_match('/^(\s*<([a-z][a-z0-9]*)\b[^>]*>)(.*)(<\/\2>\s*)$/is', $content, $parts)) {
             return $content;
         }

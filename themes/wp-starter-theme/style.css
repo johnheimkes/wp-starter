@@ -78,7 +78,6 @@ video {
 	height: auto;
 }
 
-/* Let full-width sections sit flush against the header and footer */
 .wp-site-blocks > main,
 .wp-site-blocks > footer {
 	margin-block-start: 0;
@@ -109,19 +108,16 @@ img[src$="/assets/images/placeholder-team.svg"] {
 	color: inherit;
 }
 
-/* Buttons: smooth hover like the classic .btn */
 .wp-element-button,
 .wp-block-button__link {
 	transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
 }
 
-/* Small uppercase eyebrow text (classic .hdg--5 + uppercase) */
 .is-style-eyebrow {
 	letter-spacing: var(--wp--custom--letter-spacing--wide);
 	text-transform: uppercase;
 }
 
-/* Header: keep the logo a sensible size */
 .site-header .wp-block-site-logo img {
 	max-height: 70px;
 	width: auto;
@@ -151,20 +147,17 @@ img[src$="/assets/images/placeholder-team.svg"] {
 	letter-spacing: -0.01em;
 }
 
-/* Navigation hover feedback */
 .wp-block-navigation-item__content:hover,
 .wp-block-navigation-item__content:focus {
 	opacity: 0.75;
 }
 
-/* Footer menu: pipe-separated like the classic footer */
 .site-footer .wp-block-navigation .wp-block-navigation-item:not(:last-child)::after {
 	content: "|";
 	margin-left: 0.75em;
 	opacity: 0.6;
 }
 
-/* Footer: left-align the social icons and menu once the columns stack */
 @media (max-width: 781px) {
 	.site-footer .is-content-justification-right {
 		align-items: flex-start !important;
@@ -177,7 +170,6 @@ img[src$="/assets/images/placeholder-team.svg"] {
 	opacity: 0.75;
 }
 
-/* Hero: uppercase page title above the headline */
 .starter-hero .wp-block-post-title {
 	letter-spacing: var(--wp--custom--letter-spacing--wide);
 	text-transform: uppercase;

@@ -127,7 +127,6 @@ class SiteScripts implements WordPressHooks
             if (current_user_can('unfiltered_html')) {
                 $clean[$key] = $value;
             } else {
-                // Users without unfiltered_html cannot change script content.
                 $clean[$key] = $current[$key] ?? '';
             }
         }

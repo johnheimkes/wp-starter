@@ -52,12 +52,12 @@ class Seo implements WordPressHooks
      */
     public static function hasSeoPlugin(): bool
     {
-        $active = defined('WPSEO_VERSION')                 // Yoast SEO.
-            || defined('RANK_MATH_VERSION')                // Rank Math.
-            || defined('SEOPRESS_VERSION')                 // SEOPress.
-            || defined('AIOSEO_VERSION')                   // All in One SEO.
-            || defined('THE_SEO_FRAMEWORK_VERSION')        // The SEO Framework.
-            || defined('SLIM_SEO_VER');                    // Slim SEO.
+        $active = defined('WPSEO_VERSION')
+            || defined('RANK_MATH_VERSION')
+            || defined('SEOPRESS_VERSION')
+            || defined('AIOSEO_VERSION')
+            || defined('THE_SEO_FRAMEWORK_VERSION')
+            || defined('SLIM_SEO_VER');
 
         return (bool) apply_filters('starter/has_seo_plugin', $active);
     }
