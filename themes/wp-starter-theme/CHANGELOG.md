@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [5.10.2] - 2026-12-11
+### Fixed
+- The **Stats**, **Team** and **Project details** patterns no longer sit off to the left on wide screens. Their grids fit five or six columns at full width but hold four items, so an empty column was left on the right. They now show at most four columns and still wrap to fewer on smaller screens.
+
 ## [5.10.1] - 2026-12-11
 ### Fixed
 - The **Contact** pattern (Fluent Forms) shows the phone number and email saved under **Settings → General → Contact details**, like the footer and the Location and hours pattern. It always showed the sample (555) 555-5555 and hello@example.com before.

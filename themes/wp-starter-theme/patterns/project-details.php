@@ -29,7 +29,7 @@
 <hr class="wp-block-separator alignwide has-alpha-channel-opacity"/>
 <!-- /wp:separator -->
 
-<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"grid","minimumColumnWidth":"10rem"}} -->
+<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"grid","columnCount":4,"minimumColumnWidth":"10rem"}} -->
 <div class="wp-block-group alignwide"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"textColor":"contrast-alt","fontSize":"small"} -->
 <p class="has-contrast-alt-color has-text-color has-small-font-size"><?php esc_html_e('Client', 'wp-starter-theme'); ?></p>
