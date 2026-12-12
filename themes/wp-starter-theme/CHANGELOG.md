@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [5.10.1] - 2026-12-11
+### Fixed
+- The **Contact** pattern (Fluent Forms) shows the phone number and email saved under **Settings → General → Contact details**, like the footer and the Location and hours pattern. It always showed the sample (555) 555-5555 and hello@example.com before.
+
 ## [5.10.0] - 2026-12-07
 ### Added
 - Seven more colour presets under **Styles**: **Slate** (cool grey with indigo), **Sage** (soft green), **Lagoon** (teal) and **Plum** (purple), plus three dark ones: **Graphite** (charcoal with amber buttons), **Pine** (deep green with mint buttons) and **Dusk** (deep violet with lavender buttons).

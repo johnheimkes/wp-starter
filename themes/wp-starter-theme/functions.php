@@ -31,7 +31,7 @@ use Starter\App\Theme\Setup;
  * Define Theme Version
  * Define Theme directories
  */
-const THEME_VERSION = '5.10.0';
+const THEME_VERSION = '5.10.1';
 define('STARTER_THEME_DIR', trailingslashit(get_template_directory()));
 define('STARTER_THEME_PATH_URL', trailingslashit(get_template_directory_uri()));
 

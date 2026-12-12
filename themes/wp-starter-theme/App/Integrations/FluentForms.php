@@ -150,13 +150,25 @@ class FluentForms implements WordPressHooks
 <p><?php esc_html_e('Questions, project ideas or just want to say hello? Send us a message and we will get back to you shortly.', 'wp-starter-theme'); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph -->
-<p><strong><?php esc_html_e('Phone', 'wp-starter-theme'); ?></strong><br><a href="tel:5555555555">(555) 555-5555</a></p>
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:paragraph -->
+<p><strong><?php esc_html_e('Phone', 'wp-starter-theme'); ?></strong></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph -->
-<p><strong><?php esc_html_e('Email', 'wp-starter-theme'); ?></strong><br><a href="mailto:hello@example.com">hello@example.com</a></p>
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"wp-starter/contact","args":{"fields":"phone"}}},"name":"Phone"}} -->
+<p><a href="tel:5555555555">(555) 555-5555</a></p>
 <!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:paragraph -->
+<p><strong><?php esc_html_e('Email', 'wp-starter-theme'); ?></strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"wp-starter/contact","args":{"fields":"email"}}},"name":"Email"}} -->
+<p><a href="mailto:hello@example.com">hello@example.com</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
 <!-- /wp:column -->
 
 <!-- wp:column {"width":"60%"} -->

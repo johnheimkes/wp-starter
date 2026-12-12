@@ -158,7 +158,7 @@ Recommended Yoast setup after activating:
 
 ## Contact details
 
-The footer's phone number and email come from **Settings → General → Contact details**, added by the companion plugin. The footer paragraph is connected to them with the `wp-starter/contact` block binding, so you edit them once and they update everywhere. Until they're filled in, or without the plugin, the placeholder text shows.
+The footer's phone number and email come from **Settings → General → Contact details**, added by the companion plugin, and so do the details in the **Contact** and **Location and hours** patterns. The footer paragraph is connected to them with the `wp-starter/contact` block binding, so you edit them once and they update everywhere. Until they're filled in, or without the plugin, the placeholder text shows.
 
 To show them elsewhere, connect a paragraph to **Contact details**:
 
