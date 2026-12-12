@@ -1,0 +1,117 @@
+# Deploys a release to the public demo at https://dev.heimk.es/wordpress.
+#
+#   theme-v* tag -> copies themes/wp-starter-theme
+#   core-v*  tag -> copies plugins/starter-core
+#
+# It can also be run by hand (Actions -> Deploy demo -> Run workflow) for the
+# theme, the plugin or both, from any branch or tag.
+#
+# Only code is copied. The demo's pages, posts, images, menus, settings and its
+# customised templates live in the database and are not touched.
+#
+# Secrets:
+#   DEMO_DEPLOY_KEY   private SSH key. On the server it is locked with rrsync to
+#                     the demo's wp-content folder: no shell, no other paths.
+#   DEMO_KNOWN_HOSTS  the server's host key line, so the connection is verified.
+name: Deploy demo
+
+on:
+  push:
+    tags:
+      - 'theme-v*'
+      - 'core-v*'
+  workflow_dispatch:
+    inputs:
+      target:
+        description: What to deploy
+        type: choice
+        options: [both, theme, plugin]
+        default: both
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-demo
+  cancel-in-progress: false
+
+env:
+  DEMO_HOST: 161.35.184.145
+  DEMO_USER: deploy
+  DEMO_URL: https://dev.heimk.es/wordpress/
+
+jobs:
+  deploy:
+    name: Deploy to dev.heimk.es
+    runs-on: ubuntu-latest
+    environment:
+      name: demo
+      url: https://dev.heimk.es/wordpress/
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Work out what to deploy
+        id: what
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          case "${GITHUB_REF_NAME}" in
+            theme-v*) theme=true;  plugin=false ;;
+            core-v*)  theme=false; plugin=true ;;
+            *)
+              theme=false; plugin=false
+              [ "$TARGET" != plugin ] && theme=true
+              [ "$TARGET" != theme ] && plugin=true ;;
+          esac
+          if [ "$theme" = true ] && [[ "${GITHUB_REF_NAME}" == theme-v* ]]; then
+            file_version=$(grep -m1 '^Version:' themes/wp-starter-theme/style.css | sed -E 's/.*Version:[[:space:]]*//' | tr -d '[:space:]')
+            [ "${GITHUB_REF_NAME#theme-v}" = "$file_version" ] || { echo "::error::Tag says ${GITHUB_REF_NAME#theme-v}, style.css says $file_version."; exit 1; }
+          fi
+          if [ "$plugin" = true ] && [[ "${GITHUB_REF_NAME}" == core-v* ]]; then
+            file_version=$(grep -m1 'Version:' plugins/starter-core/starter-core.php | sed -E 's/.*Version:[[:space:]]*//' | tr -d '[:space:]')
+            [ "${GITHUB_REF_NAME#core-v}" = "$file_version" ] || { echo "::error::Tag says ${GITHUB_REF_NAME#core-v}, starter-core.php says $file_version."; exit 1; }
+          fi
+          { echo "theme=$theme"; echo "plugin=$plugin"; } >> "$GITHUB_OUTPUT"
+          echo "Deploying ${GITHUB_REF_NAME}: theme=$theme plugin=$plugin"
+
+      - name: Set up SSH
+        env:
+          DEPLOY_KEY: ${{ secrets.DEMO_DEPLOY_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEMO_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/demo_deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/demo_deploy ~/.ssh/known_hosts
+
+      # Paths are relative to the demo's wp-content folder (the rrsync root).
+      - name: Deploy the theme
+        if: steps.what.outputs.theme == 'true'
+        run: >-
+          rsync -rlt --delete --chmod=D755,F644 --itemize-changes
+          -e "ssh -i ~/.ssh/demo_deploy -o IdentitiesOnly=yes -o BatchMode=yes"
+          themes/wp-starter-theme/ "$DEMO_USER@$DEMO_HOST:themes/wp-starter-theme/"
+
+      - name: Deploy the plugin
+        if: steps.what.outputs.plugin == 'true'
+        run: >-
+          rsync -rlt --delete --chmod=D755,F644 --itemize-changes
+          -e "ssh -i ~/.ssh/demo_deploy -o IdentitiesOnly=yes -o BatchMode=yes"
+          plugins/starter-core/ "$DEMO_USER@$DEMO_HOST:plugins/starter-core/"
+
+      - name: Check the demo still loads
+        run: |
+          for i in 1 2 3; do
+            if curl -fsS --max-time 20 "$DEMO_URL" | grep -q 'wp-starter-theme'; then
+              echo "Demo is up."; exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::$DEMO_URL did not load after the deploy."
+          exit 1
+
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/demo_deploy

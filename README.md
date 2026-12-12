@@ -123,6 +123,11 @@ the plugin header. It builds an installable zip with a fresh translation templat
 its notes. Install the zip in any site under **Appearance → Themes → Add New** or
 **Plugins → Add New → Upload**.
 
+The same tags deploy to the public demo at <https://dev.heimk.es/wordpress/> (the
+**Deploy demo** workflow): a `theme-v*` tag updates the demo's theme, a `core-v*` tag
+its plugin. Only code is copied; the demo's content and settings stay as they are.
+To deploy without a release, run **Actions → Deploy demo → Run workflow**.
+
 ## License
 
 GNU General Public License v2 or later.
