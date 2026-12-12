@@ -115,7 +115,6 @@ store( 'wp-starter/carousel', {
 			context.hydrated = true;
 
 			if ( ! context.autoplay || reducedMotion() ) {
-				// No autoplay, so no pause button either.
 				context.autoplay = false;
 				return undefined;
 			}

@@ -52,7 +52,6 @@ class Branding implements WordPressHooks
             return $block_content;
         }
 
-        // Drop the XML prolog / doctype so the SVG can be inlined.
         $svg = preg_replace('/^.*?(<svg\b)/s', '$1', $svg);
         $svg = preg_replace('/<svg\b/', '<svg role="img" aria-hidden="true" focusable="false"', $svg, 1);
 

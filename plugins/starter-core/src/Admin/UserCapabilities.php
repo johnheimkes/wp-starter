@@ -120,7 +120,6 @@ class UserCapabilities implements WordPressHooks
      */
     public function removeSubMenuPages(): void
     {
-        // Not worried about users who do not have this cap.
         if (! current_user_can(self::CAP)) {
             return;
         }
@@ -137,13 +136,11 @@ class UserCapabilities implements WordPressHooks
 
         // Avoid hardcoding index number, it can change.
         foreach ($submenu['themes.php'] as $index => $menu_item) {
-            // Remove Customize submenu.
             if (count(array_intersect(['Customize', 'customize'], $menu_item))) {
                 unset($submenu['themes.php'][$index]);
             }
         }
 
-        // Remove Themes submenu.
         remove_submenu_page(
             'themes.php',
             'themes.php'
@@ -159,7 +156,6 @@ class UserCapabilities implements WordPressHooks
      */
     public function removeCustomizeFromAdminBar(): void
     {
-        // Not worried about users who do not have this cap.
         if (! current_user_can(self::CAP)) {
             return;
         }

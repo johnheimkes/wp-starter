@@ -7,7 +7,6 @@ module.exports = defineConfig( {
 	timeout: 30000,
 	retries: process.env.CI ? 1 : 0,
 	reporter: process.env.CI ? [ [ 'github' ], [ 'list' ] ] : 'list',
-	// Approved screenshots for visual.spec.js, shared by every platform.
 	snapshotPathTemplate: '{testDir}/__screenshots__/{arg}{ext}',
 	updateSnapshots: process.env.UPDATE_SCREENSHOTS ? 'all' : 'none',
 	use: {

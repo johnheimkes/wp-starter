@@ -24,7 +24,6 @@ const SHOTS = [
 for ( const [ name, url ] of SHOTS ) {
 	test( `${ name } looks as approved`, async ( { page } ) => {
 		await page.setViewportSize( { width: 1280, height: 800 } );
-		// Dark system setting (the default scheme), and no autoplay or transitions.
 		await page.emulateMedia( { colorScheme: 'dark', reducedMotion: 'reduce' } );
 		await page.goto( url, { waitUntil: 'networkidle' } );
 		await page.evaluate( () => document.fonts.ready );

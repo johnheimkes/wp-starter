@@ -91,7 +91,6 @@ class SvgSanitizer
 
         self::clean($root);
 
-        // Comments and processing instructions outside the root element.
         foreach (iterator_to_array($dom->childNodes) as $node) {
             if ($node !== $root) {
                 $dom->removeChild($node);
