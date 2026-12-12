@@ -3,16 +3,9 @@
 #   theme-v* tag -> copies themes/wp-starter-theme
 #   core-v*  tag -> copies plugins/starter-core
 #
-# It can also be run by hand (Actions -> Deploy demo -> Run workflow) for the
-# theme, the plugin or both, from any branch or tag.
-#
-# Only code is copied. The demo's pages, posts, images, menus, settings and its
-# customised templates live in the database and are not touched.
-#
-# Secrets:
-#   DEMO_DEPLOY_KEY   private SSH key. On the server it is locked with rrsync to
-#                     the demo's wp-content folder: no shell, no other paths.
-#   DEMO_KNOWN_HOSTS  the server's host key line, so the connection is verified.
+# It can also be run by hand (Actions -> Deploy demo -> Run workflow).
+# Only code is copied; the demo's content and settings are not touched.
+# Connection details come from repository secrets.
 name: Deploy demo
 
 on:
@@ -36,8 +29,6 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  DEMO_HOST: 161.35.184.145
-  DEMO_USER: deploy
   DEMO_URL: https://dev.heimk.es/wordpress/
 
 jobs:
@@ -80,26 +71,27 @@ jobs:
         env:
           DEPLOY_KEY: ${{ secrets.DEMO_DEPLOY_KEY }}
           KNOWN_HOSTS: ${{ secrets.DEMO_KNOWN_HOSTS }}
+          DEMO_HOST: ${{ secrets.DEMO_HOST }}
+          DEMO_USER: ${{ secrets.DEMO_USER }}
         run: |
           install -m 700 -d ~/.ssh
           printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/demo_deploy
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
-          chmod 600 ~/.ssh/demo_deploy ~/.ssh/known_hosts
+          printf 'Host demo\n  HostName %s\n  User %s\n  IdentityFile ~/.ssh/demo_deploy\n  IdentitiesOnly yes\n  BatchMode yes\n' "$DEMO_HOST" "$DEMO_USER" > ~/.ssh/config
+          chmod 600 ~/.ssh/demo_deploy ~/.ssh/known_hosts ~/.ssh/config
 
-      # Paths are relative to the demo's wp-content folder (the rrsync root).
+      # Paths are relative to the demo's wp-content folder.
       - name: Deploy the theme
         if: steps.what.outputs.theme == 'true'
         run: >-
           rsync -rlt --delete --chmod=D755,F644 --itemize-changes
-          -e "ssh -i ~/.ssh/demo_deploy -o IdentitiesOnly=yes -o BatchMode=yes"
-          themes/wp-starter-theme/ "$DEMO_USER@$DEMO_HOST:themes/wp-starter-theme/"
+          themes/wp-starter-theme/ "demo:themes/wp-starter-theme/"
 
       - name: Deploy the plugin
         if: steps.what.outputs.plugin == 'true'
         run: >-
           rsync -rlt --delete --chmod=D755,F644 --itemize-changes
-          -e "ssh -i ~/.ssh/demo_deploy -o IdentitiesOnly=yes -o BatchMode=yes"
-          plugins/starter-core/ "$DEMO_USER@$DEMO_HOST:plugins/starter-core/"
+          plugins/starter-core/ "demo:plugins/starter-core/"
 
       - name: Check the demo still loads
         run: |
@@ -114,4 +106,4 @@ jobs:
 
       - name: Remove the key
         if: always()
-        run: rm -f ~/.ssh/demo_deploy
+        run: rm -f ~/.ssh/demo_deploy ~/.ssh/config
